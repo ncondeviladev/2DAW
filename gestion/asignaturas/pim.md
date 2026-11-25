@@ -21,7 +21,29 @@
 
 ---
 
-## 🗺️ 2. Full de Ruta dels Següents Sprints
-- **Sprint 1 (Setmanes 09 a 13):** Estudi complet de la nova aplicació (*Pendent d'obertura a Aules*).
-- **Sprint 2 (Setmanes 14 a 23):** Inici del desenvolupament tècnic d'AgriVall.
+## 🗺️ 2. Estat del Sprint 1 (Marca Oficial: **SeaSpot**)
+
+| Tasca / Repte | Contingut Clau | Estat | Notes |
+| :--- | :--- | :---: | :--- |
+| `Reto 3 (DAW)` | Comparativa hosting + InfinityFree (`seaspot.infinityfreeapp.com`) + PHP/MySQL | ✅ **Llest per a entregar** | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs) |
+| `Reto 4 (DWES)` | Pas a taules definitiu + decisió arquitectura (API REST vs Laravel) | 🔄 **Següent** | PDF `Sprint1_BBDD_DWES_Noe_Conde.pdf` |
+| `Reto 1 i 2 + Final` | Refinament S0 + Logo 4 variants + Mockup + 2 Pressupostos + Annex | ⏳ **Pendent** | Entrega ~01/12 (Orientacions a `ORIENTACIONES_FORO_SPRINT1.md`) |
+| `Presentació Oral` | Diapositives comercials (8–10 slides, 10 min) | ⏳ **Pendent** | Defensa ~02/12 |
+
+### Recursos i Plantilles PIM
+- 🎨 [**Plantilla Oficial de Portada i Índex (`PLANTILLA_PIM_SeaSpot.html`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/PLANTILLA_PIM_SeaSpot.html)
+- 📌 [**Orientacions del Fòrum Sprint 1 (`ORIENTACIONES_FORO_SPRINT1.md`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/ORIENTACIONES_FORO_SPRINT1.md)
+- 📝 [**Correccions Sprint 0 de Savall (`CORRECCIONES_SPRINT0_Savall.md`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint0/CORRECCIONES_SPRINT0_Savall.md)
+
+### Full de Ruta dels Següents Sprints
+- **Sprint 2 (Setmanes 14 a 23):** Inici del desenvolupament tècnic de SeaSpot.
 - **Sprint Final (Setmanes 25 a 40):** Desenvolupament complet, proves i entrega final.
+
+---
+
+## 🌐 3. Credencials Hosting de Proves (InfinityFree)
+- **URL:** `http://seaspot.infinityfreeapp.com` (IP: `185.27.134.149`)
+- **Usuari (FTP / MySQL):** `if0_43530840`
+- **Contrasenya:** `Elasek2121`
+- **MySQL Host:** `sql211.infinityfree.com` (Port `3306`)
+- **MySQL DB Name:** `if0_43530840_db_seaspot`

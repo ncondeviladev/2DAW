@@ -79,3 +79,19 @@ Abans de generar el PDF o empaquetar el ZIP:
 - [ ] **Components Blade:** Vistes estructurades amb components `<x-layout>`, `<x-button>`, etc. i valors dinàmics precedits de dos punts (`:href="..."`).
 - [ ] **Integritat de dades de Sail:** Mai executar `sail down -v` llevat que es vulga destruir deliberadament el volum de MySQL.
 - [ ] **Format de lliurament U5_P1 / U5_P2:** Document en PDF amb les captures de pantalla específiques sol·licitades a l'apartat d'exercicis.
+
+---
+
+## 🎨 4. Estàndard Visual i Maquetació de Documents PIM (SeaSpot)
+
+Tots els documents entregables de **Projecte Intermodular (PIM)** seguixen un format corporatiu unificat:
+
+- **Plantilla base oficial:** [`PIM/PLANTILLA_PIM_SeaSpot.html`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/PLANTILLA_PIM_SeaSpot.html).
+- **Portada (Pàgina 1 a sang completa):**
+  - Fons blau cel pastel (`#ebf7fc`), sol pastel superior esquerre (`#FEF3C7`/`#FDE68A`) i 4 capes d'ones *paper-cut* inferiors (`#60A5FA`, `#7DD3FC`, `#6EE7B7`, `#0284C7`).
+  - Logo vectorial transparent (`logo_seaspot_transparente.svg`) gran i protagonista (`195–210px`), sense fons circular blanc.
+  - Títol amb **`SeaSpot`** sempre en la primera línia + salt de línia amb el títol específic del document, separat per línies fines del subtítol i bloc de metadades inferior.
+- **Pàgina 2:** Índex de continguts amb hipervincles (acompanyat de fitxa tècnica resum si el document és curt per a evitar pàgines buides).
+- **Control de salts de pàgina:** Embolcallar cada bloc pas+captura en `.bloque-paso` (`break-inside: avoid`) perquè mai quede un títol orfe separat de la seua imatge.
+- **Estructura de carpetes per Sprint:** `enunciados/`, `entregas/`, `multimedia/` i `capturas/<repte>/`.
+- **Generació de PDF:** Exportar sempre amb **Google Chrome headless** (`--headless=new --no-pdf-header-footer --print-to-pdf`), mai amb *Markdown PDF* de VS Code, per a respectar `@page :first { margin: 0 }` sense marges blancs ni capçaleres `1/N`.
