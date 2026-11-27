@@ -20,11 +20,12 @@
 | **25/11/2026** | 09:41 | 14:04 | **4h 23min** | **DWES U5 + PIM Sprint 1:** blocs U5 Laravel, marca/logo SeaSpot, plantilla oficial, InfinityFree + MySQL + PDF Reto 3 (DAW) i esborrany Reto 4 (DWES). | Sessió contínua amb pauses curtes puntuals. |
 | **26/11/2026** | 11:14 | 14:17 | **3h 03min** | **PIM Sprint 1:** revisió taula per taula Reto 4 DWES (4 taules + `DiagramaER_Sprint1.png` + Laravel Blade + PDF final 9 pàgs), planificació Entrega Final Sprint 1 i proves inicials de mockups. | Reto 4 llest per a entregar. |
 | **26/11/2026** | 14:45 | 15:43 | **58min** | **PIM Sprint 1:** mockup mòbil alargat en 2 parts (`mockup_mobile_largo.png` 6 targetes), recuperació `mockup_pc_sprint1.png`, plantilla `Sprint1_EntregaFinal_CondeNoe.md` (blocs 1–5) i registre instruccions presentació 02/12 (torn 13:00). | Bloc de vesprada. |
+| **27/11/2026** | 12:14 | 14:33 | **2h 19min** | **PIM Sprint 1 (Entrega Final):** tipografia oficial **Lobster Two Bold** a portada/logo/mockups (S en blau `#0369A1`), mapa web vertical, Gantt girat, mockups finals (mòbil v2 + PC), wireframes mòbil/PC amb taules, pressupostos 1 i 2 (secció 6) i exportació PDF net de 16 pàgs. | Només queden els Annexos A1–A7 i revisió final. |
 
 ---
 
 ## 📊 Resum Setmanal i Mensual
 
 - **Setmana del 16/11/2026 (16/11 – 20/11, Exàmens 1ª Eval):** **11h 55min** (`715 min` en 6 blocs).
-- **Setmana del 23/11/2026 (23/11 – 26/11, PIM Sprint 1):** **10h 35min** (`635 min` fins hui).
-- **Total Novembre 2026 registrat (des del 16/11):** **22h 30min** (`1.350 min` en 11 blocs).
+- **Setmana del 23/11/2026 (23/11 – 27/11, PIM Sprint 1):** **12h 54min** (`774 min` fins hui).
+- **Total Novembre 2026 registrat (des del 16/11):** **24h 49min** (`1.489 min` en 12 blocs).
