@@ -31,3 +31,18 @@ Savall sugiere estructurarlo en **dos presupuestos diferenciados** (mostrando im
 - **Perfil Junior / Tareas administrativas** (altas, configuraciones, soporte): **~30 €/hora** *(o ligeramente superior en administrativas)*.
 - **Perfil Senior** (arquitectura, backend avanzado, seguridad): **~90 €/hora**.
 - *(Podemos usar un perfil medio/junior realista acorde a nuestro proyecto, ej. 30–45 €/hora, desglosando horas estimadas por cada bloque).*
+
+---
+
+## 3. Indicaciones del Correo de Presentación (02/12/2026)
+- **Fecha, hora y lugar:** Miércoles **02/12/2026**, **12:00–15:30** en el **Aula Ateca** (apuntarse al Excel de turnos: `https://docs.google.com/spreadsheets/d/1nWs1iqOA0V9V4GPqVlQyYz_GnBdZUMnjOEDU95tzjw4/edit?usp=sharing`).
+- **Duración:** máximo 10 min (**preferible 8 min**).
+- **Copia física obligatoria:** traer la **Memoria impresa** (B/N, grapada, 2 págs/cara para ahorrar papel). **Los Anexos NO hace falta imprimirlos.**
+- **Estilo de diapositivas (reunión con cliente, estará también JR):**
+  - Muy **visual**, sin párrafos de texto (usar notas de orador en esquema, sin leer).
+  - **1 diseño esquemático (wireframe) por diapositiva** en grande. Esquemas grandes (mapa de navegación / BD): primero entero y luego por partes si no se ve bien.
+  - Mostrar **cuadraditos de colores**, **textos escritos en la fuente real** y **pantallazos de webs de referencia/inspiración**.
+  - **Presupuesto:** lo más detallado posible e **IVA (21%) desglosado**.
+  - **Hosting (importante para JR):** explicar el hosting elegido (`InfinityFree` en pruebas) contrastándolo frente a alternativas.
+  - **Planificación:** remarcar **ciclo de vida en espiral** (validación con cliente/usuario entre fases), no en cascada.
+  - **Vocabulario natural:** usar *"mapa de navegación"* mejor que *webmap*, *"diseño esquemático"* mejor que *wireframe*.

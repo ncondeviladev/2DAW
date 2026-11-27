@@ -1,0 +1,30 @@
+# ⏱️ Registre Personal de Sessions i Temps d'Estudi (2n DAW)
+
+> Ús personal per a control setmanal i mensual de dedicació (hores extretes dels registres exactes de conversa; inclou pauses breus dins de cada bloc).  
+> *Nota:* Les sessions anteriors al **16/11/2026** (Sprint 0 de PIM, PECs 1–3 de DaW, U1–U4 de DWES, UD1–UD4 de DWEC i S01–S10 de DIW) es van realitzar abans d'iniciar aquest historial de conversa, per la qual cosa no tenen registre horari exacte.
+
+---
+
+## 📅 Novembre 2026 (des del 16/11/2026)
+
+| Data | Inici | Fi | Durada | Bloc / Tasques Principals | Notes |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **16/11/2026** | 17:19 | 17:59 | **40min** | Arrencada preparació intensiva exàmens 1ª Eval (`DIARIO.md`, repàs DaW/DWEC). | Sessió de vesprada. |
+| **17/11/2026** | 09:01 | 13:58 | **4h 57min** | Intensiu exàmens: DWES Simulacre 2 (*VetClinic Huellas*) i depuració PDO/SQL. | Bloc llarg de matí. |
+| **17/11/2026** | 17:14 | 18:40 | **1h 26min** | Intensiu exàmens: DWES Simulacre 3 (*FitLife Studio*) i poliment final. | Bloc de vesprada. |
+| **18/11/2026** | 08:51 | 11:48 | **2h 57min** | Repàs final previ a l'examen presencial de DWEC (16:00) + preparació DWES. | Bloc de matí. |
+| **19/11/2026** | 15:15 | 16:19 | **1h 03min** | Revisió post-examen DaW i repàs pràctic d'última hora per a DWES (18:00). | Abans d'anar a l'examen. |
+| **20/11/2026** | 10:19 | 11:12 | **52min** | Post-examen DWES i repàs ràpid previ a l'examen presencial de DIW (12:00). | Abans d'anar a l'examen. |
+| **23/11/2026** | 10:22 | 11:14 | **51min** | Tornada post-exàmens: revisió de notes, actualització general i arrencada PIM Sprint 1. | Sessió breu de matí. |
+| **24/11/2026** | 12:33 | 13:53 | **1h 20min** | Planificació 2ª Aval, revisió d'enunciats i dates de PIM Sprint 1. | Bloc de migdia. |
+| **25/11/2026** | 09:41 | 14:04 | **4h 23min** | **DWES U5 + PIM Sprint 1:** blocs U5 Laravel, marca/logo SeaSpot, plantilla oficial, InfinityFree + MySQL + PDF Reto 3 (DAW) i esborrany Reto 4 (DWES). | Sessió contínua amb pauses curtes puntuals. |
+| **26/11/2026** | 11:14 | 14:17 | **3h 03min** | **PIM Sprint 1:** revisió taula per taula Reto 4 DWES (4 taules + `DiagramaER_Sprint1.png` + Laravel Blade + PDF final 9 pàgs), planificació Entrega Final Sprint 1 i proves inicials de mockups. | Reto 4 llest per a entregar. |
+| **26/11/2026** | 14:45 | 15:43 | **58min** | **PIM Sprint 1:** mockup mòbil alargat en 2 parts (`mockup_mobile_largo.png` 6 targetes), recuperació `mockup_pc_sprint1.png`, plantilla `Sprint1_EntregaFinal_CondeNoe.md` (blocs 1–5) i registre instruccions presentació 02/12 (torn 13:00). | Bloc de vesprada. |
+
+---
+
+## 📊 Resum Setmanal i Mensual
+
+- **Setmana del 16/11/2026 (16/11 – 20/11, Exàmens 1ª Eval):** **11h 55min** (`715 min` en 6 blocs).
+- **Setmana del 23/11/2026 (23/11 – 26/11, PIM Sprint 1):** **10h 35min** (`635 min` fins hui).
+- **Total Novembre 2026 registrat (des del 16/11):** **22h 30min** (`1.350 min` en 11 blocs).

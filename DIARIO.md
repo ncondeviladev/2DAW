@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 25 de novembre de 2026  
+> **Última actualització:** 27 de novembre de 2026  
 
 ---
 
@@ -17,7 +17,8 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
   - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4, Repàs 7 blocs i 21 exercicis.*
   - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S01 a S08, Plantilla d'Examen PC, Flexbox.*
   - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *PEC1 (8/10), PEC2, PEC3 Compose+K8s.*
-  - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0 Retos 1-4 i Entrega Final completats.*
+  - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0 completat; Sprint 1 Reto 3 entregat, Reto 4 en esborrany.*
+- ⏱️ [**Registre Personal de Sessions i Temps**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/REGISTRO_TIEMPO.md) — *Control horari setmanal i mensual (des del 16/11/2026).*
 - 📦 [**Arxiu Històric Complet (Previ a la divisió)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/DIARIO_COMPLETO_HISTORICO.md)
 
 ---
@@ -35,10 +36,10 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWEC** | `UD6 Gestió d'events i formularis` | 🔒 **No disponible** | Febrer | Segon trimestre, encara tancat a Aules |
 | **DWEC** | `UD7 Comunicació asíncrona i Fetch` | 🔒 **No disponible** | Febrer | Segon trimestre, encara tancat a Aules |
 | **DIW** | `S09_PR1 AytoOlivaMobile` | ✅ **Entregat** | 18/11/2026 | Maquetació Mobile First AytoOliva entregada |
-| **PIM** | `Sprint 1 — Reto 3 (Hosting DAW)` | ✅ **Llest per a entregar** | ~01/12/2026 | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs). Web `seaspot.infinityfreeapp.com` + MySQL |
-| **PIM** | `Sprint 1 — Reto 4 (BBDD DWES)` | 🔄 **Següent tasca** | Flexible | Pas a taules + Decisió d'arquitectura (`Sprint1_BBDD_DWES_Noe_Conde.pdf`) |
-| **PIM** | `Sprint 1 — Document Final` | 🎯 **Entregable Principal** | ~01/12/2026 | Estudi Previ millorat + Wireframes + Mockup + Logo (4 formats) + Gantt + Pressupost + Annex |
-| **PIM** | `Sprint 1 — Presentació Oral` | 🎯 **Defensa (10 min)** | ~02/12/2026 | Presentació diapositives (presencial o Teams) |
+| **PIM** | `Sprint 1 — Reto 3 (Hosting DAW)` | ✅ **Entregat** | ~01/12/2026 | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs). Web `seaspot.infinityfreeapp.com` + MySQL |
+| **PIM** | `Sprint 1 — Reto 4 (BBDD DWES)` | ✅ **Llest per a entregar** | Flexible | [`Sprint1_BBDD_DWES_Noe_Conde.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_BBDD_DWES_Noe_Conde.pdf) (9 pàgs). 4 taules (`spot`, `deporte`, `usuario`, `prevision_spot`) + Laravel Blade |
+| **PIM** | `Sprint 1 — Document Final` | 🔄 **En curs (Plantilla + Blocs 1–5)** | ~01/12/2026 | [`Sprint1_EntregaFinal_CondeNoe.md`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_EntregaFinal_CondeNoe.md). Pendent polir amb notes a `pim.md` + Pressupost + Annexos A1–A7 |
+| **PIM** | `Sprint 1 — Presentació Oral` | 🎯 **Dimecres 02/12 (12:00–15:30)** | 02/12/2026 | Aula Ateca (8–10 min). Apuntar-se al Google Sheet + dur **Memòria impresa** (B/N, 2 pàgs/cara, sense Annexos) |
 | **DIW** | `S01_PR1` | ✅ **Entregat** | Octubre | Validada W3C |
 | **DIW** | `S02_PR1 CV HTML5` | ✅ **Qualificat (8,89/10)** | 10/10/2026 | Correcció Excel Savall (Molt net, 7 imgs, falta caption/thead a taula) |
 | **DIW** | `S03_PR1 Formularis`| ✅ **Qualificat (9,36/10)** | 17/10/2026 | Correcció Excel Savall (7 fieldset, 40 labels - 39 for, 11 types) |
@@ -70,7 +71,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 > ⚠️ **AVUI 24/11:** Venciment `PIM Sprint 1 Reto 4` (Model de Dades DWS). Revisar si cal entregar!  
 > ⚠️ **28/11 (dissabte 14:00):** Termini repesca pràctiques DIW (per si queda alguna pràctica no entregada de U00-U03).  
 > ⚠️ **01/12:** Entregable document Sprint 1 PIM complet.  
-> ⚠️ **02/12:** Presentació Sprint 1 PIM.
+> ⚠️ **02/12 (dimecres, 12:00–15:30, Aula Ateca):** Presentació Oral Sprint 1 PIM (8–10 min, estarà JR). Apuntar-se a l'Excel de torns i dur Memòria impresa en B/N sense Annexos.
 
 ### Documents a descarregar d'Aules (nous):
 - **DWES:** `Arquitectura Laravel` (PDF) → carpeta `DWES/U5/`

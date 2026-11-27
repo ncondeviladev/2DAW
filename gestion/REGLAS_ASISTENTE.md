@@ -58,3 +58,5 @@
 
 ### PIM (Projecte Intermodular)
 - Enfocament àgil per Sprints, documentació formal SRS (funcional, tècnica, visual i legal), prototipat en Balsamiq i models ER robustos.
+- **Sense sobredimensionar l'MVP:** mantindre el focus en l'abast realista de 2n DAW (sense inventar rols d'administració ni càlculs complexos innecessaris) i contrastar sempre amb Noé abans de tancar entregables.
+- **Registre de temps ([`REGISTRO_TIEMPO.md`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/REGISTRO_TIEMPO.md)):** anotar al final de cada sessió l'horari d'inici/fi i les tasques per al seguiment personal setmanal i mensual.
