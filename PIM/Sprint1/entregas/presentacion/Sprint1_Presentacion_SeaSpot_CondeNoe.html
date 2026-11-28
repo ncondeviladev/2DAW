@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>SeaSpot — Presentación Sprint 1</title>
+  <style>
+    @page {
+      size: 338.6mm 190.5mm;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Inter', Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      background: #ebf7fc;
+    }
+    .slide {
+      position: relative;
+      width: 338.6mm;
+      height: 190.5mm;
+      background-color: #ebf7fc;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    /* Portada */
+    .wave-top-sun {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 150px;
+      z-index: 1; pointer-events: none;
+    }
+    .wave-bottom-sea {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 170px;
+      z-index: 1; pointer-events: none;
+    }
+    .wave-bottom-subtle {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 78px;
+      z-index: 1; pointer-events: none;
+      opacity: 0.55;
+    }
+    .portada-wrap {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 45px;
+    }
+    .portada-logo { width: 150px; height: 150px; margin-bottom: 10px; }
+    .portada-logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(15,23,42,0.12)); }
+    .portada-titulo { font-size: 3.3em; font-weight: 800; color: #0f172a; margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
+    .portada-sub { font-size: 1.45em; font-weight: 600; color: #0369a1; margin: 10px 0 0 0; }
+    .portada-linea { width: 380px; height: 2px; background: #0284c7; opacity: 0.45; margin: 14px auto; }
+    .portada-meta { font-size: 1.02em; color: #334155; font-weight: 500; }
+
+    /* Cabecera diapositivas interiores */
+    .slide-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 36px 10px 36px;
+      border-bottom: 2px solid #bae6fd;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-logo { width: 38px; height: 38px; object-fit: contain; }
+    .header-title { font-size: 1.55em; font-weight: 800; color: #0369a1; margin: 0; }
+    .header-tag {
+      font-size: 0.9em; font-weight: 700; color: #0369a1;
+      background: #e0f2fe; border: 1px solid #7dd3fc;
+      padding: 4px 12px; border-radius: 20px;
+    }
+
+    /* Cuerpo diapositivas */
+    .slide-body {
+      position: relative;
+      z-index: 2;
+      padding: 18px 36px 26px 36px;
+      height: calc(100% - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .grid-2 {
+      display: flex;
+      gap: 24px;
+      height: 100%;
+      align-items: stretch;
+    }
+    .col { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+    .card h3 { margin: 0 0 6px 0; font-size: 1.15em; color: #0369a1; }
+    .card p, .card li { margin: 4px 0; font-size: 0.98em; line-height: 1.42; color: #1e293b; }
+    .card ul { margin: 4px 0; padding-left: 20px; }
+
+    .img-frame {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      height: 100%;
+    }
+    .img-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.92em;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 11px; text-align: left; }
+    th { background: #e0f2fe; color: #0369a1; font-weight: 700; }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    .swatch-row { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+    .swatch { width: 40px; height: 26px; border-radius: 6px; border: 1px solid #94a3b8; flex-shrink: 0; }
+
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 14px;
+      font-weight: 700; font-size: 0.85em;
+    }
+    .b-green { background: #d1fae5; color: #065f46; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-red   { background: #fee2e2; color: #991b1b; }
+    .b-blue  { background: #e0f2fe; color: #0369a1; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== DIAPO 1: PORTADA ==================== -->
+<section class="slide">
+  <svg class="wave-top-sun" viewBox="0 0 1200 220" preserveAspectRatio="none">
+    <path d="M0,0 L760,0 C640,45 530,30 420,85 C310,140 200,115 110,175 C60,205 20,215 0,220 Z" fill="#FEF3C7" opacity="0.95"/>
+    <path d="M0,0 L560,0 C460,30 370,25 290,65 C210,105 120,95 60,140 C25,170 10,180 0,190 Z" fill="#FDE68A" opacity="0.55"/>
+  </svg>
+
+  <div class="portada-wrap">
+    <div class="portada-logo">
+      <img src="../../multimedia/logo_seaspot_transparente.svg" alt="Logo SeaSpot">
+    </div>
+    <h1 class="portada-titulo">SeaSpot</h1>
+    <p class="portada-sub">Previsión Marítima Inteligente — Propuesta de Diseño y Arquitectura</p>
+    <div class="portada-linea"></div>
+    <div class="portada-meta">
+      <strong>Noé Conde Vila</strong> &nbsp;&bull;&nbsp; 2º DAW Semipresencial &nbsp;&bull;&nbsp; IES Maria Enríquez (Gandia)<br>
+      Reunión de Avance con Cliente (Sprint 1) &nbsp;&bull;&nbsp; 2 de diciembre de 2026
+    </div>
+  </div>
+
+  <svg class="wave-bottom-sea" viewBox="0 0 1200 220" preserveAspectRatio="none">
+    <path d="M0,180 C240,165 400,115 620,135 C840,155 1000,70 1200,55 L1200,220 L0,220 Z" fill="#60A5FA"/>
+    <path d="M0,145 C200,115 330,175 560,155 C790,135 990,110 1200,95 L1200,220 L0,220 Z" fill="#7DD3FC"/>
+    <path d="M0,135 C170,110 290,190 520,175 C750,160 970,135 1200,150 L1200,220 L0,220 Z" fill="#6EE7B7" opacity="0.92"/>
+    <path d="M0,195 C230,165 420,185 660,170 C900,155 1050,135 1200,160 L1200,220 L0,220 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 2: PROBLEMA, SOLUCIÓN E INSPIRACIÓN ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">1. El Problema, la Solución y Webs de Referencia</h2>
+    </div>
+    <span class="header-tag">2 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 1.05;">
+        <div class="card">
+          <h3>Qué problema resolvemos</h3>
+          <ul>
+            <li>Los deportistas consultan varias webs por separado con <strong>tablas densas difíciles de leer al sol</strong>.</li>
+            <li>En la playa necesitas saber <strong>en 3 segundos</strong> si merece la pena bajar el equipo.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color: #10b981;">
+          <h3>Propuesta SeaSpot (Mobile First)</h3>
+          <ul>
+            <li><strong>Semáforo visual («quesito»):</strong> <span class="badge b-green">Ideal</span> <span class="badge b-amber">Precaución</span> <span class="badge b-red">No apto</span></li>
+            <li><strong>Franjas rápidas:</strong> Ahora, +4h, +8h y +24h + <strong>Webcam en directo</strong>.</li>
+            <li><strong>Spots iniciales:</strong> Platja de Piles, Gandia y Dénia.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" style="flex: 0.95;">
+        <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+          <h3>Referencias analizadas del sector</h3>
+          <table style="margin-top: 8px; font-size: 0.9em;">
+            <thead><tr><th>Plataforma</th><th>Qué tomamos</th><th>Qué mejoramos</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Windy.com</strong></td><td>Flechas e iconos de viento</td><td>Sin sobrecarga de capas</td></tr>
+              <tr><td><strong>Windguru</strong></td><td>Unidades reales (nudos, s)</td><td>Sin tablas numéricas densas</td></tr>
+              <tr><td><strong>Puertos / AEMET</strong></td><td>Rigor en ola y avisos</td><td>Diseño adaptado al móvil</td></tr>
+              <tr><td><strong>GVA / Oceania</strong></td><td>Webcams en directo</td><td>Integradas bajo las tarjetas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 3: MAPA DE NAVEGACIÓN ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">2. Mapa de Navegación</h2>
+    </div>
+    <span class="header-tag">3 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 0.9;">
+        <div class="card">
+          <h3>Pantalla principal dinámica</h3>
+          <p>En lugar de obligar a cambiar de página, los datos se actualizan al vuelo según <strong>playa, deporte y franja horaria</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Tres zonas claras</h3>
+          <ul>
+            <li><strong>Cabecera fija:</strong> logo, Chatbot, ayuda [?] y Perfil.</li>
+            <li><strong>Bloque activo:</strong> semáforo circular + 6 tarjetas métricas.</li>
+            <li><strong>Scroll inferior:</strong> webcam en directo, otras playas y pie legal.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color: #f59e0b;">
+          <h3>Vistas secundarias simples</h3>
+          <p>Solo existen aparte <strong>Login/Registro</strong>, <strong>Perfil</strong> (favoritos) y <strong>Política Legal</strong>.</p>
+        </div>
+      </div>
+      <div class="col" style="flex: 1.1; height: 100%;">
+        <div class="img-frame" style="height: 145mm;">
+          <img src="../../multimedia/DiagramaMapa_vertical.png" alt="Mapa de Navegación SeaSpot">
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 4: DISEÑO ESQUEMÁTICO MÓVIL ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">3. Diseño Esquemático — Versión Móvil (Mobile First)</h2>
+    </div>
+    <span class="header-tag">4 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 0.75; height: 100%;">
+        <div class="img-frame" style="height: 145mm;">
+          <img src="../../multimedia/wireframe_mobile_sprint1.jpg" alt="Diseño esquemático móvil">
+        </div>
+      </div>
+      <div class="col" style="flex: 1.25;">
+        <div class="card">
+          <h3>Criterios de usabilidad aplicados</h3>
+          <ul>
+            <li><strong>Manejo con una mano:</strong> disposición vertical limpia en una columna.</li>
+            <li><strong>Botones táctiles amplios (≥ 48 px):</strong> selector de deporte y franja horaria fáciles de pulsar en la playa.</li>
+            <li><strong>Lectura al sol:</strong> cifras grandes y jerarquía visual clara en las 6 tarjetas.</li>
+            <li><strong>Scroll ordenado:</strong> la webcam en directo queda debajo para no recargar el primer pantallazo, cerrando con otras playas y pie de página legal.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 5: DISEÑO ESQUEMÁTICO ESCRITORIO ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">4. Diseño Esquemático — Versión Escritorio</h2>
+    </div>
+    <span class="header-tag">5 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 1.35; height: 100%;">
+        <div class="img-frame" style="height: 142mm;">
+          <img src="../../multimedia/wireframe_pc_sprint1.jpg" alt="Diseño esquemático escritorio">
+        </div>
+      </div>
+      <div class="col" style="flex: 0.65;">
+        <div class="card">
+          <h3>Adaptación a pantalla grande</h3>
+          <ul>
+            <li><strong>Cabecera unificada:</strong> logo, spot, deportes y perfil en una sola barra.</li>
+            <li><strong>Columna izquierda:</strong> semáforo, horario y las 6 tarjetas sin scroll.</li>
+            <li><strong>Columna derecha:</strong> webcam arriba y comparativa de otras playas abajo.</li>
+            <li><strong>Pie de página:</strong> copyright, Política Legal y redes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 6: IDENTIDAD VISUAL Y LOGO ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">5. Propuesta Visual: Colores, Tipografía y Logotipo</h2>
+    </div>
+    <span class="header-tag">6 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 0.88;">
+        <div class="card" style="padding: 12px 16px;">
+          <h3>Paleta de colores (Gama Marina + Semáforo)</h3>
+          <div class="swatch-row" style="margin-bottom: 6px;"><span class="swatch" style="background:#0284C7;"></span><div><strong>Azul Océano (#0284C7)</strong> y <strong>Profundo (#0369A1)</strong> — Marca y botones</div></div>
+          <div class="swatch-row" style="margin-bottom: 6px;"><span class="swatch" style="background:#7DD3FC;"></span><div><strong>Azul Cielo (#7DD3FC)</strong> y <strong>Turquesa (#6EE7B7)</strong> — Acentos costeros y olas</div></div>
+          <div class="swatch-row" style="margin-bottom: 6px;"><span class="swatch" style="background:#0F172A;"></span><div><strong>Marino (#0F172A)</strong> sobre <strong>Celeste (#EBF7FC)</strong> — Contraste al sol</div></div>
+          <div class="swatch-row" style="margin-bottom:0;">
+            <span class="swatch" style="background:#10B981; width:24px;"></span>
+            <span class="swatch" style="background:#F59E0B; width:24px;"></span>
+            <span class="swatch" style="background:#EF4444; width:24px;"></span>
+            <div><strong>Semáforo objetivo:</strong> Ideal / Precaución / No apto</div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>Tipografía real (Inter / Outfit / Segoe UI)</h3>
+          <p style="font-size: 1.2em; font-weight: 800; color: #0f172a; margin: 4px 0;">Platja de Piles — 82% Ideal</p>
+          <p style="font-family: Consolas, monospace; font-weight: 700; color: #0369a1; margin: 2px 0;">18 kts NNE | 1.2 m (8 s) | Agua 21 °C</p>
+          <p style="font-size: 0.88em; color: #475569; margin: 2px 0 0 0;"><em>Lectura limpia bajo luz solar directa.</em></p>
+        </div>
+      </div>
+      <div class="col" style="flex: 1.12; height: 100%;">
+        <div class="img-frame" style="height: 142mm;">
+          <img src="../../multimedia/logo_seaspot_variantes.jpg" alt="Variantes del logotipo SeaSpot">
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 7: MOCKUPS FINALES A COLOR ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">6. Diseño Final a Color (Móvil y Escritorio)</h2>
+    </div>
+    <span class="header-tag">7 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2" style="gap: 20px;">
+      <div class="col" style="flex: 0.62; height: 100%;">
+        <div class="img-frame" style="height: 144mm;">
+          <img src="../../multimedia/mockup_mobile_largo_v2.png" alt="Mockup móvil a color">
+        </div>
+      </div>
+      <div class="col" style="flex: 1.38; height: 100%;">
+        <div class="img-frame" style="height: 144mm;">
+          <img src="../../multimedia/mockup_pc_sprint1.jpg" alt="Mockup escritorio a color">
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 8: ARQUITECTURA Y MODELO DE DATOS ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">7. Modelo de Datos y Arquitectura (Laravel 13)</h2>
+    </div>
+    <span class="header-tag">8 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 0.95;">
+        <div class="card">
+          <h3>Fuentes de datos (JSON sin API Key)</h3>
+          <ul>
+            <li><strong>Open-Meteo Weather &amp; Marine API:</strong> viento en nudos, rachas, ola, período y temperaturas.</li>
+            <li><strong>Caché en MySQL:</strong> refresco automático cada 30 min para cargar rápido (&lt; 3 s en 4G).</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color: #10b981;">
+          <h3>Arquitectura: Laravel 13 + Blade</h3>
+          <ul>
+            <li><strong>Un único proyecto:</strong> cálculo del semáforo, sesiones y vistas HTML centralizados en servidor.</li>
+            <li><strong>JS puntual (fetch):</strong> transiciones fluidas al cambiar de playa o franja horaria sin complicar con React/Vue.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" style="flex: 1.05; height: 100%;">
+        <div class="img-frame" style="height: 144mm;">
+          <img src="../../multimedia/DiagramaER_Sprint1.png" alt="Diagrama Entidad-Relación">
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 9: HOSTING Y DESPLIEGUE ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">8. Hosting y Entorno de Pruebas</h2>
+    </div>
+    <span class="header-tag">9 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 1.05;">
+        <table style="font-size: 0.86em; margin-bottom: 12px;">
+          <thead><tr><th>Proveedor</th><th>Precio</th><th>Ventaja / Límite</th></tr></thead>
+          <tbody>
+            <tr><td><strong>InfinityFree (Pruebas)</strong></td><td>0 €/mes</td><td>PHP + MySQL gratis; sin SSH ni Composer</td></tr>
+            <tr><td><strong>IONOS VPS (Producción)</strong></td><td>~1–2 €/mes</td><td>SSH root, Docker, Composer y Laravel</td></tr>
+            <tr><td><strong>AWS EC2 + RDS</strong></td><td>0 € (12m)</td><td>Muy escalable; exige tarjeta y control uso</td></tr>
+            <tr><td><strong>Hostinger</strong></td><td>~3–5 €/mes</td><td>Buen panel; exige pago anual</td></tr>
+          </tbody>
+        </table>
+        <div class="card" style="margin-bottom:0;">
+          <h3>Decisión práctica</h3>
+          <p><strong>Pruebas ahora:</strong> InfinityFree (coste 0 €, sin pagar meses en vacío).<br>
+          <strong>Producción final:</strong> migración a VPS (IONOS) con HTTPS, SSH y Laravel.</p>
+        </div>
+      </div>
+      <div class="col" style="flex: 0.95; height: 100%;">
+        <div class="img-frame" style="height: 142mm;">
+          <img src="../../capturas/reto3_daw/10_web_publica_funcionando.png" alt="Prueba pública en InfinityFree">
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 10: PLANIFICACIÓN EN ESPIRAL ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">9. Planificación Temporal — Ciclo de Vida en Espiral</h2>
+    </div>
+    <span class="header-tag">10 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="card" style="margin-bottom: 12px; padding: 10px 16px;">
+      <p style="margin: 0; font-size: 0.96em;"><strong>Metodología en Espiral (no en cascada):</strong> cada Sprint termina con una <strong>validación real con el cliente</strong> para ajustar diseño y requisitos antes de avanzar — Sprint 0 (Entrevista/Specs) → Sprint 1 (Diseño/BBDD) → Sprint 2 (Desarrollo) → Entrega Final.</p>
+    </div>
+    <div class="img-frame" style="height: 118mm;">
+      <img src="../../multimedia/gantt.png" alt="Diagrama de Gantt horizontal">
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 11: PRESUPUESTO ==================== -->
+<section class="slide">
+  <div class="slide-header">
+    <div class="header-left">
+      <img class="header-logo" src="../../multimedia/logo_seaspot_transparente.svg" alt="SeaSpot">
+      <h2 class="header-title">10. Presupuesto (Desarrollo Inicial y Gastos Anuales)</h2>
+    </div>
+    <span class="header-tag">11 / 12</span>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="col" style="flex: 1.15;">
+        <h3 style="margin: 0 0 6px 0; color: #0369a1;">Presupuesto 1 — Desarrollo y Setup (96 h)</h3>
+        <table style="font-size: 0.86em;">
+          <thead><tr><th>Bloque</th><th style="text-align:center;">Horas</th><th style="text-align:right;">Sin IVA</th></tr></thead>
+          <tbody>
+            <tr><td>Análisis, requisitos y diseño BBDD (4 tablas)</td><td style="text-align:center;">11 h</td><td style="text-align:right;">360,00 €</td></tr>
+            <tr><td>Estudio UI/UX, esquemas, mockups y logo</td><td style="text-align:center;">—</td><td style="text-align:right;"><strong>0,00 €</strong> <em>(bonif.)</em></td></tr>
+            <tr><td>Backend (APIs Open-Meteo, semáforo, usuarios, chatbot)</td><td style="text-align:center;">42 h</td><td style="text-align:right;">1.470,00 €</td></tr>
+            <tr><td>Frontend Blade Mobile First</td><td style="text-align:center;">22 h</td><td style="text-align:right;">770,00 €</td></tr>
+            <tr><td>Legal (RGPD), pruebas, despliegue y formación</td><td style="text-align:center;">21 h</td><td style="text-align:right;">630,00 €</td></tr>
+            <tr><td>Licencias (Laravel, MySQL, Open-Meteo, IA free)</td><td style="text-align:center;">—</td><td style="text-align:right;"><strong>0,00 €</strong></td></tr>
+            <tr><td colspan="2" style="text-align:right;"><strong>Base Imponible / IVA (21 %)</strong></td><td style="text-align:right;">3.230,00 € + 678,30 €</td></tr>
+            <tr style="background:#e0f2fe;"><td colspan="2" style="text-align:right;"><strong>TOTAL SETUP INICIAL</strong></td><td style="text-align:right;"><strong>3.908,30 €</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col" style="flex: 0.85;">
+        <h3 style="margin: 0 0 6px 0; color: #0369a1;">Presupuesto 2 — Gastos Anuales</h3>
+        <table style="font-size: 0.88em; margin-bottom: 12px;">
+          <thead><tr><th>Concepto anual</th><th style="text-align:right;">Sin IVA</th></tr></thead>
+          <tbody>
+            <tr><td>Dominio (.es / .com)</td><td style="text-align:right;">15,00 €</td></tr>
+            <tr><td>Hosting / VPS con SSL</td><td style="text-align:right;">90,00 €</td></tr>
+            <tr><td>SEO local básico (trimestral)</td><td style="text-align:right;">120,00 €</td></tr>
+            <tr><td>Mantenimiento técnico básico</td><td style="text-align:right;">180,00 €</td></tr>
+            <tr><td style="text-align:right;"><strong>Base + IVA (21 %)</strong></td><td style="text-align:right;">405,00 € + 85,05 €</td></tr>
+            <tr style="background:#e0f2fe;"><td style="text-align:right;"><strong>TOTAL ANUAL</strong></td><td style="text-align:right;"><strong>490,05 €/año</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="card" style="margin-bottom:0; border-left-color: #10b981; padding: 10px 14px;">
+          <p style="font-size: 0.9em; margin: 0;"><strong>Condiciones:</strong> 50 % al aceptar / 50 % a la entrega &bull; 3 meses de garantía &bull; Código, dominio y hosting 100 % propiedad del cliente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bottom-subtle" viewBox="0 0 1200 100" preserveAspectRatio="none">
+    <path d="M0,70 C300,30 600,90 1200,40 L1200,100 L0,100 Z" fill="#7DD3FC"/>
+    <path d="M0,85 C350,60 750,95 1200,65 L1200,100 L0,100 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+<!-- ==================== DIAPO 12: CIERRE Y PREGUNTAS ==================== -->
+<section class="slide">
+  <svg class="wave-top-sun" viewBox="0 0 1200 220" preserveAspectRatio="none">
+    <path d="M0,0 L760,0 C640,45 530,30 420,85 C310,140 200,115 110,175 C60,205 20,215 0,220 Z" fill="#FEF3C7" opacity="0.95"/>
+    <path d="M0,0 L560,0 C460,30 370,25 290,65 C210,105 120,95 60,140 C25,170 10,180 0,190 Z" fill="#FDE68A" opacity="0.55"/>
+  </svg>
+
+  <div class="portada-wrap">
+    <div class="portada-logo" style="width: 120px; height: 120px;">
+      <img src="../../multimedia/logo_seaspot_transparente.svg" alt="Logo SeaSpot">
+    </div>
+    <h2 class="portada-titulo" style="font-size: 2.9em;">¡Gracias por vuestra atención!</h2>
+    <p class="portada-sub" style="font-size: 1.55em;">¿Alguna pregunta o sugerencia?</p>
+    <div class="portada-linea"></div>
+    <div class="portada-meta">
+      <strong>Noé Conde Vila</strong> &nbsp;&bull;&nbsp; 2º DAW Semipresencial &nbsp;&bull;&nbsp; IES Maria Enríquez<br>
+      Entorno de pruebas: <strong>seaspot.infinityfreeapp.com</strong> &nbsp;&bull;&nbsp; Sprint 1 (02/12/2026)
+    </div>
+  </div>
+
+  <svg class="wave-bottom-sea" viewBox="0 0 1200 220" preserveAspectRatio="none">
+    <path d="M0,180 C240,165 400,115 620,135 C840,155 1000,70 1200,55 L1200,220 L0,220 Z" fill="#60A5FA"/>
+    <path d="M0,145 C200,115 330,175 560,155 C790,135 990,110 1200,95 L1200,220 L0,220 Z" fill="#7DD3FC"/>
+    <path d="M0,135 C170,110 290,190 520,175 C750,160 970,135 1200,150 L1200,220 L0,220 Z" fill="#6EE7B7" opacity="0.92"/>
+    <path d="M0,195 C230,165 420,185 660,170 C900,155 1050,135 1200,160 L1200,220 L0,220 Z" fill="#0284C7"/>
+  </svg>
+</section>
+
+</body>
+</html>

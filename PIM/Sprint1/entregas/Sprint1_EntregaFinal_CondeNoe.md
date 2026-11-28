@@ -2,14 +2,42 @@
   @import url('https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&display=swap');
   @page {
     size: A4 portrait;
-    margin: 14mm 15mm 14mm 15mm;
+    margin: 14mm 15mm 16mm 15mm;
+    @bottom-left {
+      content: "SeaSpot — Estudio de Aplicación (Sprint 1)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #475569;
+      font-weight: 600;
+    }
   }
   @page :first {
     margin: 0 !important;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
   }
   @page landscapePage {
     size: A4 landscape;
-    margin: 12mm 14mm 12mm 14mm;
+    margin: 12mm 14mm 15mm 14mm;
+    @bottom-left {
+      content: "SeaSpot — Estudio de Aplicación (Sprint 1)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #475569;
+      font-weight: 600;
+    }
   }
   * {
     box-sizing: border-box;
@@ -141,31 +169,49 @@
     border: 1px solid #bae6fd;
     border-left: 5px solid #0284c7;
     border-radius: 8px;
-    padding: 20px 26px;
-    margin-top: 12px;
+    padding: 16px 24px;
+    margin-top: 6px;
   }
   .indice-box h2 {
     margin-top: 0;
+    margin-bottom: 8px;
     border-bottom: none;
     color: #0369a1;
-    font-size: 1.4em;
+    font-size: 1.32em;
   }
   .indice-lista {
     list-style: none;
     padding: 0;
-    margin: 12px 0 0 0;
+    margin: 6px 0 0 0;
   }
   .indice-lista li {
-    margin: 7px 0;
-    font-size: 0.98em;
+    margin: 3px 0;
+    font-size: 0.86em;
     border-bottom: 1px dashed #cbd5e1;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
+  }
+  .indice-lista li.sub {
+    padding-left: 18px;
+    font-size: 0.81em;
+    border-bottom: 1px dotted #e2e8f0;
+  }
+  .indice-lista li.sub a {
+    font-weight: 400;
+    color: #334155;
   }
   .indice-lista a {
     color: #0f172a;
     text-decoration: none;
     font-weight: 600;
-    display: block;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .indice-lista .pag {
+    color: #0369a1;
+    font-weight: 600;
+    margin-left: 12px;
+    white-space: nowrap;
   }
   .indice-lista a:hover {
     color: #0284c7;
@@ -392,61 +438,74 @@
   <div class="indice-box">
     <h2>Índice de Contenidos</h2>
     <ul class="indice-lista">
-      <li><a href="#sec-1">1. Introducción y Público Objetivo</a></li>
-      <li><a href="#sec-2">2. Listado de Especificaciones (Funcionales, Técnicas y Legales)</a></li>
-      <li><a href="#sec-3">3. Diseño Previo Esquemático (Mapa Web y Wireframes)</a></li>
-      <li><a href="#sec-4">4. Propuesta Visual (Paleta, Tipografía, Logo y Mockups)</a></li>
-      <li><a href="#sec-5">5. Estimación Temporal (Diagrama de Gantt)</a></li>
-      <li><a href="#sec-6">6. Presupuesto (Desarrollo Inicial y Gastos Recurrentes)</a></li>
-      <li><a href="#anexo">Anexo. Documentación de Retos Técnicos y Referencias</a></li>
-      <li><a href="#anexo-1" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A1. Preparación de Entrevista y Sitios de Referencia</a></li>
-      <li><a href="#anexo-2" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A2. Repositorio Git: Enlace y Estructura (DaW)</a></li>
-      <li><a href="#anexo-3" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A3. Hosting y Despliegue de Prueba (Reto 3 DAW)</a></li>
-      <li><a href="#anexo-4" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A4. Fuentes de Datos, Modelo ER y Arquitectura (Reto 4 DWES)</a></li>
-      <li><a href="#anexo-5" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A5. Análisis de Vistas e Interacciones de Usuario</a></li>
-      <li><a href="#anexo-6" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A6. Software Utilizado y Bibliografía</a></li>
-      <li><a href="#anexo-7" style="padding-left: 18px; font-weight: 400; font-size: 0.94em;">A7. Política de Privacidad y Aviso Legal</a></li>
+      <li><a href="#sec-1"><span>1. Introducción y Público Objetivo</span><span class="pag">3</span></a></li>
+      <li><a href="#sec-2"><span>2. Listado de Especificaciones (Funcionales, Técnicas y Legales)</span><span class="pag">4</span></a></li>
+      <li class="sub"><a href="#sec-2"><span>2.1. Requisitos Funcionales (RF) y 2.2. Requisitos Visuales (RV)</span><span class="pag">4</span></a></li>
+      <li class="sub"><a href="#sec-2"><span>2.3. Requisitos Técnicos (RT)</span><span class="pag">5</span></a></li>
+      <li class="sub"><a href="#sec-2"><span>2.4. Requisitos Legales (RL) y 2.5. Matriz de Priorización (MoSCoW)</span><span class="pag">6</span></a></li>
+      <li><a href="#sec-3"><span>3. Diseño Previo Esquemático (Mapa Web y Wireframes)</span><span class="pag">7</span></a></li>
+      <li class="sub"><a href="#sec-3"><span>3.1. Mapa Web y Navegación</span><span class="pag">7</span></a></li>
+      <li class="sub"><a href="#sec-3"><span>3.2. Wireframes Esquemáticos (Móvil y PC)</span><span class="pag">8</span></a></li>
+      <li><a href="#sec-4"><span>4. Propuesta Visual (Paleta, Tipografía, Logo y Mockups)</span><span class="pag">10</span></a></li>
+      <li class="sub"><a href="#sec-4"><span>4.1. Referencias e Inspiración Visual y 4.2. Paleta de Colores</span><span class="pag">10</span></a></li>
+      <li class="sub"><a href="#sec-4"><span>4.3. Tipografías e Iconografía y 4.4. Estudio del Logotipo</span><span class="pag">11</span></a></li>
+      <li class="sub"><a href="#sec-4"><span>4.4.1. Mockups Finales a Color (Móvil Mobile First y Escritorio)</span><span class="pag">12</span></a></li>
+      <li><a href="#sec-5"><span>5. Estimación Temporal (Diagrama de Gantt)</span><span class="pag">13</span></a></li>
+      <li><a href="#sec-6"><span>6. Presupuesto (Desarrollo Inicial y Gastos Recurrentes)</span><span class="pag">14</span></a></li>
+      <li class="sub"><a href="#sec-6"><span>6.1. Presupuesto 1 — Desarrollo y Setup Inicial (Pago único)</span><span class="pag">14</span></a></li>
+      <li class="sub"><a href="#sec-6"><span>6.2. Presupuesto 2 — Gastos Recurrentes Anuales y Condiciones</span><span class="pag">15</span></a></li>
+      <li><a href="#anexo"><span>Anexo. Documentación de Retos Técnicos y Referencias</span><span class="pag">16</span></a></li>
+      <li class="sub"><a href="#anexo-1"><span>A1. Preparación de Entrevista y Sitios de Referencia</span><span class="pag">17</span></a></li>
+      <li class="sub"><a href="#anexo-2"><span>A2. Repositorio Git: Enlace y Estructura</span><span class="pag">18</span></a></li>
+      <li class="sub"><a href="#anexo-3"><span>A3. Hosting y Despliegue de Prueba</span><span class="pag">19</span></a></li>
+      <li class="sub"><a href="#anexo-4"><span>A4. Fuentes de Datos, Modelo ER y Arquitectura</span><span class="pag">20</span></a></li>
+      <li class="sub" style="padding-left: 34px;"><a href="#anexo-4"><span>A4.1. Análisis de Fuentes de Datos y Formatos (Open-Meteo JSON)</span><span class="pag">20</span></a></li>
+      <li class="sub" style="padding-left: 34px;"><a href="#anexo-4"><span>A4.2. Modelo Entidad-Relación y Paso a Tablas (MySQL 8)</span><span class="pag">21</span></a></li>
+      <li class="sub" style="padding-left: 34px;"><a href="#anexo-4"><span>A4.3. Decisión de Arquitectura: Laravel 13 con Vistas Blade</span><span class="pag">25</span></a></li>
+      <li class="sub"><a href="#anexo-5"><span>A5. Análisis de Vistas e Interacciones de Usuario</span><span class="pag">26</span></a></li>
+      <li class="sub"><a href="#anexo-6"><span>A6. Software Utilizado y Bibliografía</span><span class="pag">27</span></a></li>
+      <li class="sub"><a href="#anexo-7"><span>A7. Política de Privacidad, Aviso Legal y Cookies</span><span class="pag">28</span></a></li>
     </ul>
   </div>
 </div>
 
 <!-- ==================== CONTENIDO ==================== -->
 <h2 id="sec-1">1. Introducción y Público Objetivo</h2>
-<p>La práctica de deportes náuticos en la costa de la Safor y la Marina Alta (kitesurf, windsurf, surf, paddle surf o natación en aguas abiertas) depende críticamente de las condiciones del viento y del mar. Actualmente, los deportistas consultan múltiples fuentes independientes (Windy, Windguru, AEMET) con tablas numéricas densas y difíciles de interpretar en la playa bajo la luz del sol.</p>
-<p>A petición de <strong>Quique Savall</strong> (<em>Dunes Kite Piles / Gandia Surf</em>), nace <strong>SeaSpot</strong>: una aplicación web diseñada con enfoque <em>Mobile First</em> que centraliza previsiones meteorológicas y marítimas abiertas (Open-Meteo Weather &amp; Marine API), traduciendo las condiciones en un <strong>semáforo visual de viabilidad (Ideal, Precaución, No apto)</strong> representado mediante un indicador circular porcentual («quesito») para los spots iniciales de <strong>Platja de Piles, Gandia y Dénia</strong>.</p>
-<p><strong>Aclaración de arquitectura de navegación y estudio de mercado:</strong> SeaSpot funciona como una <strong>aplicación dinámica centrada en una vista principal</strong> donde el contenido se actualiza según la playa, el deporte y la franja horaria elegida (acompañada únicamente de las vistas de Acceso/Perfil de usuario y Política Legal). Por otro lado, durante el estudio previo se comprobó que existe en Brasil una aplicación homónima llamada <em>SeaSpot</em>, sin presencia ni actividad comercial en España; para el ámbito académico del proyecto se mantiene el nombre comercial <strong>SeaSpot</strong>, contemplando el registro de un dominio o denominación propia en una hipotética salida comercial.</p>
-<p><strong>Público objetivo prioritario:</strong></p>
+<p>Quien practica deportes náuticos en la costa de la Safor y la Marina Alta (kitesurf, windsurf, surf, paddle surf o natación en aguas abiertas) depende totalmente del viento y del estado del mar. Hoy en día, para decidir si salir al agua, hay que consultar varias webs por separado (Windy, Windguru, AEMET) llenas de tablas numéricas complicadas de leer en la playa a pleno sol.</p>
+<p>Por encargo de <strong>Quique Savall</strong> (<em>Dunes Kite Piles / Gandia Surf</em>), planteamos <strong>SeaSpot</strong>. Es una aplicación web pensada primero para móvil (<em>Mobile First</em>) que junta los datos meteorológicos y marítimos de Open-Meteo (Weather &amp; Marine API) y los resume en un <strong>semáforo visual (Ideal, Precaución, No apto)</strong> con un gráfico circular porcentual («quesito»). De salida cubrirá los spots de <strong>Platja de Piles, Gandia y Dénia</strong>.</p>
+<p><strong>Sobre la navegación y el nombre:</strong> SeaSpot funciona en una <strong>única pantalla principal dinámica</strong> donde los datos cambian al vuelo según la playa, el deporte y la hora que elijas. Aparte de esa vista, solo tiene las pantallas de Acceso/Perfil de usuario y la de Política Legal. En cuanto a la marca, durante la búsqueda previa vimos que ya existe en Brasil una app llamada <em>SeaSpot</em>, aunque no opera en España. Para el proyecto académico mantenemos el nombre, teniendo claro que en un lanzamiento comercial habría que registrar un dominio propio.</p>
+<p><strong>Público objetivo:</strong></p>
 <ul>
-  <li><strong>Deportistas náuticos individuales:</strong> practicantes que necesitan saber en 3 segundos si las condiciones justifican desplazarse y montar el material.</li>
-  <li><strong>Escuelas náuticas y monitores:</strong> instructores que planifican cursos diarios y evalúan ventanas seguras a 4h, 8h y 24h.</li>
-  <li><strong>Bañistas y usuarios costeros:</strong> aficionados que desean consultar temperatura del agua/aire, estado del mar y webcams en directo.</li>
+  <li><strong>Deportistas náuticos:</strong> gente que quiere saber en pocos segundos si merece la pena bajar a la playa y montar el equipo.</li>
+  <li><strong>Escuelas y monitores:</strong> instructores que organizan clases y necesitan revisar ventanas seguras a 4h, 8h y 24h vista.</li>
+  <li><strong>Bañistas y usuarios de playa:</strong> personas que simplemente quieren mirar la temperatura del agua y del aire, el oleaje o la webcam en directo.</li>
 </ul>
 
 <h2 id="sec-2" style="page-break-before: always; break-before: page;">2. Listado de Especificaciones (Funcionales, Técnicas y Legales)</h2>
 
 <h3>2.1. Requisitos Funcionales (RF)</h3>
-<div class="req-box"><span class="req-id">RF-01: Selección del spot costero</span><br>El usuario podrá elegir entre los spots disponibles en la costa (Platja de Piles, Gandia y Dénia), cargando al instante sus mediciones y previsiones en pantalla.</div>
-<div class="req-box"><span class="req-id">RF-02: Consulta de condiciones actuales (viento y mar)</span><br>Acceso inmediato a velocidad del viento en nudos, dirección cardinal, rachas máximas, altura de ola, período en segundos y temperatura del agua y del aire mediante Open-Meteo.</div>
-<div class="req-box"><span class="req-id">RF-03: Previsión meteorológica por franjas horarias (Ahora, +4h, +8h y +24h)</span><br>El usuario podrá consultar la evolución prevista del viento y del oleaje en ventanas de 4, 8 y 24 horas vista con actualización dinámica en pantalla.</div>
-<div class="req-box"><span class="req-id">RF-04: Semáforo de viabilidad por modalidad deportiva</span><br>Indicador circular visual (de 0% a 100%) que traduce las condiciones en tres estados (<em>Ideal</em>, <em>Precaución</em> y <em>No apto</em>) comparando los datos frente a los umbrales de cada deporte.</div>
-<div class="req-box"><span class="req-id">RF-05: Visualización de webcams en directo</span><br>Cada spot integrará acceso directo a la webcam de la playa para comprobar visualmente el estado real del mar y la orilla antes de desplazarse.</div>
-<div class="req-box"><span class="req-id">RF-06: Guardado de perfil, deporte y spot preferido</span><br>Los usuarios registrados podrán editar su perfil (nombre, foto opcional, contraseña) y guardar su deporte y playa preferidos para que carguen por defecto al abrir la aplicación.</div>
-<div class="req-box"><span class="req-id">RF-07: Filtro rápido por modalidad deportiva</span><br>Selector visible en cabecera para alternar entre las modalidades náuticas de playa disponibles (Kitesurf, Windsurf, Surf, Paddle Surf y Natación en aguas abiertas), recalculando el semáforo de viabilidad al instante.</div>
-<div class="req-box"><span class="req-id">RF-08: Asistente conversacional (Chatbot)</span><br>Botón de consulta rápida para que el usuario pueda plantear dudas en lenguaje natural sobre las condiciones previstas del spot y recibir orientación basada en los datos activos.</div>
+<div class="req-box"><span class="req-id">RF-01: Selección del spot costero</span><br>El usuario puede elegir entre las playas disponibles (Platja de Piles, Gandia y Dénia) para cargar sus datos y previsiones en pantalla.</div>
+<div class="req-box"><span class="req-id">RF-02: Consulta de condiciones actuales (viento y mar)</span><br>Muestra al momento la velocidad del viento en nudos, dirección, rachas máximas, altura de ola, período en segundos y temperatura del agua y del aire usando Open-Meteo.</div>
+<div class="req-box"><span class="req-id">RF-03: Previsión meteorológica por franjas horarias (Ahora, +4h, +8h y +24h)</span><br>Permite cambiar la franja horaria para ver cómo evolucionan el viento y el oleaje a 4, 8 y 24 horas vista sin recargar toda la web.</div>
+<div class="req-box"><span class="req-id">RF-04: Semáforo de viabilidad por modalidad deportiva</span><br>Gráfico circular (de 0% a 100%) que resume el estado en tres niveles (<em>Ideal</em>, <em>Precaución</em> y <em>No apto</em>) comparando los datos actuales con los límites de cada deporte.</div>
+<div class="req-box"><span class="req-id">RF-05: Visualización de webcams en directo</span><br>Cada playa incluye acceso directo a su webcam para comprobar cómo está el mar de verdad antes de salir de casa.</div>
+<div class="req-box"><span class="req-id">RF-06: Guardado de perfil, deporte y spot preferido</span><br>Los usuarios registrados pueden editar su perfil (nombre, foto opcional y contraseña) y dejar guardados su deporte y playa favoritos para que salgan por defecto al entrar.</div>
+<div class="req-box"><span class="req-id">RF-07: Filtro rápido por modalidad deportiva</span><br>Botones visibles en la parte superior para cambiar entre Kitesurf, Windsurf, Surf, Paddle Surf y Natación en aguas abiertas, recalculando el semáforo al momento.</div>
+<div class="req-box"><span class="req-id">RF-08: Asistente conversacional (Chatbot)</span><br>Botón de consulta rápida para preguntar dudas sencillas sobre la previsión de ese día y recibir una respuesta basada en los datos del spot activo.</div>
 
 <h3>2.2. Requisitos Visuales (RV)</h3>
-<div class="req-box"><span class="req-id">RV-01: Diseño Mobile First en una columna</span><br>Disposición vertical pensada para usarse con una mano desde el móvil, con botones amplios (mínimo 48 px) y scroll limpio hacia la webcam y el pie de página.</div>
-<div class="req-box"><span class="req-id">RV-02: Gráficos circulares en lugar de tablas densas</span><br>Sustitución de tablas numéricas complejas por un indicador circular («quesito») y tarjetas individuales limpias.</div>
-<div class="req-box"><span class="req-id">RV-03: Alta legibilidad bajo luz solar directa</span><br>Tipografías grandes, cifras destacadas en negrita y alto contraste sobre fondos claros pastel para lectura en la arena.</div>
-<div class="req-box"><span class="req-id">RV-04: Código de color semafórico universal</span><br>Uso consistente de verde esmeralda (<em>Ideal</em>), ámbar (<em>Precaución</em>) y rojo coral (<em>No apto</em> / alertas en directo).</div>
+<div class="req-box"><span class="req-id">RV-01: Diseño Mobile First en una columna</span><br>Diseño vertical pensado para manejarlo con una mano desde el móvil, con botones grandes (mínimo 48 px) y scroll limpio hacia la webcam y el pie de página.</div>
+<div class="req-box"><span class="req-id">RV-02: Gráficos circulares en lugar de tablas densas</span><br>En vez de tablas llenas de números, usamos un indicador circular («quesito») y tarjetas individuales fáciles de leer.</div>
+<div class="req-box"><span class="req-id">RV-03: Alta legibilidad bajo luz solar directa</span><br>Letras grandes, números marcados en negrita y buen contraste sobre fondos claros para que la pantalla se lea bien al sol en la arena.</div>
+<div class="req-box"><span class="req-id">RV-04: Código de color semafórico universal</span><br>Colores claros que todo el mundo entiende: verde (<em>Ideal</em>), ámbar (<em>Precaución</em>) y rojo (<em>No apto</em> o avisos en directo).</div>
 
 <h3>2.3. Requisitos Técnicos (RT)</h3>
-<div class="req-box"><span class="req-id">RT-01: Aplicación web adaptable sin instalación</span><br>Acceso directo desde navegador móvil o escritorio sin descarga en tiendas de aplicaciones.</div>
-<div class="req-box"><span class="req-id">RT-02: Integración con APIs públicas abiertas (Open-Meteo)</span><br>Consumo desde servidor de los endpoints gratuitos Weather API y Marine API sin necesidad de licencias ni claves de pago.</div>
-<div class="req-box"><span class="req-id">RT-03: Caché persistente en base de datos MySQL</span><br>Almacenamiento horario en MySQL (refresco automático si los datos superan 30 minutos) para acelerar la carga y tolerar cortes temporales de la API externa.</div>
-<div class="req-box"><span class="req-id">RT-04: Arquitectura MVC en servidor (Laravel 13)</span><br>Cálculo de idoneidad y gestión de sesiones centralizados en PHP en el servidor, usando vistas Blade con JavaScript puntual para transiciones fluidas.</div>
-<div class="req-box"><span class="req-id">RT-05: Tiempo de respuesta optimizado</span><br>Carga inicial de la pantalla principal inferior a 3 segundos en conexión móvil 4G gracias a la caché local en base de datos.</div>
-<div class="req-box"><span class="req-id">RT-06: Compatibilidad y resolución mínima</span><br>Soporte completo para las últimas versiones de Chrome, Safari y Firefox, con diseño adaptado desde anchos mínimos de 360 px en móvil hasta escritorio.</div>
+<div class="req-box"><span class="req-id">RT-01: Aplicación web adaptable sin instalación</span><br>Se abre directamente desde el navegador del móvil o del ordenador, sin tener que instalar nada desde tiendas de apps.</div>
+<div class="req-box"><span class="req-id">RT-02: Conexión con APIs gratuitas (Open-Meteo)</span><br>El servidor consulta los endpoints abiertos Weather API y Marine API sin necesitar licencias ni claves de pago.</div>
+<div class="req-box"><span class="req-id">RT-03: Caché en base de datos MySQL</span><br>Las previsiones se guardan en MySQL y se refrescan si pasan más de 30 minutos. Así la web carga más rápido y sigue funcionando si la API externa falla un momento.</div>
+<div class="req-box"><span class="req-id">RT-04: Arquitectura MVC en servidor (Laravel 13)</span><br>El cálculo del semáforo y las sesiones se gestionan en el servidor con PHP (Laravel 13) y vistas Blade, usando JavaScript solo para hacer más fluida la interfaz.</div>
+<div class="req-box"><span class="req-id">RT-05: Tiempo de respuesta optimizado</span><br>La pantalla principal debe cargar en menos de 3 segundos con conexión móvil 4G gracias a la caché guardada en la base de datos.</div>
+<div class="req-box"><span class="req-id">RT-06: Compatibilidad y resolución mínima</span><br>Funcionamiento correcto en las últimas versiones de Chrome, Safari y Firefox, adaptado desde móviles de 360 px de ancho hasta pantallas de escritorio.</div>
 
 <h3>2.4. Requisitos Legales (RL)</h3>
 <div class="req-box"><span class="req-id">RL-01: Descargo de responsabilidad náutica</span><br>Aviso visible en el botón de ayuda <strong>[?]</strong> y en el pie de página indicando que las previsiones son orientativas y la seguridad en el mar depende siempre del usuario.</div>
@@ -466,28 +525,28 @@
   </tbody>
 </table>
 
-<div style="page-break-inside: avoid; break-inside: avoid;">
-<h2 id="sec-3">3. Diseño Previo Esquemático (Mapa Web y Wireframes)</h2>
+<div style="page-break-before: always; break-before: page; page-break-inside: avoid; break-inside: avoid;">
+<h2 id="sec-3" style="margin-top: 0;">3. Diseño Previo Esquemático (Mapa Web y Wireframes)</h2>
 
 <h3>3.1. Mapa Web y Navegación</h3>
-<p>La arquitectura de navegación de SeaSpot se organiza alrededor de una pantalla principal dinámica, complementada por los accesos en cabecera y pie de página:</p>
-<div style="display: flex; gap: 18px; align-items: flex-start; width: 100%; margin-top: 10px;">
-  <div style="flex: 0 0 44%; min-width: 0; font-size: 0.9em;">
-    <ul style="padding-left: 18px; margin: 0;">
-      <li style="margin-bottom: 10px;"><strong>Cabecera (Header):</strong> incluye el logotipo y marca <strong>SeaSpot</strong>, botón de acceso al asistente Chatbot, botón de ayuda y descargo marítimo <strong>[?]</strong>, y el botón de Perfil de Usuario (para iniciar sesión, registrarse o editar nombre, foto de perfil y las preferencias de deporte y playa guardadas en el perfil).</li>
-      <li style="margin-bottom: 10px;"><strong>Bloque Principal (Spot Activo):</strong> muestra el selector de deporte, el indicador circular («quesito») de viabilidad, el selector horario (<em>Ahora, +4h, +8h, +24h</em>), el selector de playa y las tarjetas con viento, rachas, altura de ola, período, temperatura del aire y temperatura del agua.</li>
-      <li><strong>Zona Inferior con Scroll (Webcam, Otras Playas y Footer):</strong> para no recargar la pantalla inicial en móvil, la <strong>webcam en directo</strong> se ubica inmediatamente debajo de las tarjetas métricas al hacer scroll, seguida de las tarjetas compactas del resto de playas monitorizadas y del <strong>pie de página (footer)</strong> con copyright, enlace a la Política Legal y redes sociales.</li>
+<p>El mapa de navegación de SeaSpot, generado con <strong>Mermaid</strong>, parte de una sola pantalla principal dinámica donde la información cambia según la playa, el deporte y la hora elegida, agilizando el uso en móvil.</p>
+<div style="display: flex; gap: 16px; align-items: flex-start; width: 100%; margin-top: 8px;">
+  <div style="flex: 0 0 44%; min-width: 0; font-size: 0.88em; line-height: 1.45;">
+    <ul style="padding-left: 16px; margin: 0;">
+      <li style="margin-bottom: 10px;"><strong>Cabecera (Header):</strong> barra superior fija con el logo <strong>SeaSpot</strong>, botón del Chatbot, botón de ayuda <strong>[?]</strong> con el aviso marítimo y acceso al perfil (login, registro y preferencias favoritas de deporte y playa).</li>
+      <li style="margin-bottom: 10px;"><strong>Bloque Principal (Spot Activo):</strong> concentra los datos de Open-Meteo (cacheados en MySQL): selector de deporte, gráfico circular («quesito»), franjas horarias (<em>Ahora, +4h, +8h, +24h</em>), selector de playa y seis tarjetas (viento, rachas, ola, período, aire y agua).</li>
+      <li><strong>Zona Inferior con Scroll (Webcam, Otras Playas y Footer):</strong> la <strong>webcam en directo</strong> queda bajo las tarjetas para no saturar la vista inicial, seguida de tarjetas rápidas de otras playas (Gandia, Dénia) y del <strong>pie de página (footer)</strong> con copyright, Política Legal y redes sociales.</li>
     </ul>
   </div>
   <div style="flex: 1 1 56%; min-width: 0; text-align: center;">
-    <img src="../multimedia/DiagramaMapa_vertical.png" alt="Mapa de Navegación de SeaSpot" style="max-width: 100%; max-height: 175mm; width: auto; height: auto; display: block; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 8px;">
+    <img src="../multimedia/DiagramaMapa_vertical.png" alt="Mapa de Navegación de SeaSpot" style="max-width: 100%; max-height: 158mm; width: auto; height: auto; display: block; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 8px;">
   </div>
 </div>
 </div>
 
 <div style="page-break-before: always; break-before: page; page-break-inside: avoid; break-inside: avoid;">
 <h3>3.2. Wireframes Esquemáticos (Móvil y PC)</h3>
-<p>Los wireframes representan la <strong>estructura funcional esquemática</strong> de las vistas principales de SeaSpot, previos al diseño final con color y recursos gráficos. Se elaboraron siguiendo el enfoque <strong>Mobile First</strong>: primero se diseñó la experiencia en pantalla reducida (priorización de contenido, jerarquía vertical, accesibilidad táctil) y se escaló después al escritorio, añadiendo disposición en dos columnas.</p>
+<p>Estos esquemas muestran la estructura básica de SeaSpot antes de meter colores ni diseño gráfico. Se han planteado primero para móvil (<em>Mobile First</em>): botones táctiles amplios (mínimo 48 px), lectura vertical con una sola mano y cifras grandes para verlas bien al sol. Las vistas secundarias de acceso (login/registro) y perfil de usuario se plantean en esta fase como formularios simples, ampliables en versiones posteriores. Después se adaptó a escritorio en dos columnas para evitar scroll innecesario.</p>
 
 <div style="display: flex; gap: 20px; align-items: flex-start; padding: 8px 0;">
   <!-- Columna izquierda: Wireframe Móvil -->
@@ -515,7 +574,7 @@
         <tr><td><strong>Panel de estado actual</strong></td><td>Indicador circular de viabilidad en tiempo real para el spot activo (<em>Platja de Piles</em>).</td></tr>
         <tr><td><strong>Selector horario y spot</strong></td><td>Filtro temporal (<em>Ahora, +4h, +8h, +24h</em>) y desplegable para cambiar de playa.</td></tr>
         <tr><td><strong>Rejilla de 6 métricas</strong></td><td>Tarjetas 2×3 con Viento, Rachas, Altura de Olas, Periodo, Temp. Aire y Temp. Agua.</td></tr>
-        <tr><td><strong>Webcam en directo</strong></td><td>Contenedor multimedia con etiqueta <code>● EN DIRECTO</code> para comprobación visual del mar.</td></tr>
+        <tr><td><strong>Webcam en directo</strong></td><td>Contenedor multimedia con etiqueta ● EN DIRECTO para comprobación visual del mar.</td></tr>
         <tr><td><strong>Otras playas</strong></td><td>Listado compacto de spots cercanos (Gandia, Dénia, Oliva) con su porcentaje de viabilidad.</td></tr>
         <tr><td><strong>Pie de página (Footer)</strong></td><td>Copyright, Aviso Legal, Política de Privacidad y enlaces a redes sociales.</td></tr>
       </tbody>
@@ -553,23 +612,33 @@
 
 <h3>4.1. Referencias e Inspiración Visual</h3>
 <ul>
-  <li><strong>Windy.com:</strong> inspiración en la orientación cardinal intuitiva del viento y lectura rápida por iconos.</li>
-  <li><strong>Apple Weather / Marine Cards:</strong> diseño modular en tarjetas limpias de esquinas redondeadas para aislar cada magnitud meteorológica bajo luz solar.</li>
-  <li><strong>Open-Meteo &amp; Puertos del Estado:</strong> rigor en unidades técnicas (nudos, altura significativa de ola, período en segundos).</li>
+  <li><strong>Windy.com:</strong> referencia para indicar la dirección del viento de forma clara y rápida con flechas e iconos.</li>
+  <li><strong>Apple Weather / tarjetas limpias:</strong> uso de tarjetas separadas y con bordes redondeados para no mezclar datos y que se lean fácil al sol.</li>
+  <li><strong>Open-Meteo y Puertos del Estado:</strong> referencia para mantener unidades reales que entienden los deportistas (nudos, altura de ola en metros y período en segundos).</li>
 </ul>
 
 <h3>4.2. Paleta de Colores y Muestras</h3>
-<table>
+<p style="font-size: 0.9em; margin: 4px 0 8px 0;">Se combinan varios tonos azules y turquesa relacionados con el mar (para fondos suaves, cabeceras, olas y acentos) con los colores objetivos de señalización del semáforo para decidir en segundos:</p>
+<table style="font-size: 0.85em; margin: 8px 0;">
   <thead>
-    <tr><th style="width: 12%; text-align: center;">Muestra</th><th style="width: 22%;">Color / Tono</th><th style="width: 18%;">Código HEX</th><th>Función y Uso en SeaSpot</th></tr>
+    <tr><th style="width: 14%; text-align: center; padding: 5px 8px;">Muestra</th><th style="width: 24%; padding: 5px 8px;">Color / Tono</th><th style="width: 20%; padding: 5px 8px;">Código HEX</th><th style="padding: 5px 8px;">Función y Uso en SeaSpot</th></tr>
   </thead>
   <tbody>
-    <tr><td style="text-align: center;"><span class="color-swatch" style="background-color: #0284C7;"></span></td><td><strong>Azul Océano</strong></td><td><code>#0284C7</code></td><td>Color principal de marca: botones activos, filtros seleccionados y enlaces.</td></tr>
-    <tr><td style="text-align: center;"><span class="color-swatch" style="background-color: #0F172A;"></span></td><td><strong>Azul Marino Oscuro</strong></td><td><code>#0F172A</code></td><td>Textos principales, cifras de datos e iconos de alto contraste.</td></tr>
-    <tr><td style="text-align: center;"><span class="color-swatch" style="background-color: #EBF7FC;"></span></td><td><strong>Celeste Niebla / Blanco</strong></td><td><code>#EBF7FC</code> / <code>#FFFFFF</code></td><td>Fondos suaves y tarjetas limpias pensadas para lectura en exteriores.</td></tr>
-    <tr><td style="text-align: center;"><span class="color-swatch" style="background-color: #10B981;"></span></td><td><strong>Verde Esmeralda</strong></td><td><code>#10B981</code></td><td>Estado <em>Ideal</em> en el semáforo y puntos de actualización en vivo.</td></tr>
-    <tr><td style="text-align: center;"><span class="color-swatch" style="background-color: #F59E0B;"></span></td><td><strong>Ámbar / Arena</strong></td><td><code>#F59E0B</code> / <code>#FED7AA</code></td><td>Estado <em>Precaución</em> en condiciones intermedias.</td></tr>
-    <tr><td style="text-align: center;"><span class="color-swatch" style="background-color: #EF4444;"></span></td><td><strong>Rojo Coral</strong></td><td><code>#EF4444</code></td><td>Estado <em>No apto</em>, alertas críticas e indicador <code>● EN DIRECTO</code>.</td></tr>
+    <tr><td style="text-align: center; padding: 5px 8px;"><span class="color-swatch" style="background-color: #0284C7;"></span></td><td style="padding: 5px 8px;"><strong>Azul Océano</strong></td><td style="padding: 5px 8px;"><code>#0284C7</code></td><td style="padding: 5px 8px;">Color principal de marca: botones activos, filtros seleccionados y enlaces.</td></tr>
+    <tr><td style="text-align: center; padding: 5px 8px;"><span class="color-swatch" style="background-color: #0369A1;"></span></td><td style="padding: 5px 8px;"><strong>Azul Profundo</strong></td><td style="padding: 5px 8px;"><code>#0369A1</code></td><td style="padding: 5px 8px;">Titulares de sección, iconos de cabecera y estados activos/hover.</td></tr>
+    <tr><td style="text-align: center; padding: 5px 8px;"><span class="color-swatch" style="background-color: #7DD3FC;"></span></td><td style="padding: 5px 8px;"><strong>Azul Cielo / Agua</strong></td><td style="padding: 5px 8px;"><code>#7DD3FC</code> / <code>#60A5FA</code></td><td style="padding: 5px 8px;">Bordes suaves de tarjetas, gráficas de fondo y elementos decorativos.</td></tr>
+    <tr><td style="text-align: center; padding: 5px 8px;"><span class="color-swatch" style="background-color: #6EE7B7;"></span></td><td style="padding: 5px 8px;"><strong>Turquesa / Mint Aqua</strong></td><td style="padding: 5px 8px;"><code>#6EE7B7</code></td><td style="padding: 5px 8px;">Acento fresco costero en detalles gráficos, ondas y distintivos de agua.</td></tr>
+    <tr><td style="text-align: center; padding: 5px 8px;"><span class="color-swatch" style="background-color: #0F172A;"></span></td><td style="padding: 5px 8px;"><strong>Azul Marino Oscuro</strong></td><td style="padding: 5px 8px;"><code>#0F172A</code></td><td style="padding: 5px 8px;">Textos principales y cifras clave con alto contraste al sol.</td></tr>
+    <tr><td style="text-align: center; padding: 5px 8px;"><span class="color-swatch" style="background-color: #EBF7FC;"></span></td><td style="padding: 5px 8px;"><strong>Celeste Niebla / Blanco</strong></td><td style="padding: 5px 8px;"><code>#EBF7FC</code> / <code>#FFFFFF</code></td><td style="padding: 5px 8px;">Fondos claros y tarjetas limpias pensadas para lectura en exteriores.</td></tr>
+    <tr>
+      <td style="text-align: center; padding: 5px 8px; white-space: nowrap;">
+        <span class="color-swatch" style="background-color: #10B981; width: 16px;"></span>
+        <span class="color-swatch" style="background-color: #F59E0B; width: 16px;"></span>
+        <span class="color-swatch" style="background-color: #EF4444; width: 16px;"></span>
+      </td>
+      <td style="padding: 5px 8px;"><strong>Semáforo de Viabilidad</strong></td>
+      <td style="padding: 5px 8px;"><code>#10B981</code> / <code>#F59E0B</code> / <code>#EF4444</code></td>
+      <td style="padding: 5px 8px;">Señalización objetiva: Verde (<em>Ideal</em>), Ámbar (<em>Precaución</em>) y Rojo (<em>No apto</em> / En directo).</td></tr>
   </tbody>
 </table>
 
@@ -593,13 +662,13 @@
 </div>
 
 <h3>4.4. Estudio del Logotipo y Mockups a Color</h3>
-<p>Partiendo de la revisión del primer diseño, se ha simplificado el logotipo eliminando el círculo exterior y las marcas de la brújula para ganar limpieza y legibilidad en pantallas pequeñas. El resultado combina una ola estilizada con la estrella polar en un trazo más directo y fácil de reconocer. En la siguiente lámina se muestra el símbolo principal, la versión horizontal con el nombre <strong>SeaSpot</strong>, la adaptación a icono de aplicación, el favicon para navegador y la paleta cromática base:</p>
+<p>Respecto a la primera versión, hemos limpiado el logotipo quitando las marcas pequeñas de graduación para que no se empaste en pantallas pequeñas; combina una ola con la rosa de los vientos para reflejar mar y orientación en un vistazo. En la lámina se ven el isotipo, la versión vertical con <strong>SeaSpot</strong>, la versión apaisada para la cabecera (AppBar), el icono de app, el favicon (32x32), la versión B/N y la paleta:</p>
 <div class="diagrama-contenedor">
   <img src="../multimedia/logo_seaspot_variantes.jpg" alt="Estudio y Variaciones del Logotipo SeaSpot" style="max-width: 100%; max-height: 120mm; width: auto; border: 1px solid #cbd5e1; border-radius: 8px;">
 </div>
 <div style="page-break-before: always; break-before: page; page-break-inside: avoid; break-inside: avoid;">
 <h3>4.4.1. Mockups Finales a Color (Móvil Mobile First y Escritorio)</h3>
-<p>A la izquierda se muestra el diseño completo de la versión móvil en formato <em>Mobile First</em> (scroll vertical con semáforo de viabilidad, selector horario, 6 tarjetas métricas, webcam en directo, otras playas y pie de página). A la derecha se presenta su adaptación a pantalla de escritorio:</p>
+<p>A la izquierda se ve cómo queda la versión móvil siguiendo el diseño <em>Mobile First</em> (una columna con el semáforo, selector horario, las 6 tarjetas de datos, webcam en directo, otras playas y pie de página). A la derecha está la adaptación a escritorio en dos columnas, aprovechando el ancho de pantalla para mostrar datos y webcam a la vez:</p>
 <div style="display: flex; gap: 16px; align-items: flex-start; width: 100%; margin-top: 8px;">
   <div style="flex: 0 0 38%; min-width: 0; text-align: center;">
     <img src="../multimedia/mockup_mobile_largo_v2.png" alt="Mockup Móvil SeaSpot" style="max-width: 100%; max-height: 225mm; width: auto; height: auto; border: 1px solid #cbd5e1; border-radius: 8px; display: block; margin: 0 auto;">
@@ -621,36 +690,41 @@
 <h2 id="sec-6">6. Presupuesto (Desarrollo Inicial y Gastos Recurrentes)</h2>
 
 <div class="no-break" style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.88em;">
-  <strong>Presupuesto N.º:</strong> <code>SP-2026-001</code> &nbsp;|&nbsp; <strong>Fecha:</strong> 27/11/2026 &nbsp;|&nbsp; <strong>Validez:</strong> 30 días naturales<br>
+  <strong>Presupuesto N.º:</strong> SP-2026-001 &nbsp;|&nbsp; <strong>Fecha:</strong> 27/11/2026 &nbsp;|&nbsp; <strong>Validez:</strong> 30 días naturales<br>
   <strong>Emisor:</strong> Noé Conde Vila (Desarrollo Web Full-Stack — NIF: 00000000X, Gandia, Valencia)<br>
   <strong>Cliente:</strong> Enrique Savall Seguí — <em>Dunes Kite Piles / Gandia Surf</em> (NIF: B00000000, Piles, Valencia)
 </div>
 
 <h3>6.1. Presupuesto 1 — Desarrollo y Setup Inicial (Pago único)</h3>
-<p>Se aplica una tarifa competitiva de perfil junior/medio (<strong>35 €/h</strong> en desarrollo técnico y <strong>30 €/h</strong> en análisis, gestión, QA y despliegue), acorde a la horquilla del proyecto para una pyme local. El estudio previo de interfaz y marca se incluye bonificado al 100 %.</p>
+<p>Tarifa aplicada: <strong>35 €/h</strong> para desarrollo técnico y <strong>30 €/h</strong> para análisis, gestión, QA y despliegue —perfil junior/medio acorde a una pyme local. El estudio previo de interfaz y marca queda bonificado al 100&nbsp;%.</p>
 
-<table>
+<table style="font-size: 0.83em; margin: 8px 0;">
   <thead>
     <tr>
-      <th>Concepto</th>
-      <th style="width: 9%; text-align: center;">Horas</th>
-      <th style="width: 11%; text-align: right;">€/h</th>
-      <th style="width: 18%; text-align: right;">Importe (sin IVA)</th>
+      <th style="padding: 5px 8px;">Bloque / Concepto</th>
+      <th style="width: 9%; text-align: center; padding: 5px 8px;">Horas</th>
+      <th style="width: 11%; text-align: right; padding: 5px 8px;">€/h</th>
+      <th style="width: 18%; text-align: right; padding: 5px 8px;">Importe (sin IVA)</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td>Análisis de requisitos y reuniones con el cliente</td><td style="text-align: center;">5</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">150,00 €</td></tr>
-    <tr><td>Estudio UI/UX, wireframes, mockups y logotipo <em>(valor ref. 420,00 € — bonificado 100 %)</em></td><td style="text-align: center;">—</td><td style="text-align: right;">—</td><td style="text-align: right;"><strong>0,00 €</strong></td></tr>
-    <tr><td>Diseño de BBDD MySQL (4 tablas, migraciones y seeders)</td><td style="text-align: center;">6</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">210,00 €</td></tr>
-    <tr><td>Integración APIs Open-Meteo (Weather &amp; Marine), caché MySQL y refresco</td><td style="text-align: center;">14</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">490,00 €</td></tr>
-    <tr><td>Motor de evaluación y semáforo (umbrales por deporte y selector horario)</td><td style="text-align: center;">10</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">350,00 €</td></tr>
-    <tr><td>Sistema de usuarios: registro, login, perfil y preferencias</td><td style="text-align: center;">10</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">350,00 €</td></tr>
-    <tr><td>Frontend Blade Mobile First (semáforo, selector de spot y webcams)</td><td style="text-align: center;">22</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">770,00 €</td></tr>
-    <tr><td>Chatbot básico de consulta rápida sobre condiciones del spot <em>(módulo opcional)</em></td><td style="text-align: center;">8</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">280,00 €</td></tr>
-    <tr><td>Aviso legal, política de privacidad y cookies (RGPD / LSSI)</td><td style="text-align: center;">4</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">120,00 €</td></tr>
-    <tr><td>Pruebas funcionales, responsive y corrección de errores</td><td style="text-align: center;">8</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">240,00 €</td></tr>
-    <tr><td>Despliegue: hosting, dominio, SSL, cron y puesta en marcha</td><td style="text-align: center;">6</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">180,00 €</td></tr>
-    <tr><td>Formación al cliente y manual básico de uso</td><td style="text-align: center;">3</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">90,00 €</td></tr>
+    <tr style="background-color:#f0f9ff;"><td colspan="4"><strong>Análisis y diseño previo</strong></td></tr>
+    <tr><td style="padding-left: 16px;">Reuniones con el cliente y recogida de requisitos</td><td style="text-align: center;">5</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">150,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Estudio UI/UX, wireframes, mockups y logotipo <em>(valor ref. 420,00 € — bonificado 100&nbsp;%)</em></td><td style="text-align: center;">—</td><td style="text-align: right;">—</td><td style="text-align: right;"><strong>0,00 €</strong></td></tr>
+    <tr><td style="padding-left: 16px;">Diseño de base de datos MySQL (4 tablas, migraciones y seeders)</td><td style="text-align: center;">6</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">210,00 €</td></tr>
+    <tr style="background-color:#f0f9ff;"><td colspan="4"><strong>Backend</strong></td></tr>
+    <tr><td style="padding-left: 16px;">Integración APIs Open-Meteo (meteorología y oleaje), caché en MySQL y refresco automático</td><td style="text-align: center;">14</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">490,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Motor de evaluación de idoneidad y semáforo por deporte y franja horaria</td><td style="text-align: center;">10</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">350,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Sistema de usuarios: registro, login, perfil y preferencias guardadas</td><td style="text-align: center;">10</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">350,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Chatbot de consulta rápida sobre condiciones del spot <em>(módulo opcional)</em></td><td style="text-align: center;">8</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">280,00 €</td></tr>
+    <tr style="background-color:#f0f9ff;"><td colspan="4"><strong>Frontend</strong></td></tr>
+    <tr><td style="padding-left: 16px;">Vistas Blade Mobile First: pantalla principal, semáforo, selector de spot y webcams</td><td style="text-align: center;">22</td><td style="text-align: right;">35,00 €</td><td style="text-align: right;">770,00 €</td></tr>
+    <tr style="background-color:#f0f9ff;"><td colspan="4"><strong>Legal, calidad y despliegue</strong></td></tr>
+    <tr><td style="padding-left: 16px;">Aviso legal, política de privacidad y cookies (RGPD / LSSI)</td><td style="text-align: center;">4</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">120,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Pruebas funcionales, responsive y corrección de errores</td><td style="text-align: center;">8</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">240,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Despliegue: hosting, dominio, SSL, cron y puesta en marcha</td><td style="text-align: center;">6</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">180,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Formación al cliente y manual básico de uso</td><td style="text-align: center;">3</td><td style="text-align: right;">30,00 €</td><td style="text-align: right;">90,00 €</td></tr>
+    <tr><td style="padding-left: 16px;">Licencias de software y APIs (Laravel 13, MySQL, Open-Meteo y capa gratuita IA)</td><td style="text-align: center;">—</td><td style="text-align: right;">—</td><td style="text-align: right;"><strong>0,00 €</strong></td></tr>
     <tr><td colspan="3" style="text-align: right;"><strong>Base Imponible (96 horas)</strong></td><td style="text-align: right;"><strong>3.230,00 €</strong></td></tr>
     <tr><td colspan="3" style="text-align: right;">IVA (21 %)</td><td style="text-align: right;">678,30 €</td></tr>
     <tr style="background-color: #e0f2fe;"><td colspan="3" style="text-align: right;"><strong>TOTAL PRESUPUESTO 1 (IVA incluido)</strong></td><td style="text-align: right;"><strong>3.908,30 €</strong></td></tr>
@@ -658,7 +732,7 @@
 </table>
 
 <h3>6.2. Presupuesto 2 — Gastos Recurrentes Anuales</h3>
-<table>
+<table style="font-size: 0.84em; margin: 8px 0;">
   <thead>
     <tr>
       <th>Concepto</th>
@@ -667,7 +741,7 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td>Reserva de dominio (<code>.es</code> / <code>.com</code>)</td><td>Registro y renovación anual a nombre del cliente</td><td style="text-align: right;">15,00 €</td></tr>
+    <tr><td>Reserva de dominio (.es / .com)</td><td>Registro y renovación anual a nombre del cliente</td><td style="text-align: right;">15,00 €</td></tr>
     <tr><td>Hosting compartido / VPS básico con SSL</td><td>Alojamiento PHP 8.5 + MySQL (a coste según proveedor comercial)</td><td style="text-align: right;">90,00 €</td></tr>
     <tr><td>Posicionamiento SEO local básico</td><td>Revisión trimestral (1 h/trimestre), metadatos y Search Console</td><td style="text-align: right;">120,00 €</td></tr>
     <tr><td>Mantenimiento técnico básico</td><td>Actualizaciones de seguridad, copias y vigilancia de APIs (0,5 h/mes)</td><td style="text-align: right;">180,00 €</td></tr>
@@ -677,36 +751,429 @@
   </tbody>
 </table>
 
-<div class="no-break">
-<p style="font-size: 0.86em; color: #334155;"><strong>Condiciones y notas comerciales:</strong></p>
-<ul style="font-size: 0.86em; color: #334155;">
-  <li><strong>Forma de pago y garantía:</strong> 50 % a la aceptación del presupuesto y 50 % a la entrega final; incluye 3 meses de garantía ante errores de funcionamiento y titularidad íntegra del código, dominio y hosting para el cliente.</li>
-  <li><strong>Opciones de ajuste y ampliaciones:</strong> el módulo de Chatbot es opcional (−280,00 € de base si se pospone). Las horas extra fuera de alcance se facturan a 35,00 €/h.</li>
-  <li><strong>Licencias y servicios externos:</strong> el plan gratuito de Open-Meteo está orientado a uso no comercial; en explotación comercial se revisarán sus planes vigentes. Las webcams dependerán de fuentes propias del cliente o de terceros con autorización de inserción.</li>
+<div class="no-break" style="font-size: 0.84em; line-height: 1.38;">
+<p style="color: #334155; margin: 6px 0 4px 0;"><strong>Condiciones y notas:</strong></p>
+<ul style="color: #334155; margin: 0;">
+  <li><strong>Forma de pago y garantía:</strong> 50 % al aceptar el presupuesto y 50 % al entregar la web. Incluye 3 meses de garantía frente a fallos y la propiedad total del código, dominio y hosting para el cliente.</li>
+  <li><strong>Opciones y cambios:</strong> el módulo de Chatbot es opcional (−280,00 € de base si se deja para más adelante). Cualquier tarea extra fuera de este presupuesto se facturará a 35,00 €/h.</li>
+  <li><strong>Servicios externos:</strong> el plan gratuito de Open-Meteo es para uso no comercial; si la web pasa a explotación comercial habrá que contratar su plan correspondiente. Las webcams dependerán de fuentes propias del cliente o enlaces con permiso de inserción.</li>
 </ul>
 </div>
 
-<h2 id="anexo">Anexo. Documentación de Retos Técnicos y Referencias</h2>
+<!-- ==================== SEMI-PORTADA DE ANEXOS ==================== -->
+<div style="page-break-before: always; break-before: page; page-break-after: always; break-after: page; height: 255mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+  <div style="width: 82%; border-top: 2px solid #0284c7; border-bottom: 2px solid #0284c7; padding: 36px 20px;">
+    <p style="font-size: 0.95em; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0369a1; margin: 0 0 10px 0;">SeaSpot — Sprint 1</p>
+    <h2 id="anexo" style="font-size: 2.1em; color: #0f172a; border-bottom: none; margin: 0 0 12px 0; padding: 0;">ANEXO</h2>
+    <p style="font-size: 1.08em; color: #334155; margin: 0 0 22px 0;">Documentación de Retos Técnicos, Fuentes de Datos y Referencias</p>
+    <div style="text-align: left; display: inline-block; font-size: 0.92em; color: #334155; line-height: 1.7;">
+      <strong>A1.</strong> Preparación de Entrevista y Sitios de Referencia<br>
+      <strong>A2.</strong> Repositorio Git: Enlace y Estructura<br>
+      <strong>A3.</strong> Hosting y Despliegue de Prueba<br>
+      <strong>A4.</strong> Fuentes de Datos, Modelo ER y Arquitectura<br>
+      <strong>A5.</strong> Análisis de Vistas e Interacciones de Usuario<br>
+      <strong>A6.</strong> Software Utilizado y Bibliografía<br>
+      <strong>A7.</strong> Política de Privacidad, Aviso Legal y Cookies
+    </div>
+  </div>
+</div>
 
 <h3 id="anexo-1">A1. Preparación de Entrevista y Sitios de Referencia</h3>
-<p><em>(Pendiente de completar: resumen de preparación de entrevista y webs de referencia del Sprint 0).</em></p>
 
-<h3 id="anexo-2">A2. Repositorio Git: Enlace y Estructura (DaW)</h3>
-<p><em>(Pendiente de completar: enlace al repositorio, ramas y estructura de carpetas).</em></p>
+<h4>A1.1. Guion y Preparación de la Entrevista</h4>
+<p>Antes de la reunión con el cliente (<strong>Quique Savall</strong>, <em>Dunes Kite Piles / Gandia Surf</em>, celebrada el 14 de octubre de 2026 por Teams), preparamos un guion en cinco bloques para concretar qué necesitaba la aplicación y evitar suposiciones:</p>
+<ul>
+  <li><strong>Perfil de usuarios:</strong> qué plataformas consultan hoy en día (Windy, Windguru), qué les resulta incómodo y si saben leer tablas de nudos y períodos o prefieren un resumen visual directo.</li>
+  <li><strong>Variables críticas:</strong> qué datos deciden si merece la pena bajar a la playa (viento, rachas, altura de ola, período) y qué franjas horarias son útiles (Ahora, +4h, +8h, +24h).</li>
+  <li><strong>Lectura en exteriores:</strong> cómo asegurar que la pantalla se vea bien al sol en la arena (contraste alto, cifras grandes y código de color semafórico).</li>
+  <li><strong>Acceso y personalización:</strong> qué funciones deben ser abiertas sin registro y qué ventajas aporta tener cuenta (guardar deporte y playa favoritos).</li>
+  <li><strong>Cálculo de viabilidad y Chatbot:</strong> cómo traducir los datos meteorológicos a un porcentaje de viabilidad (0 % a 100 %) y qué dudas rápidas podría resolver un asistente en pantalla.</li>
+</ul>
 
-<h3 id="anexo-3">A3. Hosting y Despliegue de Prueba (Reto 3 DAW)</h3>
-<p><em>(Pendiente de completar: resumen de comparativa, InfinityFree + MySQL y capturas clave del Reto 3).</em></p>
+<h4>A1.2. Sitios Web de Referencia</h4>
+<p>Para definir el enfoque visual y los datos técnicos de SeaSpot, revisamos cuatro plataformas reales del sector:</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Web de referencia</th>
+      <th style="width: 38%;">Qué tomamos como referencia</th>
+      <th style="width: 40%;">Qué mejoramos en SeaSpot</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Windy.com</strong><br><a href="https://www.windy.com" target="_blank">windy.com</a></td>
+      <td>Claridad de iconos, flechas de dirección del viento y lectura rápida por colores.</td>
+      <td>Quitamos la sobrecarga de mapas y capas avanzadas para ir directo al diagnóstico por deporte.</td>
+    </tr>
+    <tr>
+      <td><strong>Windguru</strong><br><a href="https://www.windguru.cz" target="_blank">windguru.cz</a></td>
+      <td>Precisión en unidades náuticas (nudos, rachas, período de ola en segundos).</td>
+      <td>Sustituimos las tablas numéricas densas por un semáforo circular y tarjetas grandes fáciles de leer al sol.</td>
+    </tr>
+    <tr>
+      <td><strong>Puertos del Estado</strong><br><a href="https://portus.puertos.es" target="_blank">portus.puertos.es</a></td>
+      <td>Referencia técnica en variables marinas (altura significativa de ola y temperatura del agua).</td>
+      <td>Interfaz adaptada al móvil (<em>Mobile First</em>) en lugar de un visor pensado para escritorio.</td>
+    </tr>
+    <tr>
+      <td><strong>AEMET</strong><br><a href="https://www.aemet.es" target="_blank">aemet.es</a></td>
+      <td>Criterios de avisos por viento y fenómenos costeros en la Comunidad Valenciana.</td>
+      <td>Enfoque práctico centrado en spots concretos (Piles, Gandia, Dénia) y deportes náuticos.</td>
+    </tr>
+  </tbody>
+</table>
 
-<h3 id="anexo-4">A4. Fuentes de Datos, Modelo ER y Arquitectura (Reto 4 DWES)</h3>
-<p><em>(Pendiente de completar: análisis de Open-Meteo, las 4 tablas definitivas, DiagramaER_Sprint1.png y Laravel Blade).</em></p>
+<h3 id="anexo-2">A2. Repositorio Git: Enlace y Estructura</h3>
+<p>Para el control de versiones y el seguimiento de las entregas por fases se utiliza un repositorio privado en GitHub independiente de los apuntes de clase, siguiendo la estructura indicada en el proyecto:</p>
+<div class="req-box">
+  <span class="req-id">Ficha del Repositorio del Proyecto</span><br>
+  &bull; <strong>Enlace GitHub:</strong> <a href="https://github.com/ncondeviladev/Proyecto2DAW_NoeConde.git" target="_blank">https://github.com/ncondeviladev/Proyecto2DAW_NoeConde.git</a><br>
+  &bull; <strong>Colaborador docente:</strong> Juanra Collado (jr.colladoesteve@edu.gva.es)<br>
+  &bull; <strong>Ramas configuradas:</strong> main (rama estable principal), Sprint0, Sprint1 y Sprint2.<br>
+  &bull; <strong>Flujo de trabajo:</strong> cada fase se desarrolla en su rama correspondiente (Sprint0, Sprint1, Sprint2) y se integra en main al cerrar el sprint.
+</div>
+
+<p>La estructura de directorios en la raíz del repositorio separa la documentación y el código de cada etapa:</p>
+<ul>
+  <li><strong>README.md:</strong> presentación del proyecto, descripción de ramas y listado de entregas.</li>
+  <li><strong>S0/:</strong> documentos generados durante el Sprint 0 (preparación de entrevista, especificaciones, diseño previo y memoria final).</li>
+  <li><strong>S1/:</strong> entregables del Sprint 1 (estudio completo de SeaSpot, modelo de datos, comparativa de hosting y anexos).</li>
+  <li><strong>S2/:</strong> carpeta reservada para el desarrollo técnico del Sprint 2.</li>
+</ul>
+
+<div style="page-break-before: always; break-before: page; page-break-inside: avoid; break-inside: avoid;">
+<h3 id="anexo-3" style="margin-top: 0;">A3. Hosting y Despliegue de Prueba</h3>
+<p style="font-size: 0.9em; margin-bottom: 6px;">Antes de elegir dónde alojar <strong>SeaSpot</strong>, comparamos cuatro opciones reales del mercado cubriendo hosting compartido gratuito, VPS económico y nube profesional:</p>
+
+<table style="font-size: 0.78em; margin: 6px 0;">
+  <thead>
+    <tr>
+      <th style="width: 18%; padding: 4px 6px;">Proveedor</th>
+      <th style="width: 15%; padding: 4px 6px;">Tipo</th>
+      <th style="width: 14%; padding: 4px 6px;">Precio</th>
+      <th style="width: 27%; padding: 4px 6px;">Ventajas</th>
+      <th style="width: 26%; padding: 4px 6px;">Inconvenientes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 4px 6px;"><strong>InfinityFree</strong></td>
+      <td style="padding: 4px 6px;">Compartido gratuito</td>
+      <td style="padding: 4px 6px;"><strong>0 €/mes</strong> (Sin tarjeta)</td>
+      <td style="padding: 4px 6px;">PHP y MySQL inmediatos, phpMyAdmin, sin publicidad y subdominio gratis.</td>
+      <td style="padding: 4px 6px;">Sin SSH ni terminal; no admite Docker ni Composer; subida por FTP/web.</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 6px;"><strong>IONOS (VPS XS)</strong></td>
+      <td style="padding: 4px 6px;">VPS Linux</td>
+      <td style="padding: 4px 6px;"><strong>~1–2 €/mes</strong></td>
+      <td style="padding: 4px 6px;">Control total (root por SSH); permite Docker, Composer, Git y Laravel.</td>
+      <td style="padding: 4px 6px;">Pago desde el alta y administración manual del servidor Linux.</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 6px;"><strong>AWS (EC2 + RDS)</strong></td>
+      <td style="padding: 4px 6px;">Cloud IaaS</td>
+      <td style="padding: 4px 6px;"><strong>0 € (12 meses)</strong></td>
+      <td style="padding: 4px 6px;">Máxima escalabilidad, control de red y BD gestionada separada.</td>
+      <td style="padding: 4px 6px;">Exige tarjeta; la capa gratuita caduca al año y hay riesgo de sobrecostes.</td>
+    </tr>
+    <tr>
+      <td style="padding: 4px 6px;"><strong>Hostinger</strong></td>
+      <td style="padding: 4px 6px;">Compartido / VPS</td>
+      <td style="padding: 4px 6px;"><strong>~2,99–4,99 €/mes</strong></td>
+      <td style="padding: 4px 6px;">Buen rendimiento, hPanel con Git/Composer y SSL gratuito.</td>
+      <td style="padding: 4px 6px;">Pago anual por adelantado y renovación posterior más cara.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p style="font-size: 0.88em; margin: 6px 0;">Para esta fase inicial de pruebas hemos optado por <strong>InfinityFree</strong> (<a href="http://seaspot.infinityfreeapp.com" target="_blank">http://seaspot.infinityfreeapp.com</a>) para no pagar suscripción antes de arrancar Laravel; en producción se migrará a un VPS (IONOS o AWS) con SSH, HTTPS y Composer. Se dio de alta el subdominio (cuenta if0_43530840, MySQL sql211.infinityfree.com), se crearon las tablas y se subió una página PHP con PDO para simular la lectura desde MySQL:</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0;">
+  <div style="text-align: center;">
+    <img src="../capturas/reto3_daw/05_panel_overview_dominio.png" alt="Panel general del dominio en InfinityFree" style="max-width: 100%; max-height: 44mm; width: auto; border: 1px solid #cbd5e1; border-radius: 6px;">
+    <div style="font-size: 0.74em; color: #475569; margin-top: 2px;"><em>1. Panel del dominio e IP asignada</em></div>
+  </div>
+  <div style="text-align: center;">
+    <img src="../capturas/reto3_daw/08_phpmyadmin_sql_tablas.png" alt="Creación de tablas en phpMyAdmin" style="max-width: 100%; max-height: 44mm; width: auto; border: 1px solid #cbd5e1; border-radius: 6px;">
+    <div style="font-size: 0.74em; color: #475569; margin-top: 2px;"><em>2. Tablas creadas en phpMyAdmin (MySQL remoto)</em></div>
+  </div>
+  <div style="text-align: center;">
+    <img src="../capturas/reto3_daw/09_file_manager_index_php.png" alt="Subida de archivos en File Manager" style="max-width: 100%; max-height: 44mm; width: auto; border: 1px solid #cbd5e1; border-radius: 6px;">
+    <div style="font-size: 0.74em; color: #475569; margin-top: 2px;"><em>3. Subida de archivos y script PHP en htdocs/</em></div>
+  </div>
+  <div style="text-align: center;">
+    <img src="../capturas/reto3_daw/10_web_publica_funcionando.png" alt="Web pública SeaSpot funcionando" style="max-width: 100%; max-height: 44mm; width: auto; border: 1px solid #cbd5e1; border-radius: 6px;">
+    <div style="font-size: 0.74em; color: #475569; margin-top: 2px;"><em>4. Web pública de prueba conectada vía PHP + PDO</em></div>
+  </div>
+</div>
+
+<p style="font-size: 0.88em; margin: 4px 0 0 0;">En menos de media hora la prueba quedó operativa en Internet leyendo datos de ejemplo desde MySQL, confirmando que en producción será necesario un VPS con SSH, HTTPS y Composer.</p>
+</div>
+
+<h3 id="anexo-4">A4. Fuentes de Datos, Modelo ER y Arquitectura</h3>
+
+<h4>A4.1. Análisis de Fuentes de Datos y Formatos</h4>
+<p>La aplicación no inventa ni estima datos por su cuenta: el servidor consulta fuentes externas abiertas en formato <strong>JSON</strong> mediante peticiones HTTP GET (REST) y guarda la respuesta en caché en MySQL para servirla rápido:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 24%;">Fuente de datos</th>
+      <th style="width: 18%;">Protocolo / Formato</th>
+      <th style="width: 30%;">Variables exactas que leemos</th>
+      <th style="width: 28%;">Uso en SeaSpot</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Open-Meteo Weather API</strong><br>(api.open-meteo.com/v1/forecast)</td>
+      <td>API REST (GET)<br><strong>JSON</strong> (sin API Key)</td>
+      <td>wind_speed_10m, wind_gusts_10m, wind_direction_10m, temperature_2m (con wind_speed_unit=kn)</td>
+      <td>Velocidad del viento en nudos, rachas, dirección en grados y temperatura del aire (Ahora, +4h, +8h, +24h).</td>
+    </tr>
+    <tr>
+      <td><strong>Open-Meteo Marine API</strong><br>(marine-api.open-meteo.com/v1/marine)</td>
+      <td>API REST (GET)<br><strong>JSON</strong> (sin API Key)</td>
+      <td>wave_height, wave_period, sea_surface_temperature</td>
+      <td>Altura significativa de ola (m), período (s) y temperatura del agua (°C). Si algún punto costero devuelve null, se guarda como nulo.</td>
+    </tr>
+    <tr>
+      <td><strong>Webcams locales</strong><br>(GVA / Oceania / ayuntamientos)</td>
+      <td>Embebido Web<br><strong>HTML / Stream vídeo</strong></td>
+      <td>URL pública de la cámara de cada playa (campo url_webcam)</td>
+      <td>Comprobación visual en directo del estado real del mar y la orilla debajo de las tarjetas métricas.</td>
+    </tr>
+    <tr>
+      <td><strong>API IA para Chatbot</strong><br>(p. ej. Google Gemini API capa gratuita)</td>
+      <td>API REST (POST)<br><strong>JSON</strong></td>
+      <td>Pregunta del usuario + resumen del parte activo del spot</td>
+      <td>Módulo opcional para responder dudas en lenguaje natural apoyándose en la previsión guardada en MySQL.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Ambas APIs de Open-Meteo devuelven un objeto JSON con arrays horarios paralelos (hourly.time junto a cada variable), que nuestro servidor en Laravel recorre e inserta en la tabla prevision_spot en zona horaria UTC. Por ejemplo, la respuesta del endpoint Weather tiene esta estructura:</p>
+
+<pre style="background-color: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; font-size: 0.8em; line-height: 1.4; page-break-inside: avoid; break-inside: avoid;">{
+  "latitude": 38.94, "longitude": -0.13,
+  "hourly_units": { "wind_speed_10m": "kn", "wind_gusts_10m": "kn", "temperature_2m": "°C" },
+  "hourly": {
+    "time": ["2026-11-28T12:00", "2026-11-28T16:00", "..."],
+    "wind_speed_10m": [16.4, 18.2], "wind_gusts_10m": [20.1, 22.5], "wind_direction_10m": [45, 50]
+  }
+}</pre>
+
+<h4>A4.2. Modelo Entidad-Relación y Paso a Tablas (MySQL 8)</h4>
+<p>El modelo de datos definitivo se ha simplificado a <strong>4 tablas de dominio</strong> en MySQL 8 (claves primarias y foráneas BIGINT UNSIGNED, convenciones snake_case y horas en UTC), además de las tablas internas propias de Laravel (sessions, cache, migrations):</p>
+
+<div style="page-break-inside: avoid; break-inside: avoid;">
+<p><strong>1. Tabla SPOT:</strong> catálogo de playas disponibles con coordenadas GPS y enlace a su webcam.</p>
+<table>
+  <thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Restricciones</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td>id_spot</td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT</td><td>Identificador único de la playa.</td></tr>
+    <tr><td>nombre</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Nombre visible del spot (p. ej. Platja de Piles).</td></tr>
+    <tr><td>slug</td><td>VARCHAR(100)</td><td>NOT NULL, UNIQUE</td><td>Identificador corto para URLs limpias (/spot/piles).</td></tr>
+    <tr><td>municipio</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Municipio al que pertenece el spot.</td></tr>
+    <tr><td>latitud</td><td>DECIMAL(9,6)</td><td>NOT NULL, CHECK (-90..90)</td><td>Latitud GPS para consultar Open-Meteo.</td></tr>
+    <tr><td>longitud</td><td>DECIMAL(9,6)</td><td>NOT NULL, CHECK (-180..180)</td><td>Longitud GPS para consultar Open-Meteo.</td></tr>
+    <tr><td>url_webcam</td><td>VARCHAR(255)</td><td>NULL</td><td>Enlace a la webcam en directo (opcional).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div style="page-break-inside: avoid; break-inside: avoid;">
+<p><strong>2. Tabla DEPORTE:</strong> rangos ideales de viento, ola y período para cada modalidad (Kitesurf, Windsurf, Surf, Paddle Surf, Natación).</p>
+<table>
+  <thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Restricciones</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td>id_deporte</td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT</td><td>Identificador único del deporte.</td></tr>
+    <tr><td>nombre</td><td>VARCHAR(50)</td><td>NOT NULL, UNIQUE</td><td>Nombre visible de la disciplina deportiva.</td></tr>
+    <tr><td>viento_min_nudos</td><td>DECIMAL(4,1)</td><td>NOT NULL, CHECK (&gt;= 0)</td><td>Viento mínimo ideal en nudos.</td></tr>
+    <tr><td>viento_max_nudos</td><td>DECIMAL(4,1)</td><td>NOT NULL, CHECK (&gt;= min)</td><td>Viento máximo ideal en nudos.</td></tr>
+    <tr><td>ola_min_metros</td><td>DECIMAL(4,2)</td><td>NOT NULL, CHECK (&gt;= 0)</td><td>Altura mínima ideal de ola (0,00 m en mar plano).</td></tr>
+    <tr><td>ola_max_metros</td><td>DECIMAL(4,2)</td><td>NOT NULL, CHECK (&gt;= min)</td><td>Altura máxima ideal de ola en metros.</td></tr>
+    <tr><td>periodo_min_seg</td><td>DECIMAL(4,1)</td><td>NOT NULL, CHECK (&gt;= 0)</td><td>Período mínimo de ola en segundos.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div style="page-break-inside: avoid; break-inside: avoid;">
+<p><strong>3. Tabla USUARIO:</strong> gestión de cuentas, perfil y preferencias por defecto al abrir la app.</p>
+<table>
+  <thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Restricciones</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td>id_usuario</td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT</td><td>Identificador único del usuario.</td></tr>
+    <tr><td>nombre</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Nombre o alias visible del usuario.</td></tr>
+    <tr><td>email</td><td>VARCHAR(150)</td><td>NOT NULL, UNIQUE</td><td>Correo electrónico de acceso.</td></tr>
+    <tr><td>password</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Contraseña cifrada con Bcrypt/Argon2.</td></tr>
+    <tr><td>foto_perfil</td><td>VARCHAR(255)</td><td>NULL</td><td>Ruta de la imagen de perfil subida al servidor.</td></tr>
+    <tr><td>id_deporte_preferido</td><td>BIGINT UNSIGNED</td><td>NULL, FK -&gt; deporte(id_deporte)</td><td>Deporte cargado por defecto al iniciar sesión.</td></tr>
+    <tr><td>id_spot_preferido</td><td>BIGINT UNSIGNED</td><td>NULL, FK -&gt; spot(id_spot)</td><td>Playa cargada por defecto al iniciar sesión.</td></tr>
+    <tr><td>created_at / updated_at</td><td>TIMESTAMP</td><td>NULL</td><td>Fechas de alta y modificación en UTC.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div style="page-break-inside: avoid; break-inside: avoid;">
+<p><strong>4. Tabla PREVISION_SPOT:</strong> caché horaria de datos meteorológicos y marítimos para Ahora, +4h, +8h y +24h.</p>
+<table>
+  <thead><tr><th>Campo</th><th>Tipo MySQL</th><th>Restricciones</th><th>Descripción</th></tr></thead>
+  <tbody>
+    <tr><td>id_prevision</td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT</td><td>Identificador único del registro horario.</td></tr>
+    <tr><td>id_spot</td><td>BIGINT UNSIGNED</td><td>NOT NULL, FK -&gt; spot(id_spot)</td><td>Playa a la que corresponde el parte (ON DELETE CASCADE).</td></tr>
+    <tr><td>fecha_hora</td><td>DATETIME</td><td>NOT NULL, UNIQUE (id_spot, fecha_hora)</td><td>Fecha y hora exacta de la previsión (UTC).</td></tr>
+    <tr><td>viento_nudos</td><td>DECIMAL(4,1)</td><td>NOT NULL, CHECK (&gt;= 0)</td><td>Velocidad del viento en nudos.</td></tr>
+    <tr><td>racha_viento_nudos</td><td>DECIMAL(4,1)</td><td>NULL, CHECK (&gt;= 0)</td><td>Racha máxima en nudos (informativo).</td></tr>
+    <tr><td>direccion_viento_grados</td><td>SMALLINT UNSIGNED</td><td>NOT NULL, CHECK (0..359)</td><td>Dirección del viento en grados.</td></tr>
+    <tr><td>altura_ola_metros</td><td>DECIMAL(4,2)</td><td>NULL, CHECK (&gt;= 0)</td><td>Altura significativa de ola en metros.</td></tr>
+    <tr><td>periodo_ola_seg</td><td>DECIMAL(4,1)</td><td>NULL, CHECK (&gt;= 0)</td><td>Período de ola en segundos.</td></tr>
+    <tr><td>temperatura_agua / aire</td><td>DECIMAL(4,1)</td><td>NULL</td><td>Temperaturas del agua y del aire en °C.</td></tr>
+    <tr><td>obtenido_en</td><td>DATETIME</td><td>NOT NULL</td><td>Momento de descarga para refrescar si supera 30 min.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="diagrama-contenedor">
+  <img src="../multimedia/DiagramaER_Sprint1.png" alt="Diagrama Entidad-Relación definitivo de SeaSpot" style="max-width: 95%; max-height: 125mm; width: auto; border: 1px solid #cbd5e1; border-radius: 8px;">
+</div>
+
+<h4>A4.3. Decisión de Arquitectura: Laravel 13 con Vistas Blade</h4>
+<p>Para implementar SeaSpot se ha elegido trabajar con <strong>Laravel 13 renderizando las vistas en el servidor con Blade</strong>, apoyado con JavaScript puntual en el navegador:</p>
+<table>
+  <thead>
+    <tr><th>Criterio</th><th>API REST + Cliente React/Vue</th><th>Servidor con Laravel Blade (Elegida)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Estructura del proyecto</strong></td><td>Dos proyectos separados (API en servidor + SPA en cliente).</td><td>Un único proyecto en Laravel con lógica, BBDD y vistas juntas.</td></tr>
+    <tr><td><strong>Login y sesiones</strong></td><td>Requiere autenticación por tokens entre cliente y servidor.</td><td>Usa las sesiones y formularios seguros nativos de Laravel.</td></tr>
+    <tr><td><strong>Cálculo del semáforo</strong></td><td>Obliga a coordinar lógica entre servidor y cliente.</td><td>Todo el cálculo de idoneidad se ejecuta en PHP en el servidor.</td></tr>
+    <tr><td><strong>Despliegue</strong></td><td>Requiere compilar y desplegar frontend y backend aparte.</td><td>Despliegue directo sobre un servidor PHP 8.5 + MySQL estándar.</td></tr>
+  </tbody>
+</table>
+<p>Elegimos esta arquitectura por cinco motivos prácticos:</p>
+<ul>
+  <li><strong>Un proyecto más limpio:</strong> evitamos mantener dos aplicaciones separadas (API + cliente SPA) cuando el alcance de SeaSpot no lo necesita.</li>
+  <li><strong>Lógica centralizada en PHP:</strong> el cálculo del semáforo (Ideal, Precaución, No apto) frente a los umbrales de cada deporte se ejecuta siempre en el servidor, sin duplicar reglas en el navegador.</li>
+  <li><strong>Caché compartida en MySQL:</strong> el servidor consulta Open-Meteo y guarda los datos en prevision_spot; así todos los usuarios leen la misma caché sin saturar la API externa.</li>
+  <li><strong>Sesiones nativas y JS puntual:</strong> el registro, login y perfil aprovechan la seguridad propia de Laravel, y las franjas horarias (+4h, +8h, +24h) funcionan con rutas normales o con fetch para evitar recargar toda la página.</li>
+  <li><strong>Descarte de Inertia:</strong> aunque Inertia aporta reactividad sin API aparte, obliga a usar Vue o React y compilar un frontend aparte, añadiendo complejidad innecesaria para las pocas interacciones dinámicas de la app.</li>
+</ul>
 
 <h3 id="anexo-5">A5. Análisis de Vistas e Interacciones de Usuario</h3>
-<p><em>(Pendiente de completar: listado de vistas de SeaSpot —Landing, Login/Registro, Perfil, Política Legal, Modal Ayuda/Chatbot— y sus interacciones).</em></p>
+<p>Tal como se detalla en el mapa de navegación y en los wireframes de la Sección 3, SeaSpot concentra la operativa diaria en una pantalla principal dinámica y se apoya en vistas sencillas para cuenta de usuario, ayuda y texto legal. A continuación se resumen las 5 vistas y las interacciones que realiza el usuario en cada una:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Vista</th>
+      <th style="width: 38%;">Contenido en pantalla</th>
+      <th style="width: 40%;">Interacciones del usuario</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Pantalla Principal del Spot (Landing)</strong></td>
+      <td>Cabecera fija, selector de modalidad deportiva, gráfico circular de viabilidad, filtro horario (Ahora, +4h, +8h, +24h), desplegable de playa, 6 tarjetas métricas, webcam en directo, otras playas y pie de página.</td>
+      <td>
+        • Cambiar de deporte para recalcular el semáforo.<br>
+        • Cambiar de franja horaria (petición al servidor o actualización dinámica sin recargar toda la web).<br>
+        • Elegir otra playa en el selector o en las tarjetas inferiores.<br>
+        • Hacer scroll para ver la webcam y el pie de página.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>2. Acceso y Registro (Login / Alta)</strong></td>
+      <td>Formulario simple con correo electrónico y contraseña para entrar, más pestaña o enlace de registro con nombre, correo y contraseña.</td>
+      <td>
+        • Enviar credenciales por POST con validación en servidor.<br>
+        • Si el acceso es correcto, redirige a la vista principal cargando su deporte y playa favoritos.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>3. Perfil de Usuario</strong></td>
+      <td>Ficha sencilla con los datos del usuario (nombre, foto de perfil opcional, cambio de contraseña) y desplegables para elegir su deporte y playa por defecto.</td>
+      <td>
+        • Modificar datos o subir imagen de perfil.<br>
+        • Guardar preferencias favoritas en base de datos.<br>
+        • Cerrar sesión y volver a la vista principal.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>4. Modales de Ayuda [?] y Chatbot</strong></td>
+      <td>Ventanas superpuestas dentro de la vista principal: el botón [?] muestra el aviso de seguridad marítima y el botón del Chatbot abre un chat rápido.</td>
+      <td>
+        • Abrir y cerrar el aviso legal rápido sin cambiar de página.<br>
+        • Escribir una pregunta sobre el parte activo del spot y recibir respuesta contextual.
+      </td>
+    </tr>
+    <tr>
+      <td><strong>5. Política de Privacidad y Aviso Legal</strong></td>
+      <td>Página informativa con los textos legales de SeaSpot (desarrollados en el Anexo A7).</td>
+      <td>
+        • Acceso directo desde el enlace permanente del pie de página y botón de vuelta a la app.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 <h3 id="anexo-6">A6. Software Utilizado y Bibliografía</h3>
-<p><em>(Pendiente de completar: herramientas empleadas y enlaces de inspiración/documentación).</em></p>
 
-<h3 id="anexo-7">A7. Política de Privacidad y Aviso Legal</h3>
-<p><em>(Pendiente de completar: texto legal completo de SeaSpot).</em></p>
+<h4>A6.1. Software y Herramientas Utilizadas</h4>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 28%;">Área</th>
+      <th>Herramientas empleadas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Diagramas (Mapa Web, ER, Gantt)</strong></td><td>Mermaid (generación de diagramas desde texto estructurado).</td></tr>
+    <tr><td><strong>Wireframes</strong></td><td>Balsamiq Wireframes (bocetos esquemáticos de móvil y escritorio).</td></tr>
+    <tr><td><strong>Mockups a color y Logotipo</strong></td><td>Canva con apoyo puntual de IA (composición visual, variantes de marca y gráficos).</td></tr>
+    <tr><td><strong>Documentación y Maquetación</strong></td><td>Visual Studio Code (Markdown + HTML5 / CSS3) y Google Chrome para exportación PDF.</td></tr>
+    <tr><td><strong>Control de Versiones y Entorno</strong></td><td>Git, GitHub, InfinityFree (panel web, File Manager, phpMyAdmin), PHP 8 / MySQL y Laravel 13.</td></tr>
+  </tbody>
+</table>
+
+<h4 style="margin-top: 10px;">A6.2. Bibliografía y Recursos Web</h4>
+<ul style="font-size: 0.9em; line-height: 1.4; margin: 6px 0;">
+  <li><strong>Open-Meteo Weather &amp; Marine API:</strong> <a href="https://open-meteo.com/en/docs" target="_blank">https://open-meteo.com/en/docs</a> — Documentación oficial de variables meteorológicas y marinas en formato JSON.</li>
+  <li><strong>Laravel Documentation:</strong> <a href="https://laravel.com/docs" target="_blank">https://laravel.com/docs</a> — Referencia de rutas, Blade, migraciones, Eloquent y sesiones.</li>
+  <li><strong>Windy:</strong> <a href="https://www.windy.com" target="_blank">https://www.windy.com</a> — Referencia visual en dirección del viento e iconografía.</li>
+  <li><strong>Windguru:</strong> <a href="https://www.windguru.cz" target="_blank">https://www.windguru.cz</a> — Referencia de unidades náuticas (nudos, rachas, período de ola).</li>
+  <li><strong>Puertos del Estado (Portus):</strong> <a href="https://portus.puertos.es" target="_blank">https://portus.puertos.es</a> — Referencia técnica en variables oceanográficas.</li>
+  <li><strong>AEMET:</strong> <a href="https://www.aemet.es" target="_blank">https://www.aemet.es</a> — Criterios de avisos meteorológicos costeros.</li>
+  <li><strong>Google Fonts:</strong> <a href="https://fonts.google.com" target="_blank">https://fonts.google.com</a> — Tipografías sans-serif de alta legibilidad (Inter / Outfit).</li>
+  <li><strong>Mermaid:</strong> <a href="https://mermaid.js.org" target="_blank">https://mermaid.js.org</a> — Sintaxis de diagramas de navegación, entidad-relación y Gantt.</li>
+</ul>
+
+<div style="page-break-before: always; break-before: page; page-break-inside: avoid; break-inside: avoid;">
+<h3 id="anexo-7" style="margin-top: 0;">A7. Política de Privacidad, Aviso Legal y Cookies</h3>
+
+<p>Textos legales completos adaptados a la normativa española vigente (RGPD 2016/679, LOPDGDD 3/2018 y LSSI-CE 34/2002) para la página legal dedicada de SeaSpot, accesible de forma permanente desde el pie de página:</p>
+
+<div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 6px; padding: 10px 15px; font-size: 0.8em; line-height: 1.42;">
+  <h4 style="margin-top: 0; color: #0369a1;">1. Aviso Legal e Identificación (LSSI-CE)</h4>
+  <p>En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa que la aplicación web <strong>SeaSpot</strong> (entorno de pruebas: seaspot.infinityfreeapp.com) corresponde a un proyecto académico desarrollado por <strong>Noé Conde Vila</strong> (2º DAW, IES Maria Enríquez, Gandia, Valencia) para la entidad cliente <strong>Dunes Kite Piles / Gandia Surf</strong> (Piles, Valencia). Correo de contacto: info@seaspot.es.</p>
+
+  <h4 style="color: #0369a1;">2. Condiciones de Uso y Descargo de Responsabilidad Náutica</h4>
+  <p>El acceso y la consulta de previsiones en SeaSpot son libres y gratuitos. El usuario se compromete a hacer un uso adecuado de la plataforma conforme a la ley. Los datos meteorológicos y marítimos (viento, rachas, altura de ola, período y temperatura) proceden de modelos abiertos externos (Open-Meteo Weather &amp; Marine API) y el semáforo porcentual de viabilidad tiene carácter meramente orientativo. Estas estimaciones no sustituyen en ningún caso a los avisos oficiales de AEMET, Salvamento Marítimo ni a la señalización vigente en cada playa. La decisión de acceder al mar y las medidas de seguridad adoptadas son responsabilidad exclusiva del usuario.</p>
+
+  <h4 style="color: #0369a1;">3. Política de Privacidad (RGPD y LOPDGDD)</h4>
+  <ul style="margin: 6px 0; padding-left: 18px;">
+    <li><strong>Responsable del tratamiento:</strong> Noé Conde Vila / Dunes Kite Piles (proyecto SeaSpot), con correo de contacto info@seaspot.es.</li>
+    <li><strong>Datos recogidos y finalidad:</strong> La navegación general no requiere registro. Si el usuario crea una cuenta voluntariamente, se recogen únicamente los datos mínimos necesarios para gestionar su acceso y preferencias: nombre o alias, correo electrónico, contraseña (cifrada mediante Bcrypt/Argon2), fotografía de perfil opcional y la selección de deporte y playa favoritos.</li>
+    <li><strong>Base jurídica (legitimación):</strong> Consentimiento expreso del usuario al registrarse y ejecución del servicio solicitado (art. 6.1.a y 6.1.b del RGPD).</li>
+    <li><strong>Conservación y destinatarios:</strong> Los datos se conservan mientras la cuenta permanezca activa y no se ceden a terceros, salvo obligación legal, ni se utilizan para publicidad o elaboración de perfiles comerciales.</li>
+    <li><strong>Derechos del usuario:</strong> El interesado puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a info@seaspot.es o eliminando su cuenta desde el perfil, así como presentar reclamación ante la Agencia Española de Protección de Datos (aepd.es).</li>
+  </ul>
+
+  <h4 style="color: #0369a1;">4. Política de Cookies</h4>
+  <p style="margin-bottom: 0;">SeaSpot utiliza exclusivamente <strong>cookies técnicas estrictamente necesarias</strong> para su funcionamiento: cookie de sesión de usuario (para recordar el inicio de sesión) y cookie de seguridad anti-CSRF en el envío de formularios. Al tratarse de cookies técnicas exentas según el artículo 22.2 de la LSSI-CE, no requieren consentimiento previo mediante banner publicitario. SeaSpot no instala cookies analíticas, de seguimiento ni de publicidad de terceros.</p>
+</div>
+</div>
 
 </div>

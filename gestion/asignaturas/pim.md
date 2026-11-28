@@ -27,8 +27,8 @@
 | :--- | :--- | :---: | :--- |
 | `Reto 3 (DAW)` | Comparativa hosting + InfinityFree (`seaspot.infinityfreeapp.com`) + PHP/MySQL | ✅ **Entregat** | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs) |
 | `Reto 4 (DWES)` | Pas a taules definitiu (4 taules) + decisió arquitectura (Laravel Blade) | ✅ **Llest per a entregar** | [`Sprint1_BBDD_DWES_Noe_Conde.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_BBDD_DWES_Noe_Conde.pdf) (9 pàgs) |
-| `Reto 1 i 2 + Final` | Refinament S0 + Wireframes + Logo + Mockups + Gantt + 2 Pressupostos + Annex | 🔄 **Blocs 1–6 complets** | [`Sprint1_EntregaFinal_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_EntregaFinal_CondeNoe.pdf) (16 pàgs). Pendent Annexos A1–A7 i revisió final |
-| `Presentació Oral` | Diapositives visuals per a client (8 min, màx. 10 min) | 📅 **Torn 13:00 (02/12)** | **Dimecres 02/12 a les 13:00 (Aula Ateca)**. Dur Memòria impresa B/N sense Annexos |
+| `Reto 1 i 2 + Final` | Refinament S0 + Wireframes + Logo + Mockups + Gantt + 2 Pressupostos + Annexos A1–A7 | ✅ **Completat (revisió final)** | [`Sprint1_EntregaFinal_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_EntregaFinal_CondeNoe.pdf) (28 pàgs) + còpia impressió 15 pàgs |
+| `Presentació Oral` | Diapositives visuals 16:9 + Guió orador (8 min) | ✅ **Llest (02/12 13:00)** | [`Sprint1_Presentacion_SeaSpot_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/presentacion/Sprint1_Presentacion_SeaSpot_CondeNoe.pdf) (12 diapos) + [`Guion_Orador_Sprint1_CondeNoe.md`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/presentacion/Guion_Orador_Sprint1_CondeNoe.md) |
 
 ### Recursos i Plantilles PIM
 - 🎨 [**Plantilla Oficial de Portada i Índex (`PLANTILLA_PIM_SeaSpot.html`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/PLANTILLA_PIM_SeaSpot.html)
