@@ -22,6 +22,7 @@
 | `U4_P2 Notes` | TechLeads amb notes internes per lead (1:N) | ✅ **Entregat (100%)** | 21/11/2026 08:16 |
 | `U5_P1 Exercicis Bloc 1` | Introducció a Laravel 13 i Sail (Captures entorn) | ⏳ **Pendent (2a Aval)** | 21/01/2027 23:59 |
 | `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | ⏳ **Pendent (2a Aval)** | 21/01/2027 23:59 |
+| `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | ⏳ **Obert (2a Aval)** | 21/01/2027 23:59 |
 
 > 📢 **Avis Oficial d'Eloy (02/11/2026):** *«A partir del que fem aquesta setmana [Unitat 5: Laravel] NO serà avaluat en la primera avaluació.»* Tot el contingut de la 1a avaluació de DWES (U1 a U4) està ja completat i entregat. Laravel s'avalua en la 2a avaluació.
 
@@ -91,6 +92,31 @@ Davant la confirmació d'Eloy que l'examen és una rèplica pràctica de l'ampli
    - Guard de seguretat en eliminació:
      `if ($entitat->getUsuariId() !== idUsuariActual() && !esAdmin()) { http_response_code(403); exit; }`
    - En redireccions `header('Location: ...')`, recuperar l'identificador pare del propi objecte (`$entitat->getPareId()`).
-5. **Configuració i Vistes (`bootstrap.php`, `pare.php`, `pares.php`):**
-   - Registrar la nova instància DAO a `config/bootstrap.php` (`$entitatDAO = new EntitatDAO($connexio);`).
-   - A la vista de detall, no deixar variables buides actives després de la línia de recuperació del DAO.
+   - **Configuració i Vistes (`bootstrap.php`, `pare.php`, `pares.php`):**
+     - Registrar la nova instància DAO a `config/bootstrap.php` (`$entitatDAO = new EntitatDAO($connexio);`).
+     - A la vista de detall, no deixar variables buides actives després de la línia de recuperació del DAO.
+
+---
+
+## ❌ 6. Examen 1a Avaluació (19/11/2026 — Qualificació: 3,50 / 10,00)
+
+> Qualificat el 27/11/2026 per Eloy Gutiérrez (`Aval1_BaseExamen` — Mòdul Usuaris). **Pendent revisió de codi i recuperació.**
+
+| Apartat | Punts | Notes d'Eloy |
+| :--- | :---: | :--- |
+| **Modelo y DAO** | **1,5 / 2** | Model perfecte. En `UsuariDAO` no cal `comprovarSiExistixNomUsuari` (ja existeix `findByUsuari`); en `comprovarSiExistixEmail()` el `SELECT` cercava en `WHERE usuari = :usuari` en lloc de `WHERE email = :email`. |
+| **Listado (`listado_usuarios.php`)** | **0 / 2** | `Fatal error: Cannot use try without catch or finally` (línia 15). `foreach` per atribut en lloc de per usuari; falten missatges d'èxit/error i ocultar botons de nou/eliminar segons el rol. |
+| **Eliminar** | **0 / 1,5** | No implementat (`POST`, controls en servidor de rol/existència/no a si mateix i missatge de resultat). |
+| **Nuevo usuario (Accés i creació)** | **0,5 / 1,5** | `Warning: session_start()` / `headers already sent` a línia 1 de `nuevo_usuario.php`. Cerca usuari per `id` en usuari nou; redirigeix sempre a `listado_usuarios` fins i tot quan hi ha error de validació (mai es mostra el formulari ni els errors). |
+| **Nuevo usuario (Validació)** | **1,25 / 2,5** | Validació d'usuari amb `=== null` en lloc de `!== null` (resta OK). Falta `foreach` per mostrar errors i conservar valors (`value`) als inputs (sense contrasenyes). |
+| **Cabecera y pie** | **0,25 / 0,5** | Inclou `include` però repeteix les capçaleres HTML a `nuevo_usuario.php` i `listado_usuarios.php`. |
+
+### 🔄 Pràctica de Recuperació (`Aval1_BaseExamen_Practica` — 30/11/2026)
+- **Fet:**
+  - **5.1 BBDD:** `base-de-dades.sql` net amb `email` (`UNIQUE`) i rol `gestor`.
+  - **5.2 Model i DAO:** `Usuari` (`ROL_GESTOR`, `$email`), `UsuariDAO` (`findByEmail` corregit) i `login.php` guardant `$_SESSION['rol']`.
+  - **5.3 Llistat i Eliminació:** `listado_usuarios.php` (`foreach`, `<?= e() ?>`, botons condicionals per rol/id, missatges flash `msg_exit`/`msg_error` amb `unset`) i `eliminar_usuari.php` (POST, existència, rol admin, no a si mateix i redirecció).
+- **Pendent per a la pròxima sessió:**
+  1. Provar al navegador `listado_usuarios.php` i l'eliminació d'usuaris (i netejar el `if (POST)` buit que queda a `listado_usuarios.php`).
+  2. **5.4 `nuevo_usuario.php`:** treure el bloqueig `!== 'POST'`, restringir accés només a `administrador`, implementar `if (POST)` amb les 5 validacions en `$errors[]`, conservar valors (`$nomUsuari`, `$email`, `$rol` sense contrasenyes), `password_hash()`, i redirigir amb `$_SESSION['msg_exit']`.
+  3. **5.5 Capçalera i peu** a `nuevo_usuario.php` (reutilitzar `dashboard_capcalera.php` i `dashboard_peu.php`) i `LLEGIMME.txt`.

@@ -22,11 +22,13 @@
 | **26/11/2026** | 14:45 | 15:43 | **58min** | **PIM Sprint 1:** mockup mòbil alargat en 2 parts (`mockup_mobile_largo.png` 6 targetes), recuperació `mockup_pc_sprint1.png`, plantilla `Sprint1_EntregaFinal_CondeNoe.md` (blocs 1–5) i registre instruccions presentació 02/12 (torn 13:00). | Bloc de vesprada. |
 | **27/11/2026** | 12:14 | 14:33 | **2h 19min** | **PIM Sprint 1 (Entrega Final):** tipografia oficial **Lobster Two Bold** a portada/logo/mockups (S en blau `#0369A1`), mapa web vertical, Gantt girat, mockups finals (mòbil v2 + PC), wireframes mòbil/PC amb taules, pressupostos 1 i 2 (secció 6) i exportació PDF net de 16 pàgs. | Només queden els Annexos A1–A7 i revisió final. |
 | **28/11/2026** | 10:06 | 12:34 | **2h 28min** | **PIM Sprint 1 (Tancament i Presentació):** revisió Blocs 1–6, làmina logos amb versió apaisada, Annexos A1–A7, nou Gantt real, PDF final (28 pàgs) + còpia impressió (15 pàgs) i presentació 16:9 (12 diapos) + guió. | Llest per a revisió final pre-entrega. |
+| **30/11/2026** | 09:10 | 14:26 | **5h 16min** | **DWES Recuperació (`Aval1_BaseExamen_Practica`):** BBDD (`email`, `gestor`), Model/DAO (`Usuari`, `UsuariDAO`, `findByEmail`), `login.php` (`$_SESSION['rol']`), `listado_usuarios.php` (`foreach`, `<?= e() ?>`, permisos, flash `unset`), `eliminar_usuari.php` (POST i controls) i inici de `nuevo_usuario.php` (GET+POST). | Sessió llarga de pràctica pas a pas. |
 
 ---
 
 ## 📊 Resum Setmanal i Mensual
 
 - **Setmana del 16/11/2026 (16/11 – 20/11, Exàmens 1ª Eval):** **11h 55min** (`715 min` en 6 blocs).
-- **Setmana del 23/11/2026 (23/11 – 28/11, PIM Sprint 1):** **15h 22min** (`922 min` fins hui).
-- **Total Novembre 2026 registrat (des del 16/11):** **27h 17min** (`1.637 min` en 13 blocs).
+- **Setmana del 23/11/2026 (23/11 – 28/11, PIM Sprint 1):** **15h 22min** (`922 min` en 6 blocs).
+- **Setmana del 30/11/2026 (30/11, DWES Recuperació):** **5h 16min** (`316 min` en 1 bloc).
+- **Total Novembre 2026 registrat (des del 16/11):** **32h 33min** (`1.953 min` en 14 blocs).

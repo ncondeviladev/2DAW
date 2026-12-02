@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Ejercicio 4</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+pre { background: #f4f4f4; padding: 10px; }
+</style>
+</head>
+<body>
+<h1>Propiedades del objeto screen</h1>
+<pre id="info"></pre>
+<script>
+/**
+ * Muestra las propiedades del objeto screen.
+ * @description Obtiene dimensiones y profundidad de color del monitor.
+ */
+let info = `availHeight: ${screen.availHeight}
+availWidth: ${screen.availWidth}
+height: ${screen.height}
+width: ${screen.width}
+colorDepth: ${screen.colorDepth}`;
+document.getElementById('info').textContent = info;
+</script>
+</body>
+</html>

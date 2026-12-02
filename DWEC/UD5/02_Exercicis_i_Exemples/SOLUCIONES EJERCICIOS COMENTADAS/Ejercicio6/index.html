@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Ejercicio 6</title>
+<style>
+body { font-family: Arial; text-align: center; margin-top: 50px; }
+button { padding: 10px 20px; margin: 10px; }
+</style>
+</head>
+<body>
+<h1>Combinado</h1>
+<button onclick="abrirVentana()">Abrir ventana fija</button>
+<button onclick="redireccionar()">Redirección aleatoria</button>
+<button onclick="mostrarDimensiones()">Mostrar dimensiones</button>
+<script>
+/**
+ * Abre una ventana con tamaño fijo.
+ * @function abrirVentana
+ */
+function abrirVentana() {
+    window.open('', '', 'width=400,height=300');
+}
+
+/**
+ * Redirige aleatoriamente a un servicio de correo.
+ * @function redireccionar
+ */
+function redireccionar() {
+    let num = parseInt(Math.random() * 3);
+    if (num === 0) window.location = 'https://www.outlook.com';
+    if (num === 1) window.location = 'https://www.gmail.com';
+    if (num === 2) window.location = 'https://www.yahoo.com';
+}
+
+/**
+ * Muestra las dimensiones disponibles del monitor.
+ * @function mostrarDimensiones
+ */
+function mostrarDimensiones() {
+    alert(`Ancho: ${screen.availWidth}, Alto: ${screen.availHeight}`);
+}
+</script>
+</body>
+</html>

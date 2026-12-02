@@ -13,6 +13,8 @@
 | `PEC2 (U2)` | Introducció a Docker i desplegaments en local | ✅ **Entregat** | 25/10/2026 23:59 |
 | `PEC3 (U3)` | Docker avançat: Compose + Kubernetes (3 rèpliques) | ✅ **Qualificat** | **9,50 / 10,00** |
 | `Material Examen 1a Eval` | 32 pàgs (PECs 1-3) + Chuleta Markdown | 📝 **Llest (16/11)** | Dossier imprès proporcionat per Juanra + `DaW/CHULETA_RAPIDA_DaW.md` |
+| `Examen 1a Avaluació` | Prova pràctica presencial (19/11) | ✅ **Qualificat** | **8,00 / 10,00** (24/11) |
+| `Nota Final 1a Avaluació` | Mitjana final 1r trimestre | ✅ **Superat** | **8,15 / 10,00** (24/11) |
 
 ---
 

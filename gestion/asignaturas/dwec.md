@@ -20,6 +20,9 @@
 | `Guia d'Examen DWEC` | Manual d'estudi estil Eloy (Teoria, Test 15q i 3 Exercicis) | ✅ **Llest (14/11)** | `DWEC/guia_dwec.md` |
 | `Chuleta Oficial d'Examen`| Document de 2 pàgines A4 autoritzat en paper | ✅ **Llest (14/11)** | `DWEC/cheatsheet_DWEC.pdf` |
 | `Pràctica d'Examen (Codi)`| Resolució dels 6 exercicis clau (3 guiats + 3 examen) | ✅ **Completat (6 de 6)** | `guiado_RA2..4` + `examen_RA2..4` fets (16/11) |
+| `UD5 DOM + Qüestionari` | `window`, `location`, `DOM`, `Map`, carret compra | 🆕 **Obert (24/11)** | 2n Trimestre (Exàmens 4–5 feb) |
+| `UD6 Events + Formularis` | Events (`click`, `submit`, `addEventListener`), RegExp | 🆕 **Obert (24/11)** | 2n Trimestre |
+| `UD7 Asíncrona + Fetch` | JSON, AJAX, `fetch`, Frameworks / AngularJS | 🆕 **Obert (24/11)** | 2n Trimestre |
 
 ---
 

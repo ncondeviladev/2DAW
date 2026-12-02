@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 28 de novembre de 2026  
+> **Última actualització:** 30 de novembre de 2026  
 
 ---
 
@@ -30,16 +30,18 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWES** | `U5 Laravel (Blocs 1 al 8)` | 📚 **Documentació Completa** | 21/01/2027 | Tots els blocs oficials descarregats a `DWES/U5/` (Blocs 1 a 8 en Markdown) |
 | **DWES** | `U5_P1 Exercicis Bloc1` (Sail + 4 captures) | 🆕 **Tasca en curs** | 21/01/2027 | Captures localhost, 8025, 8080 i route:list |
 | **DWES** | `U5_P2 Exercicis Bloc2` (Rutes i Blade) | 🆕 **Tasca en curs** | 21/01/2027 | Captures de vistes Blade de l'apartat 6.4 |
+| **DWES** | `U5_P3 Exercicis Bloc3` (Controladors) | 🆕 **Obert a Aules** | 21/01/2027 | Enunciat i bústia publicats per a la 2ª Avaluació |
+| **DaW** | `Examen i Nota Final 1ª Eval` | ✅ **Aprovat (8,15 / 10)** | 24/11/2026 | Examen 1ª Eval: **8,00 / 10** · Nota final 1ª Eval: **8,15 / 10** (Juanra Collado) |
 | **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | 🔒 **No disponible** | 2ª Eval | Apareix a Aules però encara no publicat |
 | **DaW** | `UD5 Automatización y control de versiones` | 🔒 **No disponible** | 2ª Eval | CI/CD. Apareix a Aules però encara no publicat |
-| **DWEC** | `UD5 DOM i interacció amb el navegador` | 🔒 **No disponible** | Febrer | Segon trimestre, exàmens 4-5 febrer 2027 |
-| **DWEC** | `UD6 Gestió d'events i formularis` | 🔒 **No disponible** | Febrer | Segon trimestre, encara tancat a Aules |
-| **DWEC** | `UD7 Comunicació asíncrona i Fetch` | 🔒 **No disponible** | Febrer | Segon trimestre, encara tancat a Aules |
+| **DWEC** | `UD5 DOM i interacció amb el navegador` | 🆕 **Obert a Aules (24/11)** | Febrer | Obert 2n trimestre: `Activitat Puntuable` + `Qüestionari UD5` (exàmens 4–5 feb) |
+| **DWEC** | `UD6 Gestió d'events i formularis` | 🆕 **Obert a Aules (24/11)** | Febrer | Obert 2n trimestre: `Activitat Puntuable` + `Qüestionari UD6` |
+| **DWEC** | `UD7 Comunicació asíncrona i Fetch` | 🆕 **Obert a Aules (24/11)** | Febrer | Obert 2n trimestre: `Activitat Puntuable 7` + `Qüestionari UD7` + AngularJS |
 | **DIW** | `S09_PR1 AytoOlivaMobile` | ✅ **Entregat** | 18/11/2026 | Maquetació Mobile First AytoOliva entregada |
 | **PIM** | `Sprint 1 — Reto 3 (Hosting DAW)` | ✅ **Entregat** | ~01/12/2026 | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs). Web `seaspot.infinityfreeapp.com` + MySQL |
 | **PIM** | `Sprint 1 — Reto 4 (BBDD DWES)` | ✅ **Llest per a entregar** | Flexible | [`Sprint1_BBDD_DWES_Noe_Conde.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_BBDD_DWES_Noe_Conde.pdf) (9 pàgs). 4 taules (`spot`, `deporte`, `usuario`, `prevision_spot`) + Laravel Blade |
-| **PIM** | `Sprint 1 — Document Final` | ✅ **Completat (revisió final)** | ~01/12/2026 | [`Sprint1_EntregaFinal_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_EntregaFinal_CondeNoe.pdf) (28 pàgs) + còpia impressió 15 pàgs (`Sprint1_Memoria_Imprimir_CondeNoe.pdf`) |
-| **PIM** | `Sprint 1 — Presentació Oral` | ✅ **Llest (12 diapos + guió)** | 02/12/2026 | **Dimecres 02/12 a les 13:00 (Aula Ateca)**. `Sprint1_Presentacion_SeaSpot_CondeNoe.pdf` + guió 8 min + imprimir Pàgs 1–15 |
+| **PIM** | `Sprint 1 — Document Final` | ✅ **Entregat** | ~01/12/2026 | [`Sprint1_EntregaFinal_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_EntregaFinal_CondeNoe.pdf) (28 pàgs) + còpia impressió 15 pàgs (`Sprint1_Memoria_Imprimir_CondeNoe.pdf`) |
+| **PIM** | `Sprint 1 — Presentació Oral` | ✅ **Entregat (Defensa 02/12 13:00)** | 02/12/2026 | **Dimecres 02/12 a les 13:00 (Aula Ateca)**. `Sprint1_Presentacion_SeaSpot_CondeNoe.pdf` (12 diapos) + guió 8 min + imprimir Pàgs 1–15 |
 | **DIW** | `S01_PR1` | ✅ **Entregat** | Octubre | Validada W3C |
 | **DIW** | `S02_PR1 CV HTML5` | ✅ **Qualificat (8,89/10)** | 10/10/2026 | Correcció Excel Savall (Molt net, 7 imgs, falta caption/thead a taula) |
 | **DIW** | `S03_PR1 Formularis`| ✅ **Qualificat (9,36/10)** | 17/10/2026 | Correcció Excel Savall (7 fieldset, 40 labels - 39 for, 11 types) |
@@ -61,6 +63,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWES** | `U4_P1 Exercicis` (Accés a BBDD) | ✅ **Entregat** | 21/11/2026 | Docker, MySQL 8.4, DAOs, PDO, PRG i 9 captures |
 | **DWES** | `Autoavaluació U4` | ✅ **Fet** | 27/10/2026 | Superat a Aules |
 | **DWES** | `U4_P2 TechLeads amb Notes` | ✅ **Entregat** | 21/11/2026 | Lliurament completat (BBDD, Model, DAO, Vistes) |
+| **DWES** | `Examen 1a Avaluació (Vesprada)` | ❌ **Suspès (3,50 / 10)** | 19/11/2026 | Qualificat 27/11. Pendent revisió completa de `Aval1_BaseExamen` (detalls a `dwes.md`) |
 | **PIM** | `Sprint 0` (Retos 1A, 1B, 1C, 2, 3, 4) | ✅ **Entregat** | Octubre | Entrevista Teams, Specs, Repo Git, UI Web i BBDD |
 | **PIM** | `Sprint 0 - Entrega Final` | ✅ **Entregat** | 07/11/2026 | Memòria consolidada de 14 pàgines en PDF tramessa |
 

@@ -63,3 +63,10 @@
   - [`esqueleto.html`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/plantilla_examen/esqueleto.html): Codi net, vàlid W3C (0 errors), amb estructura semàntica llista per a omplir.
   - [`css/estilos.css`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/plantilla_examen/css/estilos.css): Reseteig modern, sistema de variables CSS a `:root`, Flexbox, taula zebrada, formulari complet i breakpoints Mobile First.
   - [`README.md`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/plantilla_examen/README.md): Guia d'examen i mètode de poda ràpida en 5 minuts.
+
+---
+
+## 📊 4. Notes Examen 1a Avaluació (Rebut 01/12/2026)
+- **Teòric / Escrit:** **1,25 / 3,00** (Test: 0,16 · Form1: 0,26 · CSS Completar: 0,47 · Tranf/Transit: 0,20 · Selectores: 0,17).
+- **Pràctic PC (`EMAMEN1A_CONDE_NOE.xlsx`):** **3,65 / 7,50** (Total examen: **4,90 / 10,50**). Pendent nota final d'avaluació amb pràctiques (S02: 8,89 · S03: 9,36 · S04: 9,63).
+- **Punts perduts evitables al pràctic:** `A. Estructura de fitxers/carpetes` (`-0,85` per noms amb espais/accents i falta de `/ttf`), `aria-labels` i `<div>` (`-0,25`), CSS tipus BEM amb 36 classes en lloc de selectors semàntics (`0 / 0,5`), color `--colPrimario` (`-0,50`) i falta de `<datalist>` (`-0,50`).

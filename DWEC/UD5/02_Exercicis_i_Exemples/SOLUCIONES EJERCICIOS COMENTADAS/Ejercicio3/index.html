@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Ejercicio 3</title>
+<style>
+body { font-family: Arial; text-align: center; margin-top: 50px; }
+button { padding: 10px 20px; margin: 10px; }
+</style>
+</head>
+<body>
+<h1>Redirección aleatoria</h1>
+<button onclick="redireccionar()">Ir a correo</button>
+<script>
+/**
+ * Redirige aleatoriamente a un servicio de correo.
+ * @function redireccionar
+ * @description Genera un número aleatorio y redirige a Outlook, Gmail o Yahoo.
+ */
+function redireccionar() {
+    let num = parseInt(Math.random() * 3);
+    if (num === 0) window.location = 'https://www.outlook.com';
+    if (num === 1) window.location = 'https://www.gmail.com';
+    if (num === 2) window.location = 'https://www.yahoo.com';
+}
+</script>
+</body>
+</html>

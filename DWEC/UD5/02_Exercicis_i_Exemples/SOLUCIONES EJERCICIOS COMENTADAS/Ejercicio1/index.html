@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Ejercicio 1</title>
+<style>
+body { font-family: Arial; text-align: center; margin-top: 50px; }
+button { padding: 10px 20px; margin: 10px; }
+</style>
+</head>
+<body>
+<h1>Abrir ventana</h1>
+<button onclick="abrirVentana()">Abrir ventana</button>
+<script>
+/**
+ * Abre una nueva ventana del navegador.
+ * @function abrirVentana
+ * @description Utiliza window.open para crear una ventana con dimensiones específicas.
+ */
+function abrirVentana() {
+    window.open('', '', 'width=600,height=300');
+}
+</script>
+</body>
+</html>

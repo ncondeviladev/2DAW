@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>02 · DOM dinámico (sin recarga)</title>
+  <style>body{font-family:system-ui; margin:24px} pre{background:#f6f8fa; padding:12px; border-radius:8px}</style>
+</head>
+<body>
+  <div id="saludo">Hola</div>
+  <button id="btn">Actualizar</button>
+  <pre id="resultado"></pre>
+  <script>
+    function renderResultado(obj){
+      document.getElementById('resultado').textContent = JSON.stringify(obj, null, 2);
+    }
+    document.getElementById('btn').addEventListener('click', () => {
+      const texto = 'Hola, son las ' + new Date().toLocaleTimeString();
+      document.getElementById('saludo').textContent = texto;
+      renderResultado({
+        ejemplo: 'DOM dinámico',
+        estado: 'ok',
+        mensaje: texto,
+        timestamp: new Date().toISOString()
+      });
+    });
+  </script>
+</body>
+</html>

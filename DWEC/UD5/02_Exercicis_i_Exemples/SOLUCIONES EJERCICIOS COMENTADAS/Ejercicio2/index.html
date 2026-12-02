@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Ejercicio 2</title>
+<style>
+body { font-family: Arial; text-align: center; margin-top: 50px; }
+button { padding: 10px 20px; margin: 10px; }
+</style>
+</head>
+<body>
+<h1>Redirección con confirmación</h1>
+<button onclick="verificarEntrada()">Ir al periódico</button>
+<script>
+/**
+ * Verifica si el usuario desea visitar un sitio externo.
+ * @function verificarEntrada
+ * @description Muestra un cuadro de confirmación y redirige según la respuesta.
+ */
+function verificarEntrada() {
+    if (confirm('¿Desea visitar La Nación?')) {
+        window.location = 'https://www.lanacion.com.ar';
+    } else {
+        alert('Operación cancelada');
+    }
+}
+</script>
+</body>
+</html>

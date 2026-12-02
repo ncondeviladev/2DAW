@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>08 · Chat en tiempo real (WebSocket simulado)</title>
+  <style>body{font-family:system-ui; margin:24px} ul{padding-left:20px} pre{background:#f6f8fa; padding:12px; border-radius:8px}</style>
+</head>
+<body>
+  <ul id="chat"></ul>
+  <pre id="resultado"></pre>
+  <script>
+    function renderResultado(obj){
+      document.getElementById('resultado').textContent = JSON.stringify(obj, null, 2);
+    }
+    // Clase WebSocket simulada para entorno sin servidor
+    class MockWebSocket{
+      constructor(url){
+        this.url = url; this.onmessage = null;
+        const usuarios = ['Ana','Luis','Marta','Javi'];
+        let i = 0;
+        this._timer = setInterval(()=>{
+          const msg = {usuario: usuarios[i%usuarios.length], texto: 'mensaje #' + (i+1)};
+          i++;
+          if(this.onmessage){
+            this.onmessage({data: JSON.stringify(msg)});
+          }
+        }, 1500);
+      }
+      close(){ clearInterval(this._timer); }
+    }
+    const chat = document.getElementById('chat');
+    const ws = new MockWebSocket('wss://ejemplo.com/chat');
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      chat.innerHTML += `<li>${m.usuario}: ${m.texto}</li>`;
+      renderResultado({ejemplo:'chat websocket', estado:'ok', ultimo_mensaje:m, timestamp:new Date().toISOString()});
+    };
+  </script>
+</body>
+</html>

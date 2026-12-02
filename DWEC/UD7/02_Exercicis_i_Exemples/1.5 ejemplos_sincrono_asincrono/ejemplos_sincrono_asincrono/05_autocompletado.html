@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>05 · Autocompletado (sugerencias)</title>
+  <style>body{font-family:system-ui; margin:24px} ul{padding-left:20px} pre{background:#f6f8fa; padding:12px; border-radius:8px}</style>
+</head>
+<body>
+  <input id="buscar" placeholder="Escribe...">
+  <ul id="sugs"></ul>
+  <pre id="resultado"></pre>
+  <script>
+// Simula endpoints /api/* para que el ejemplo funcione sin servidor
+(function(){
+  let usuarios = 5;
+  function respondJSON(obj){
+    return new Response(JSON.stringify(obj), {status:200, headers:{'Content-Type':'application/json'}});
+  }
+  window.fetch = function(url){
+    return new Promise((resolve) => {
+      const delay = 400; // milisegundos de latencia simulada
+      setTimeout(() => {
+        try {
+          if(url.startsWith('/api/buscar')){
+            const qs = new URLSearchParams(url.split('?')[1]||'');
+            const q = (qs.get('q')||'').toLowerCase();
+            const base = ['Libro A','Libro B','Juego C','Lámpara D','Libreta E','Cable F'];
+            const data = base.filter(x => x.toLowerCase().includes(q));
+            resolve(respondJSON(data));
+          } else if(url.startsWith('/api/sugerencias')){
+            const qs = new URLSearchParams(url.split('?')[1]||'');
+            const q = (qs.get('q')||'').toLowerCase();
+            const dic = ['apple','apricot','banana','book','cable','camera','javascript','java','json','css','c++'];
+            const sugs = dic.filter(x => x.startsWith(q)).slice(0, 5);
+            resolve(respondJSON(sugs));
+          } else if(url.startsWith('/api/items')){
+            const qs = new URLSearchParams(url.split('?')[1]||'');
+            const cat = (qs.get('cat')||'todo');
+            const todos = [
+              {nombre:'Libro A', cat:'libros'},
+              {nombre:'Libro B', cat:'libros'},
+              {nombre:'Juego C', cat:'juegos'},
+              {nombre:'Juego D', cat:'juegos'}
+            ];
+            const data = cat==='todo' ? todos : todos.filter(p => p.cat===cat);
+            resolve(respondJSON(data));
+          } else if(url.startsWith('/api/metrics')){
+            usuarios += Math.floor(Math.random()*3); // números aleatorios
+            resolve(respondJSON({usuarios: usuarios}));
+          } else {
+            resolve(respondJSON({ok:true}));
+          }
+        } catch(e){
+          resolve(new Response(JSON.stringify({error:String(e)}), {status:500, headers:{'Content-Type':'application/json'}}));
+        }
+      }, delay);
+    });
+  };
+})();
+</script>
+  <script>
+    function renderResultado(obj){
+      document.getElementById('resultado').textContent = JSON.stringify(obj, null, 2);
+    }
+    const inp = document.getElementById('buscar');
+    const sugs = document.getElementById('sugs');
+    inp.addEventListener('input', async ()=>{
+      const r = await fetch(`/api/sugerencias?q=${encodeURIComponent(inp.value)}`);
+      const data = await r.json();
+      sugs.innerHTML = data.map(x=>`<li>${x}</li>`).join('');
+      renderResultado({ejemplo:'autocompletado', estado:'ok', entrada:inp.value, sugerencias:data, timestamp:new Date().toISOString()});
+    });
+  </script>
+</body>
+</html>

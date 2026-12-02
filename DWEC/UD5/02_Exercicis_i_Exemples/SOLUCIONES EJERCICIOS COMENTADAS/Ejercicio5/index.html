@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Ejercicio 5</title>
+<style>
+body { font-family: Arial; text-align: center; margin-top: 50px; }
+button { padding: 10px 20px; margin: 10px; }
+</style>
+</head>
+<body>
+<h1>Abrir ventana con tamaño dinámico</h1>
+<button onclick="abrirVentana()">Abrir ventana</button>
+<script>
+/**
+ * Abre una ventana que ocupa todo el ancho y la mitad del alto del monitor.
+ * @function abrirVentana
+ */
+function abrirVentana() {
+    window.open('', '', `width=${screen.availWidth},height=${screen.availHeight/2}`);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Tant la bd com el model i dao crec que els he fet mitjanament be.
+Els controladors, el de afegir crec que està complet encara que fallaràn moltes coses, el de llista usuaris me quedat bloquejat.

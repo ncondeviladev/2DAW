@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>03 · Envío síncrono con form</title>
+  <style>body{font-family:system-ui; margin:24px} pre{background:#f6f8fa; padding:12px; border-radius:8px}</style>
+</head>
+<body>
+  <form action="" method="GET">
+    <input name="q" placeholder="Buscar">
+    <button type="submit">Enviar</button>
+  </form>
+  <div>Esta versión recarga la página al enviar (síncrona).</div>
+  <pre id="resultado"></pre>
+  <script>
+    function renderResultado(obj){
+      document.getElementById('resultado').textContent = JSON.stringify(obj, null, 2);
+    }
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q');
+    if(q !== null){
+      renderResultado({
+        ejemplo: 'Formulario síncrono',
+        estado: 'ok',
+        consulta: q,
+        recarga: true,
+        timestamp: new Date().toISOString()
+      });
+    }
+  </script>
+</body>
+</html>
