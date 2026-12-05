@@ -32,3 +32,16 @@
 - **Setmana del 23/11/2026 (23/11 – 28/11, PIM Sprint 1):** **15h 22min** (`922 min` en 6 blocs).
 - **Setmana del 30/11/2026 (30/11, DWES Recuperació):** **5h 16min** (`316 min` en 1 bloc).
 - **Total Novembre 2026 registrat (des del 16/11):** **32h 33min** (`1.953 min` en 14 blocs).
+
+## 📅 Desembre 2026
+
+| Data | Inici | Fi | Durada | Bloc / Tasques Principals | Notes |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **03/12/2026** | 12:44 | 16:26 | **≈2h 28min** | **DWES U5 Bloc 1:** comprensió de WSL, Sail, Artisan i migracions; configuració de phpMyAdmin; comprovació de quatre serveis i `route:list`; preparació del PDF U5_P1 i guia de configuració del portàtil. | Estimació a partir dels horaris dels missatges; descomptada la pausa llarga aproximada de 14:33 a 15:46. Les pauses curtes no es poden cronometrar amb precisió. |
+| **04/12/2026** | 09:28 | 13:36 | **≈2h 12min** | **DWES U5 Bloc 2:** avanç fins al punt 4; comprensió de components Blade, props, slots i composició de targetes. | Estimació pels horaris dels missatges; exclosa la pausa aproximada de 11:00 a 12:56. Les interrupcions breus no es poden calcular amb precisió. |
+| **05/12/2026** | 09:48 | 13:32 | **≈3h 13min** | **DWES U5:** finalització del lliurament U5_P2 (Markdown i PDF) i Bloc 3 fins al punt 4.4; revisió de `route:list`. Revisió de les novetats de DIW. | Estimació pels horaris dels missatges; descomptada la pausa indicada de 10:01 a 10:32. Altres interrupcions breus no es poden calcular amb precisió. |
+
+### Resum de desembre
+
+- **Setmana del 01/12/2026 (01/12 – 06/12):** **≈7h 53min** (`473 min` en 3 sessions registrades).
+- **Total desembre 2026 registrat:** **≈7h 53min** (`473 min`).

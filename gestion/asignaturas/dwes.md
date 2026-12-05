@@ -20,9 +20,9 @@
 | `U4_P1 Exercicis` | TechLeads amb accés a BBDD (Docker, PDO, DAOs) | ✅ **Entregat** | 21/11/2026 08:16 |
 | `Autoavaluació U4` | Qüestionari d'accés a dades | ✅ **Fet** | Superat |
 | `U4_P2 Notes` | TechLeads amb notes internes per lead (1:N) | ✅ **Entregat (100%)** | 21/11/2026 08:16 |
-| `U5_P1 Exercicis Bloc 1` | Introducció a Laravel 13 i Sail (Captures entorn) | ⏳ **Pendent (2a Aval)** | 21/01/2027 23:59 |
-| `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | ⏳ **Pendent (2a Aval)** | 21/01/2027 23:59 |
-| `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | ⏳ **Obert (2a Aval)** | 21/01/2027 23:59 |
+| `U5_P1 Exercicis Bloc 1` | Introducció a Laravel 13 i Sail (Captures entorn) | 📄 **PDF preparat per a lliurar** | 21/01/2027 23:59 |
+| `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | 📄 **PDF preparat per a lliurar** | 21/01/2027 23:59 (`DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf`) |
+| `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | 📚 **En curs: Bloc 3, punt 4.4** | 21/01/2027 23:59 |
 
 > 📢 **Avis Oficial d'Eloy (02/11/2026):** *«A partir del que fem aquesta setmana [Unitat 5: Laravel] NO serà avaluat en la primera avaluació.»* Tot el contingut de la 1a avaluació de DWES (U1 a U4) està ja completat i entregat. Laravel s'avalua en la 2a avaluació.
 
@@ -40,6 +40,7 @@
 - **[U5 Bloc 1: Introducció i Laravel Sail](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DWES/U5/U5_Bloc1_Introduccio_i_Sail.md):** WSL2, contenidors `laravel.test` (PHP 8.5, Node 24, Composer), MySQL, Mailpit, phpMyAdmin, `.env`, primeres rutes, Artisan i Vite amb Tailwind.
 - **[U5 Bloc 2: Rutes i vistes Blade](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DWES/U5/U5_Bloc2_Rutes_i_Vistes.md):** Del fitxer únic a MVC, rutes amb nom `route()`, components Blade `<x-...>`, layouts, directiva `@vite`, grups de rutes `prefix` i `name`.
 - **[U5 Bloc 3: Controladors](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DWES/U5/U5_Bloc3_Controladors.md):** Separació de lògica, `SampleLabels`, Single Action Controller `__invoke`, Resource Controllers i controladors de panell.
+- **[Guia de configuració al portàtil](../../DWES/U5/U5_GUIA_CONFIGURACION_PORTATIL.md):** Passos verificats per a recrear WSL2, Docker Desktop, Laravel Sail, phpMyAdmin i l'espai de treball de VS Code en un altre equip.
 
 ---
 
@@ -120,3 +121,18 @@ Davant la confirmació d'Eloy que l'examen és una rèplica pràctica de l'ampli
   1. Provar al navegador `listado_usuarios.php` i l'eliminació d'usuaris (i netejar el `if (POST)` buit que queda a `listado_usuarios.php`).
   2. **5.4 `nuevo_usuario.php`:** treure el bloqueig `!== 'POST'`, restringir accés només a `administrador`, implementar `if (POST)` amb les 5 validacions en `$errors[]`, conservar valors (`$nomUsuari`, `$email`, `$rol` sense contrasenyes), `password_hash()`, i redirigir amb `$_SESSION['msg_exit']`.
   3. **5.5 Capçalera i peu** a `nuevo_usuario.php` (reutilitzar `dashboard_capcalera.php` i `dashboard_peu.php`) i `LLEGIMME.txt`.
+
+---
+
+## 🧩 7. Estat DWES U5 (05/12/2026)
+
+- **Entorn Bloc 1 comprovat:** Laravel 13.45.0 / PHP 8.5.13 amb Laravel Sail en WSL2.
+- **Serveis actius:** `laravel.test`, MySQL 8.4, Mailpit i phpMyAdmin (ports web 80, Mailpit 8025 i phpMyAdmin 8080).
+- **Base de dades:** migracions inicials executades; phpMyAdmin mostra les taules base de Laravel.
+- **Rutes:** `sail artisan route:list` funciona i mostra les quatre rutes inicials.
+- **Vite:** `sail npm run dev` està en una terminal separada i s'ha de deixar activa. Si indica que ja hi ha un altre procés Vite, comprovar l'altra terminal abans d'arrancar-ne un segon.
+- **U5_P1:** quatre captures preparades en `DWES/U5/entregables/capturasBloc1/`; PDF final en `DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf`, pendent de pujar a Aules.
+- **U5_P2:** Markdown i PDF final preparats en `DWES/U5/entregables/`; el PDF té 13 pàgines i està pendent de pujar a Aules.
+- **Bloc 3 / U5_P3:** estudiat fins al punt 4.4; s'ha revisat `route:list` i la resolució del controlador del panell.
+- **Pròxim pas:** continuar el Bloc 3 i completar les comprovacions de controladors per a U5_P3.
+- Per a configurar l'entorn en un altre ordinador, seguir `DWES/U5/U5_GUIA_CONFIGURACION_PORTATIL.md`. El projecte actual viu dins del disc local d'Ubuntu, no dins de la carpeta OneDrive `2DAW`.

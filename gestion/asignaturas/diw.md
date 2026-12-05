@@ -18,10 +18,18 @@
 | `S06_PR1 CV CSS` | CV avançat amb commutador formal/divertit i fonts locals | ✅ **Entregat** | 02/11/2026 23:59 |
 | `S07 Tipografia & Variables` | Fonts, text, colors, variables, rem/em, calc() | ✅ **Estudiat i Sintetitzat** | Consolidat |
 | `S08_PR1 Transform & Transition` | CV Animat (`animado.css`) + Botonera (`style.css`) | ✅ **Entregat (04/11)** | 15/11/2026 23:59 |
-| `S09_PR1 AytoOlivaMobile` | Maquetació Mobile First amb Flexbox / Table | ⏳ **Pendent (Repesca 28/11)** | 18/11/2026 23:59 |
+| `S09_PR1 AytoOlivaMobile` | Maquetació Mobile First amb Flexbox / Table | ✅ **Entregat** | 18/11/2026 23:59 |
 | `S10_PR1 FlexFroggy Maquetar` | Exercicis Flexbox + Maquetació Web bàsica PC | ✅ **Fet i Lliurat (13/11)** | 27/11/2026 23:59 |
+| `OpenWebinars: Flexbox + CSS Grid` | Curs de reforç de Flexbox i introducció a Grid; cal entregar el certificat | 🆕 **Anunciat (05/12)** | Pràctica d'esta setmana; data exacta no indicada |
+| `Grid Layout / Responsive Web Design` | Materials nous d'Aules per a l'inici de la 2a avaluació | 🆕 **Anunciat; fitxers per identificar** | Sense data indicada |
 
 > ℹ️ **Bústia de Repesca Oberta a Aules:** Fins al dissabte **28 de novembre a les 14:00** per a entregar qualsevol pràctica pendent de la 1a avaluació.
+
+### Novetats comunicades el 05/12/2026
+
+- El professor ha publicat materials de **Grid Layout**, que enllaçarà amb **Responsive Web Design**.
+- La pràctica setmanal inclou completar el curs d'OpenWebinars [Flexbox + CSS Grid](https://academia.openwebinars.net/portada/flexbox-css-grid/) i entregar-ne el certificat. La durada indicada és de poc més de 2 hores.
+- La còpia de la pàgina d'Aules rebuda no mostra els noms dels recursos nous de Grid. La carpeta local `DIW/` arriba fins a `UD3`; abans de descarregar arxius nous cal revisar els elements visibles en desplegar la secció corresponent d'Aules.
 
 ---
 

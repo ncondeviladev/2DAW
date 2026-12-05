@@ -1,0 +1,14 @@
+{
+    "folders": [
+        {
+            "path": "F:/OneDrive - Conselleria d'Educació/2DAW"
+        },
+        {
+            "uri": "vscode-remote://wsl+ubuntu/home/nconde/projects/etiquetes"
+        }
+    ],
+    "settings": {
+        "security.allowedUNCHosts": ["wsl.localhost"],
+        "remote.autoForwardPorts": true
+    }
+}

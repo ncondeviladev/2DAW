@@ -73,3 +73,10 @@
    - **A7:** Política de Privacitat i Avís Legal complets de SeaSpot.
 2. **Revisió general de text** de tot el document i regeneració del PDF final.
 3. **Presentació Oral (Dimecres 02/12 a les 13:00, Aula Ateca):** preparar diapositives visuals (8 min, màx. 10 min) i imprimir Memòria B/N (2 pàgs/cara, **sense Annexos**).
+
+---
+
+## 📝 5. Feedback Defensa Sprint 1 (02/12/2026)
+- **IA obligatòria en Sprint 2 (no opcional ni futura):**
+  1. **Chatbot amb IA** integrat al projecte (sí o sí).
+  2. **Càlcul de previsió passat per IA:** la valoració/previsió de condicions no pot basar-se només en el nostre càlcul/regles pròpies, sinó que ha de passar també per un model d'IA (API / agent).
