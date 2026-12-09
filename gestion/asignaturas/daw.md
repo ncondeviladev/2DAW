@@ -15,6 +15,9 @@
 | `Material Examen 1a Eval` | 32 pàgs (PECs 1-3) + Chuleta Markdown | 📝 **Llest (16/11)** | Dossier imprès proporcionat per Juanra + `DaW/CHULETA_RAPIDA_DaW.md` |
 | `Examen 1a Avaluació` | Prova pràctica presencial (19/11) | ✅ **Qualificat** | **8,00 / 10,00** (24/11) |
 | `Nota Final 1a Avaluació` | Mitjana final 1r trimestre | ✅ **Superat** | **8,15 / 10,00** (24/11) |
+| `U4 - Desplegaments en el núvol` | IaaS vs PaaS: tema i recursos publicats a Aules | 📚 **Disponible** | 2a avaluació |
+| `PEC4 (U4)` | Pràctica de desplegament en el núvol | 🆕 **Oberta a Aules** | **10/01/2027 23:59** |
+| `UD5 - Automatització i control de versions` | Contingut de la unitat següent | 🔒 **No disponible** | Sense data |
 
 ---
 
@@ -92,3 +95,25 @@
 - **Recursos Preparats:**
   - 📄 Dossier oficial imprés (32 pàgs).
   - ⚡ [**`DaW/CHULETA_RAPIDA_DaW.md`**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DaW/CHULETA_RAPIDA_DaW.md) (10 seccions en Markdown per a consulta i cerca ràpida).
+
+---
+
+## ☁️ 5. Novetats de la 2a Avaluació (Aules, 06/12/2026)
+
+- **Unitat 4 — Desplegaments en el núvol (IaaS vs PaaS):** el temari ja està disponible. Aules el mostra amb el títol `U4 - Despliegues en la nube. PasS vs IaaS`.
+- **Recursos llistats a Aules:**
+  - Fitxer del tema U4.
+  - `Video - U4` i `Video - U4 - Práctica 8`.
+  - Enllaç `AWS Academy`.
+  - Recursos optatius: `Web - Optativa Cloud`, `Video - Introducción a la nube` i `Video - Creación de EC2`.
+- **PEC4:** oberta, amb venciment el **10/01/2027 a les 23:59**.
+- **UD5 — Automatización y control de versiones:** encara apareix com a **No disponible**.
+
+### Actualització del 09/12/2026 — accés i PEC4
+
+- **Accés a AWS Academy:** [https://awsacademy.instructure.com/](https://awsacademy.instructure.com/). L'enllaç d'invitació del correu del centre obri Academy; Noé ha iniciat el Learner Lab i està veient els vídeos de la unitat.
+- **Compte/laboratori anterior:** el projecte de l'any passat no s'ha localitzat en EC2, S3 o RDS en les regions consultades. No s'ha confirmat si el Learner Lab actual és el mateix o s'ha reiniciat; els imports de 0 en el gràfic no ho demostren. Comparar l'ID del compte en privat amb captures antigues i consultar el professor si la regió anterior està restringida o el lab s'ha renovat. No guardar l'ID del compte en aquests apunts.
+- **PEC4 (10/01/2027, 23:59):** lliurament a Aules en un PDF que incloga els enunciats, els passos i les captures.
+  - **Bloc 1 — AWS (60%):** desplegar Nginx/PHP en Ubuntu/EC2 al port 8888, connectat a MySQL/RDS privat; crear una taula i mostrar-ne les dades des de PHP. També crear una instància Windows Server amb IIS, habilitar PHP, provar `daw.php` i configurar-lo com a document per defecte.
+  - **Bloc 2 — Render (40%):** desplegar un projecte Laravel propi amb el nom de l'alumne a la pàgina principal, documentant els passos i el funcionament.
+- Les pràctiques de la unitat són guies de preparació; la PEC4 és una entrega separada i remet explícitament a la pràctica 13 per al desplegament a Render.

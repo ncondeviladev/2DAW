@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo Grid layout</title>
+    <meta name="author" content="E.Savall">
+    <style>
+        @charset "utf-8";
+
+        *{ border: 0; padding: 0;
+           text-decoration: none;
+           box-sizing: border-box;}
+        
+        :root{
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px; /* 1rem=16px */
+            background-color: grey;
+        }
+
+        body{
+            
+            width:clamp(700px, 100%, 1200px);
+            margin: 0 auto;
+            display: grid; /* Body es una rejilla */
+            grid-template-columns: 10rem 4fr 1fr; /* 3 columnas */
+            grid-template-rows: auto auto auto auto; /* 4 filas */
+            grid-template-areas: "hea hea log"
+                                 "nav nav nav" 
+                                 "pub mai mai"
+                                 "... foo foo";
+        }
+
+        header{
+            grid-area: hea; /* Importante! Sin comillas */
+            background-color: yellow;
+            padding: 1rem;
+        }
+
+        aside#logo{
+            grid-area: log;
+            background-color: red;
+            padding: 1rem;
+        }
+        nav{
+            grid-area: nav;
+            background-color: aqua;
+            padding: 1rem;
+        }
+        main{
+            grid-area: mai;
+            background-color: white;
+            padding: 1rem;
+            min-height: 20rem;
+        }
+        aside#publi{
+            grid-area: pub;
+            background-color: orange;
+            padding: 1rem;
+        }
+        footer{
+            grid-area: foo;
+            background-color: aquamarine;
+            padding: 1rem;
+        }
+
+        main section#galeria{
+            height: 25rem;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            justify-items: center;
+            align-items: center;
+        }
+
+        main section#galeria>div{
+            width: 5rem;
+            height: 6rem;
+            background-color: lightblue;
+            border: 1px solid black;
+        }
+
+        main section#galeria>div:last-child{
+            background-color: blueviolet;
+            order: -1;
+             /* Pasa delante, ya que el resto tienen order: 0 */
+        }
+  </style>
+</head>
+<body>
+    <header><h1>Cabecera</h1></header>
+    <aside id="logo">LOGO</aside>
+    <nav><a href="#"> Home</a><a href="#"> Ventas</a><a href="#"> Contacta</a></nav>
+    <main>
+        <section id="galeria">
+            <div>
+                <p>1</p>
+            </div>
+            <div>
+                <p>2</p>
+            </div>
+            <div>
+                <p>3</p>
+            </div>
+            <div>
+                <p>4</p>
+            </div>
+            <div>
+                <p>5</p>
+            </div>
+            <div>
+                <p>6</p>
+            </div>
+            <div>
+                <p>7</p>
+            </div>
+            <div>
+                <p>8</p>
+            </div>
+        </section>
+    </main>
+    <aside id="publi">Banner...</aside>
+    <footer><p><small>copyright 2025</small></p></footer>
+</body>
+</html>

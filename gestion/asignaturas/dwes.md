@@ -20,9 +20,10 @@
 | `U4_P1 Exercicis` | TechLeads amb accés a BBDD (Docker, PDO, DAOs) | ✅ **Entregat** | 21/11/2026 08:16 |
 | `Autoavaluació U4` | Qüestionari d'accés a dades | ✅ **Fet** | Superat |
 | `U4_P2 Notes` | TechLeads amb notes internes per lead (1:N) | ✅ **Entregat (100%)** | 21/11/2026 08:16 |
-| `U5_P1 Exercicis Bloc 1` | Introducció a Laravel 13 i Sail (Captures entorn) | 📄 **PDF preparat per a lliurar** | 21/01/2027 23:59 |
-| `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | 📄 **PDF preparat per a lliurar** | 21/01/2027 23:59 (`DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf`) |
-| `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | 📚 **En curs: Bloc 3, punt 4.4** | 21/01/2027 23:59 |
+| `U5_P1 Exercicis Bloc 1` | Introducció a Laravel 13 i Sail (Captures entorn) | ✅ **Entregat a Aules (confirmat 05/12)** | 21/01/2027 23:59 |
+| `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | ✅ **Entregat a Aules (confirmat 05/12)** | 21/01/2027 23:59 (`DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf`) |
+| `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | ✅ **Entregat a Aules (confirmat 08/12)** | 21/01/2027 23:59 |
+| `U5_P4 Exercicis Bloc 4` | Models, migracions, factories, seeders i relacions | ✅ **Entregat a Aules (confirmat 08/12)** | 21/01/2027 23:59 |
 
 > 📢 **Avis Oficial d'Eloy (02/11/2026):** *«A partir del que fem aquesta setmana [Unitat 5: Laravel] NO serà avaluat en la primera avaluació.»* Tot el contingut de la 1a avaluació de DWES (U1 a U4) està ja completat i entregat. Laravel s'avalua en la 2a avaluació.
 
@@ -124,15 +125,30 @@ Davant la confirmació d'Eloy que l'examen és una rèplica pràctica de l'ampli
 
 ---
 
-## 🧩 7. Estat DWES U5 (05/12/2026)
+## 🧩 7. Estat DWES U5 (08/12/2026)
 
 - **Entorn Bloc 1 comprovat:** Laravel 13.45.0 / PHP 8.5.13 amb Laravel Sail en WSL2.
 - **Serveis actius:** `laravel.test`, MySQL 8.4, Mailpit i phpMyAdmin (ports web 80, Mailpit 8025 i phpMyAdmin 8080).
 - **Base de dades:** migracions inicials executades; phpMyAdmin mostra les taules base de Laravel.
-- **Rutes:** `sail artisan route:list` funciona i mostra les quatre rutes inicials.
-- **Vite:** `sail npm run dev` està en una terminal separada i s'ha de deixar activa. Si indica que ja hi ha un altre procés Vite, comprovar l'altra terminal abans d'arrancar-ne un segon.
-- **U5_P1:** quatre captures preparades en `DWES/U5/entregables/capturasBloc1/`; PDF final en `DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf`, pendent de pujar a Aules.
-- **U5_P2:** Markdown i PDF final preparats en `DWES/U5/entregables/`; el PDF té 13 pàgines i està pendent de pujar a Aules.
-- **Bloc 3 / U5_P3:** estudiat fins al punt 4.4; s'ha revisat `route:list` i la resolució del controlador del panell.
-- **Pròxim pas:** continuar el Bloc 3 i completar les comprovacions de controladors per a U5_P3.
+- **Rutes Bloc 3:** `sail artisan route:list --except-vendor` mostra les sis rutes esperades: `home`, `labels.show`, `login`, `register`, `panel.index` i `panel.labels.index`; `routes/web.php` no usa `SampleLabels`.
+- **Vite:** per veure els estils, executar `./vendor/bin/sail npm run dev` en una terminal separada i deixar-la activa; `sail up -d` permet reutilitzar l'altra terminal per a treballar.
+- **U5_P1:** quatre captures en `DWES/U5/entregables/capturasBloc1/`; PDF final en `DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf`, lliurament a Aules confirmat el 05/12.
+- **U5_P2:** Markdown i PDF final en `DWES/U5/entregables/`; el PDF té 13 pàgines i el lliurament a Aules es va confirmar el 05/12.
+- **U5_P3:** lliurat a Aules el 08/12/2026 (confirmat per l'alumne).
+- **Evidències Bloc 4 / U5_P4:** Markdown i PDF generats en `DWES/U5/entregables/`; PDF de 10 pàgines, sense pàgines en blanc, lliurat a Aules el 08/12/2026 (confirmat per l'alumne).
+- **Estat dels lliuraments U5:** U5_P1, U5_P2, U5_P3 i U5_P4 lliurats a Aules.
+- **Projecte final Bloc 4:** sense l'annex opcional; migracions base restaurades i dades de mostra presents (4 categories, 3 usuaris i 15 etiquetes).
+- **Detall d'etiqueta:** `resources/views/labels/show.blade.php` mostra pes i data d'envasat, més autor i data de publicació. El detall va respondre HTTP 200 amb aquests camps.
+- **Proves:** `sail artisan test` passa (2 proves, 2 assertions); portada HTTP 200. En la comprovació del 08/12, els serveis Sail estaven actius.
+- **Progrés d'estudi U5:** Bloc 4 principal complet; revisats Tinker, eager loading i el recompte de consultes de la portada (de 14 a 4).
+- **Principi per a futurs exercicis, examen i projecte:** vigilar el problema N+1 quan s'accedix a relacions dins d'un bucle; usar `with()` per carregar només les relacions necessàries en grup i mesurar les consultes.
+- **Annex 1:** iniciat com a ampliació opcional, però revertit seguint les instruccions A1.5 després d'un error al seeder. Es van eliminar les migracions i classes opcionals. Un rollback manual addicional va deixar pendents les migracions base; s'han restaurat amb `sail artisan migrate --seed`. Les dades de mostra s'han recreat (4 categories, 3 usuaris i 15 etiquetes; els valors aleatoris poden haver canviat); portada HTTP 200.
+- **Verificació final:** sis migracions base en estat `Ran`, cap referència de l'annex, `Label.php` sense errors de sintaxi. Migrat separadament l'esquema MySQL `testing`; `sail artisan test` passa (2 proves).
+- **Estat actual (09/12):** el professor ha comunicat que es continuarà el temari des del punt on es va deixar. U5_P1–P4 estan lliurats i el Bloc 4 tancat; l'alumne va al dia i no ha de repetir exercicis.
+- **Traspàs per a un altre agent:** [`DWES/U5_ESTADO_LARAVEL.md`](../../DWES/U5_ESTADO_LARAVEL.md), amb progrés, conceptes que han costat i estil de tutoria preferit.
 - Per a configurar l'entorn en un altre ordinador, seguir `DWES/U5/U5_GUIA_CONFIGURACION_PORTATIL.md`. El projecte actual viu dins del disc local d'Ubuntu, no dins de la carpeta OneDrive `2DAW`.
+
+## 8. Revisió d'Aules (09/12/2026)
+
+- El correu del professor confirma que la classe reprendrà el temari des del punt actual; no cal recuperar contingut anterior ni tornar a lliurar U5_P1–P4.
+- En la pàgina d'Aules també apareixen els recursos `Arquitectura Laravel` i `Codis finals per bloc`. No s'han trobat amb aquests noms dins de `DWES/U5/`; comprovar si estan guardats en una altra ubicació o descarregar-los si es necessiten.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo Grid Layout</title>
+    <style>
+        @charset "utf-8";
+
+        *{
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root{
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px; /* 1rem=13px */
+            background-color: grey;
+        }
+
+        body{
+            width: 90%;
+            margin: 0 auto;
+            min-width: 800px;
+            padding: 1rem;
+            /*** GRID***/
+            display: grid;
+            grid-template-columns: 200px 1fr 100px; 
+            grid-template-rows: 100px auto auto;
+            grid-template-areas: "hea hea hea" 
+                                 "nav mai anu"
+                                 "foo foo ...";
+        }
+    
+        header{
+            grid-area: hea; /* Esto es la etiqueta para usar template-areas. Sin comillas */
+            background-color: orange;
+            padding: 1rem;
+        }
+        nav{
+            grid-area: nav;
+            background-color: green;
+            display: grid;
+            grid-template-columns: 1fr; /* rejilla de una columna */
+        }
+        main{
+            grid-area: mai;
+            background-color: white;
+            padding: 1em;
+            min-height: 10rem;
+            
+        }
+
+        footer{
+            grid-area: foo;
+            background-color: aqua;
+            padding: 1rem;
+        }
+        aside#anuncios{
+            grid-area: anu;
+            background-color: yellow;
+        }
+        @media (max-width:720px) {
+            body{
+                width: 100%;
+                grid-template-columns: 1fr;
+                grid-template-areas: "hea"
+                                     "nav"
+                                     "mai"
+                                     "foo"
+                                     "anu";
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <header><h1>cabecera</h1></header>
+    <nav><a href="#">Inicio</a> <a href="#">Ventas</a> <a href="#">Contacto</a> </nav>
+    <main>
+        <p>Cuerpo de la página</p>
+        
+    
+    </main>
+    <footer>
+       <p>pie de pagina</p> 
+    </footer>
+    <aside id="anuncios">
+        <p>anuncio</p>
+    </aside>
+
+</body>
+</html>

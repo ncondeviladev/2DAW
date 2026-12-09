@@ -75,5 +75,10 @@
 | **28/11/2026 09:56** | **DWES** | `U2_P2` (Problemes PHP) | ✅ **Fet i Lliurat** |
 | **28/11/2026 09:56** | **DWES** | `U3_P2` (TechLeads Miniprojecte) | ✅ **Fet i Lliurat** (100%) |
 | **30/11/2026 12:04** | **DWES** | `U1_P1` (Docker LAMP) | ✅ **Fet i Lliurat** |
-| **21/01/2027 23:59** | **DWES** | `U5_P1` (Laravel Sail Bloc 1) | ⏳ **Pendent (2a Aval)** |
-| **21/01/2027 23:59** | **DWES** | `U5_P2` (Rutes i Blade Bloc 2) | ⏳ **Pendent (2a Aval)** |
+| **13/12/2026** | **DIW** | `S10_PR1` (FlexFroggy Maquetar), tasca reoberta | ✅ **Lliurada el 13/11; verificar que Aules manté l'enviament** |
+| **05/01/2027 23:59** | **DIW** | `S13_S14_PR1` (GridLayout, Flex i OpenWebinars) | ✅ **Lliurada a Aules el 09/12** |
+| **10/01/2027 23:59** | **DaW** | `PEC4 (U4 - Desplegaments en el núvol)` | 🆕 **Oberta a Aules** |
+| **21/01/2027 23:59** | **DWES** | `U5_P1` (Laravel Sail Bloc 1) | ✅ **Lliurat (05/12)** |
+| **21/01/2027 23:59** | **DWES** | `U5_P2` (Rutes i Blade Bloc 2) | ✅ **Lliurat (05/12)** |
+| **21/01/2027 23:59** | **DWES** | `U5_P3` (Controladors Bloc 3) | ✅ **Lliurat (08/12)** |
+| **21/01/2027 23:59** | **DWES** | `U5_P4` (Models i dades Bloc 4) | ✅ **Lliurat (08/12)** |

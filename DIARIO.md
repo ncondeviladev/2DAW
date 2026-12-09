@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 5 de desembre de 2026
+> **Última actualització:** 9 de desembre de 2026
 
 ---
 
@@ -13,10 +13,10 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - 📋 [**Normes de Qualitat i Criteris d'Entrega**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/NORMAS_ENTREGA.md) — *Checklist Aules, W3C 0 errors i semàntica HTML5 de Savall, etc.*
 - 📅 [**Calendari Oficial d'Exàmens Presencials (1a Aval)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/CALENDARIO_EXAMENES.md) — *Examen PC DIW 3h (Mobile First), examen DWEC, dates i horaris.*
 - 📚 **Seguiment detallat per Assignatura:**
-  - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U1 a U4 completats; U5_P1/P2 preparats i Bloc 3 en curs.*
-  - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4, Repàs 7 blocs i 21 exercicis.*
-  - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S01–S10; novetats Grid Layout, Responsive i curs OpenWebinars pendents.*
-  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *PEC1 (8/10), PEC2, PEC3 Compose+K8s.*
+  - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U1 a U4 completats; U5_P1–P4 lliurats i Bloc 4 tancat; al dia.*
+  - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4 completades; activitats i qüestionaris UD5–UD7 oberts.*
+  - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S13–S14 Flexbox/Grid i Grid Garden lliurats; comparativa Flex/Grid pendent de descarregar.*
+  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *U4 IaaS/PaaS disponible; Learner Lab iniciat; PEC4 oberta fins al 10/01/2027.*
   - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0 completat; Sprint 1 Reto 3 entregat, Reto 4 en esborrany.*
 - ⏱️ [**Registre Personal de Sessions i Temps**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/REGISTRO_TIEMPO.md) — *Control horari setmanal i mensual (des del 16/11/2026).*
 - 📦 [**Arxiu Històric Complet (Previ a la divisió)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/DIARIO_COMPLETO_HISTORICO.md)
@@ -28,17 +28,21 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | Assignatura | Tasca / Activitat | Estat | Venciment | Notes Clau |
 | :--- | :--- | :---: | :---: | :--- |
 | **DWES** | `U5 Laravel (Blocs 1 al 8)` | 📚 **Documentació Completa** | 21/01/2027 | Tots els blocs oficials descarregats a `DWES/U5/` (Blocs 1 a 8 en Markdown) |
-| **DWES** | `U5_P1 Exercicis Bloc1` (Sail + 4 captures) | 📄 **PDF preparat per a lliurar** | 21/01/2027 | [`U5_P1_Bloc1_CondeNoe.pdf`](DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf); pendent de pujar a Aules |
-| **DWES** | `U5_P2 Exercicis Bloc2` (Rutes i Blade) | 📄 **PDF preparat per a lliurar** | 21/01/2027 | [`U5_P2_Bloc2_CondeNoe.pdf`](DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf); pendent de pujar a Aules |
-| **DWES** | `U5_P3 Exercicis Bloc3` (Controladors) | 📚 **En curs: Bloc 3, punt 4.4** | 21/01/2027 | Continuar amb controladors i comprovacions |
+| **DWES** | `U5_P1 Exercicis Bloc1` (Sail + 4 captures) | ✅ **Entregat a Aules** | 21/01/2027 | [`U5_P1_Bloc1_CondeNoe.pdf`](DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf); lliurament confirmat el 05/12 |
+| **DWES** | `U5_P2 Exercicis Bloc2` (Rutes i Blade) | ✅ **Entregat a Aules** | 21/01/2027 | [`U5_P2_Bloc2_CondeNoe.pdf`](DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf); lliurament confirmat el 05/12 |
+| **DWES** | `U5_P3 Exercicis Bloc3` (Controladors) | ✅ **Entregat a Aules** | 21/01/2027 | Lliurament confirmat el 08/12 |
+| **DWES** | `U5_P4 Exercicis Bloc4` (Models i dades) | ✅ **Entregat a Aules** | 21/01/2027 | PDF final de 10 pàgines; lliurament confirmat el 08/12 |
 | **DaW** | `Examen i Nota Final 1ª Eval` | ✅ **Aprovat (8,15 / 10)** | 24/11/2026 | Examen 1ª Eval: **8,00 / 10** · Nota final 1ª Eval: **8,15 / 10** (Juanra Collado) |
-| **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | 🔒 **No disponible** | 2ª Eval | Apareix a Aules però encara no publicat |
+| **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | 📚 **Disponible; Learner Lab iniciat** | 2ª Eval | Accés a AWS Academy verificat; revisar si el lab actual conserva el projecte de l'any passat |
+| **DaW** | `PEC4 (U4 - Despliegues en la nube)` | 🆕 **Oberta a Aules** | 10/01/2027 23:59 | Pràctica de la unitat IaaS/PaaS |
 | **DaW** | `UD5 Automatización y control de versiones` | 🔒 **No disponible** | 2ª Eval | CI/CD. Apareix a Aules però encara no publicat |
-| **DWEC** | `UD5 DOM i interacció amb el navegador` | 🆕 **Obert a Aules (24/11)** | Febrer | Obert 2n trimestre: `Activitat Puntuable` + `Qüestionari UD5` (exàmens 4–5 feb) |
-| **DWEC** | `UD6 Gestió d'events i formularis` | 🆕 **Obert a Aules (24/11)** | Febrer | Obert 2n trimestre: `Activitat Puntuable` + `Qüestionari UD6` |
-| **DWEC** | `UD7 Comunicació asíncrona i Fetch` | 🆕 **Obert a Aules (24/11)** | Febrer | Obert 2n trimestre: `Activitat Puntuable 7` + `Qüestionari UD7` + AngularJS |
-| **DIW** | `OpenWebinars: Flexbox + CSS Grid` | 🆕 **Anunciat (05/12)** | Pràctica d'esta setmana | Certificat requerit; durada indicada: poc més de 2 hores |
-| **DIW** | `Grid Layout / Responsive Web Design` | 🆕 **Materials anunciats a Aules** | Sense data indicada | Cal identificar els fitxers concrets en desplegar la secció |
+| **DWEC** | `UD5 DOM i interacció amb el navegador` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
+| **DWEC** | `UD6 Gestió d'events i formularis` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
+| **DWEC** | `UD7 Comunicació asíncrona i Fetch` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
+| **DIW** | `OpenWebinars: Flexbox + CSS Grid` | ✅ **Completat i lliurat** | 09/12/2026 | Examen final: 65 i 75; certificat guardat a la carpeta d'entrega |
+| **DIW** | `S13_S14_PR1 GridLayout Flex OW` | ✅ **Lliurat a Aules (09/12)** | 05/01/2027 23:59 | Exercicis Flex/Grid i PDF de Grid Garden inclosos |
+| **DIW** | `S10_PR1 FlexFroggy Maquetar` | ✅ **Lliurat (13/11)** | Reoberta fins al 13/12/2026 | Comprovar que Aules conserva el lliurament anterior |
+| **DIW** | `COMPARATIVA/RESUMEN TABLE FLEX GRID` | 📥 **Pendent de descarregar** | Sense data | Recurs nou anunciat a Aules el 09/12; no localitzat a `DIW/` |
 | **DIW** | `S09_PR1 AytoOlivaMobile` | ✅ **Entregat** | 18/11/2026 | Maquetació Mobile First AytoOliva entregada |
 | **PIM** | `Sprint 1 — Reto 3 (Hosting DAW)` | ✅ **Entregat** | ~01/12/2026 | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs). Web `seaspot.infinityfreeapp.com` + MySQL |
 | **PIM** | `Sprint 1 — Reto 4 (BBDD DWES)` | ✅ **Llest per a entregar** | Flexible | [`Sprint1_BBDD_DWES_Noe_Conde.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_BBDD_DWES_Noe_Conde.pdf) (9 pàgs). 4 taules (`spot`, `deporte`, `usuario`, `prevision_spot`) + Laravel Blade |
@@ -71,9 +75,11 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 
 ---
 
-## 🎯 Fites actuals — 2a Avaluació (03/12)
+## 🎯 Fites actuals — 2a Avaluació (08/12)
 
-- **DWES:** U5_P1 està preparat en PDF amb les quatre captures; queda pujar-lo a Aules. Després, continuar amb U5_P2 (rutes i vistes Blade). Termini indicat: 21/01/2027.
+- **DWES:** U5_P1, U5_P2, U5_P3 i U5_P4 lliurats a Aules. Bloc 4 principal tancat; no iniciar el bloc següent ara.
+- **DIW:** resultat 75 a l'examen final d'OpenWebinars (suficient per a l'exercici); prevista una nova prova demà per a millorar la nota. Certificat per confirmar.
+- **DaW:** U4 i PEC4 disponibles; entregar la PEC4 abans del 10/01/2027 a les 23:59. La UD5 encara no està disponible.
 - **DWEC:** UD5, UD6 i UD7 obertes; mantindre el repàs dels tres blocs i revisar les dates dels qüestionaris/exàmens de febrer.
 - **PIM:** Sprint 1 i defensa oral completats (02/12); el següent tram és planificar l'inici tècnic del Sprint 2.
 
@@ -131,12 +137,52 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - **🐘 DWES U5 — Bloc 1:**
   - Configurat i comprovat l'entorn local Laravel 13 + Sail en Ubuntu/WSL2: `laravel.test`, MySQL, Mailpit i phpMyAdmin.
   - Revisades les migracions inicials, el propòsit de Sail i Artisan, i la llista de rutes (`sail artisan route:list`, quatre rutes).
-  - Captures de l'aplicació, Mailpit, phpMyAdmin i rutes incorporades a `DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf` (3 pàgines). **Preparat per a lliurar; encara no consta com tramès a Aules.**
+  - Captures de l'aplicació, Mailpit, phpMyAdmin i rutes incorporades a `DWES/U5/entregables/U5_P1_Bloc1_CondeNoe.pdf` (3 pàgines). **En aquell moment estava preparat; el lliurament a Aules es va confirmar el 05/12.**
   - Guia per a recrear l'entorn en el portàtil: `DWES/U5/U5_GUIA_CONFIGURACION_PORTATIL.md`.
-- **➡️ Continuació:** pujar U5_P1 a Aules quan corresponga i reprendre U5 amb el Bloc 2, mantenint també el seguiment de la resta d'assignatures.
+- **➡️ Continuació prevista aleshores:** pujar U5_P1 a Aules i reprendre el Bloc 2, mantenint també el seguiment de la resta d'assignatures.
 
 ## 📌 Resum Executiu de la Sessió del 05/12/2026
-- **🐘 DWES U5:** tancat el document U5_P2 en Markdown i PDF; el PDF té 13 pàgines i les captures s'han revisat. Bloc 3 avançat fins al punt 4.4; s'ha entés què cal verificar en `route:list` i corregit la importació `Panel` en les rutes.
+- **🐘 DWES U5:** U5_P1 i U5_P2 pujats a Aules (confirmat per Noé el 05/12). El PDF U5_P2 té 13 pàgines i les captures s'han revisat. Bloc 3 avançat fins al punt 4.4; s'ha entés què cal verificar en `route:list` i corregit la importació `Panel` en les rutes.
 - **🎨 DIW:** registrat l'avís del professor sobre Grid Layout i el curs d'OpenWebinars Flexbox + CSS Grid, amb certificat com a part de la pràctica setmanal. La còpia d'Aules no inclou els noms dels nous fitxers de Grid, així que encara no s'han afegit materials nous al repo.
 - **⏱️ Temps:** sessió estimada de 09:48 a 13:32, amb la pausa indicada descomptada: aproximadament 3h 13min.
 - **➡️ Següent pas:** continuar el Bloc 3 de DWES; revisar els noms dels recursos nous de Grid a Aules i completar el curs/certificat DIW esta setmana.
+
+## 📌 Sessió del 06/12/2026
+- **Inici registrat:** 10:02.
+- **DaW:** revisats els nous recursos U4 d'IaaS/PaaS i la PEC4, amb venciment el 10/01/2027 a les 23:59. La UD5 continua no disponible.
+- **DWES:** completat el punt 7 del Bloc 4; repassats Tinker, factories i seeders.
+- **Durada:** aproximadament 3h 12min (10:02–13:14).
+- **Tancament:** es para després del punt 7 per saturació; reprendre amb descans.
+- **Següent pas:** continuar amb DIW; el curs i el certificat d'OpenWebinars encara no consten com a completats.
+- **Traspàs per a la pròxima sessió:** [`DWES/U5_ESTADO_LARAVEL.md`](DWES/U5_ESTADO_LARAVEL.md).
+
+## 📌 Sessió del 07/12/2026
+- **Inici aproximat:** cap a les 09:00.
+- **DWES:** preparades les evidències del Bloc 4 en Markdown i PDF; el PDF té 10 pàgines i no conté pàgines buides.
+- **Repàs:** aclarit el recompte de Tinker (4 consultes amb eager loading), la diferència entre el bucle amb lazy loading i `with()`, i la ubicació del catàleg de mostra en `LabelFactory`.
+- **Progrés:** lectura del Bloc 4 en el tram final i consulta sobre l'annex de relacions amb la taula nutricional.
+- **Durada:** aproximadament 2 h 30 min (des de les 09:00 i escaig fins a les 11:35; inici estimat).
+- **Tancament:** pausa per a anar a comprar; reprendre més tard o demà.
+- **Traspàs per a la pròxima sessió:** [`DWES/U5_ESTADO_LARAVEL.md`](DWES/U5_ESTADO_LARAVEL.md).
+
+## 📌 Sessió del 08/12/2026
+- **Inici registrat:** 09:25.
+- **Fi:** 13:00; **durada efectiva:** 3 h 15 min, descomptats 20 minuts d'almorzar.
+- **DWES:** confirmat per l'alumne el lliurament a Aules de tots els exercicis disponibles d'U5 (U5_P1, U5_P2, U5_P3 i U5_P4).
+- **Annex 1:** iniciat com a ampliació opcional; després d'un error al seeder, s'ha desfet seguint A1.5. Dos rollback van retirar els lots de l'annex; un tercer rollback manual va deixar pendents les migracions base, que s'han restaurat amb `sail artisan migrate --seed`.
+- **Comprovacions:** les migracions base s'han restaurat; 4 categories, 3 usuaris i 15 etiquetes; portada HTTP 200; cap fitxer o referència de l'annex. Les dades de mostra s'han recreat, de manera que els valors aleatoris poden haver canviat.
+- **Prova final del detall:** s'ha afegit a `show.blade.php` l'autor i la data de publicació, a més del pes i la data d'envasat que ja hi apareixien. El detall respon HTTP 200 i mostra autor/data.
+- **Proves:** `sail artisan test` passa (2 proves, 2 assertions); la portada també respon HTTP 200. No s'ha modificat codi de proves.
+- **DIW:** revisats els exercicis de Flexbox i Grid; actualitzada la chuleta A4 amb un bloc Grid, conservant una pàgina. Corregides les rutes d'imatges de l'exercici Grid.
+- **OpenWebinars:** examen final fet en dos intents, amb notes 65 i 75. El 75 és suficient per a l'exercici; Noé vol repetir demà per millorar la nota (dos intents disponibles al dia). No ha confirmat encara si ha descarregat o entregat el certificat.
+- **Següent pas:** continuar DIW demà i fer un nou intent de l'examen per a millorar la nota.
+- **Traspàs:** [`DWES/U5_ESTADO_LARAVEL.md`](DWES/U5_ESTADO_LARAVEL.md).
+
+## 📌 Sessió del 09/12/2026
+- **Horari:** inici aproximat 10:28, final 14:03; 20 minuts d'almorzar descomptats. **Durada efectiva: aproximadament 3 h 15 min.**
+- **DIW:** completat i lliurat a Aules el treball S13–S14 de Flexbox/Grid; el PDF de Grid Garden i el certificat es troben a la carpeta d'entrega. Aules mostra S14_PR1 amb venciment 05/01/2027 i S10 reoberta fins al 13/12; S10 ja constava lliurada el 13/11. Cal comprovar-ne l'estat a Aules i descarregar la nova comparativa Flex/Grid, que no apareix a `DIW/`. U04 Responsive Web Design només mostra un fòrum, sense fitxers de temari.
+- **DaW:** revisats el temari U4 (IaaS/PaaS) i la PEC4 (60% AWS, 40% Render; venciment 10/01/2027). Accés a AWS Academy mitjançant `https://awsacademy.instructure.com/`; Learner Lab iniciat i vídeos en seguiment. El projecte de l'any passat no s'ha localitzat a EC2/S3/RDS en les regions consultades; no s'ha confirmat si el laboratori és el mateix o s'ha reiniciat. Comparar l'ID del compte en privat o consultar el professor; els costos a 0 no demostren per si sols que el compte s'haja reiniciat.
+- **DWES:** el professor ha confirmat per correu que es reprendrà el temari des del punt actual. U5_P1–P4 estan lliurats i el Bloc 4 està tancat; no cal recuperar ni repetir el treball anterior.
+- **DWEC:** Aules mostra obertes les activitats i els qüestionaris d'UD5, UD6 i UD7; no s'hi indica una data límit concreta. Els materials corresponents apareixen a les carpetes locals.
+- **Següents passos:** localitzar la comparativa Flex/Grid; comprovar a Aules l'estat del lliurament reobert S10; planificar la PEC4 de DaW i les activitats/qüestionaris de DWEC.
+- **Traspàs DWES:** [`DWES/U5_ESTADO_LARAVEL.md`](DWES/U5_ESTADO_LARAVEL.md).

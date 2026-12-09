@@ -19,9 +19,10 @@
 | `S07 Tipografia & Variables` | Fonts, text, colors, variables, rem/em, calc() | ✅ **Estudiat i Sintetitzat** | Consolidat |
 | `S08_PR1 Transform & Transition` | CV Animat (`animado.css`) + Botonera (`style.css`) | ✅ **Entregat (04/11)** | 15/11/2026 23:59 |
 | `S09_PR1 AytoOlivaMobile` | Maquetació Mobile First amb Flexbox / Table | ✅ **Entregat** | 18/11/2026 23:59 |
-| `S10_PR1 FlexFroggy Maquetar` | Exercicis Flexbox + Maquetació Web bàsica PC | ✅ **Fet i Lliurat (13/11)** | 27/11/2026 23:59 |
-| `OpenWebinars: Flexbox + CSS Grid` | Curs de reforç de Flexbox i introducció a Grid; cal entregar el certificat | 🆕 **Anunciat (05/12)** | Pràctica d'esta setmana; data exacta no indicada |
-| `Grid Layout / Responsive Web Design` | Materials nous d'Aules per a l'inici de la 2a avaluació | 🆕 **Anunciat; fitxers per identificar** | Sense data indicada |
+| `S10_PR1 FlexFroggy Maquetar` | Exercicis Flexbox + Maquetació Web bàsica PC | ✅ **Fet i lliurat (13/11)** | Reoberta a Aules fins al 13/12/2026; comprovar que conserva el lliurament |
+| `OpenWebinars: Flexbox + CSS Grid` | Curs de reforç de Flexbox i introducció a Grid | ✅ **Completat i lliurat (09/12)** | Examen final: 65 i 75; certificat guardat a la carpeta d'entrega |
+| `S13_S14_PR1 GridLayout Flex OW` | Exercicis de Grid/Flex i PDF de Grid Garden | ✅ **Lliurat a Aules (09/12)** | Venciment original: 05/01/2027 23:59 |
+| `COMPARATIVA/RESUMEN TABLE FLEX GRID` | Recurs nou de comparativa Flex/Grid | 📥 **Pendent de descarregar** | Llistat a Aules; no localitzat a `DIW/` |
 
 > ℹ️ **Bústia de Repesca Oberta a Aules:** Fins al dissabte **28 de novembre a les 14:00** per a entregar qualsevol pràctica pendent de la 1a avaluació.
 
@@ -30,12 +31,21 @@
 - El professor ha publicat materials de **Grid Layout**, que enllaçarà amb **Responsive Web Design**.
 - La pràctica setmanal inclou completar el curs d'OpenWebinars [Flexbox + CSS Grid](https://academia.openwebinars.net/portada/flexbox-css-grid/) i entregar-ne el certificat. La durada indicada és de poc més de 2 hores.
 - La còpia de la pàgina d'Aules rebuda no mostra els noms dels recursos nous de Grid. La carpeta local `DIW/` arriba fins a `UD3`; abans de descarregar arxius nous cal revisar els elements visibles en desplegar la secció corresponent d'Aules.
+- **Actualització del 08/12/2026:** Noé ha completat l'examen final amb dos intents: 65 i 75. El 75 és suficient per a l'exercici; vol repetir demà per millorar la nota (hi ha dos intents disponibles al dia). No ha confirmat encara si ha descarregat o entregat el certificat.
+
+### Actualització del 09/12/2026
+
+- **S13–S14_PR1 GridLayout Flex OW:** lliurament confirmat per Noé a Aules. La carpeta d'entrega inclou els exercicis de Flexbox/Grid, el certificat d'OpenWebinars i `GridGarden_Capturas.pdf` (28 nivells).
+- **OpenWebinars:** els resultats coneguts de l'examen final són 65 i 75; el 75 és suficient per a l'activitat. El certificat es troba a la carpeta d'entrega.
+- **S10_PR1:** Aules l'ha reoberta fins al 13/12/2026; ja constava lliurada el 13/11. Només cal comprovar que l'enviament anterior continua registrat.
+- **Nou recurs:** Aules llista `COMPARATIVA/RESUMEN TABLE FLEX GRID (New!)`; no s'ha localitzat una còpia en la carpeta local `DIW/`.
+- **U04 Responsive Web Design:** en la pàgina d'Aules revisada només apareix el fòrum de la unitat, sense materials descarregables.
 
 ---
 
 ## 📚 2. Documents Tècnics de Referència Locals
 
-- 📄 **[Chuleta Definitiva d'Examen DIW (1 Pàgina A4)](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/CHULETA_A4_DEFINITIVA.pdf):** Document oficial autoritzat per a portar imprès a l'examen. 3 columnes, contrast alt B/N, 11 blocs modulars amb etiquetes `[HTML]` i `[CSS]`, arbre Flexbox, 3 patrons de taules, formularis, `transform`/`transition` i teoria UI/UX. (Font HTML: [`CHULETA_A4_DEFINITIVA.html`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/CHULETA_A4_DEFINITIVA.html)).
+- 📄 **[Chuleta Definitiva d'Examen DIW (1 Pàgina A4)](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/CHULETA_A4_DEFINITIVA.pdf):** Referència A4 actualitzada: 3 columnes, contrast alt B/N, 12 blocs modulars amb etiquetes `[HTML]` i `[CSS]`, Flexbox i Grid, 3 patrons de taules, formularis, `transform`/`transition` i teoria UI/UX. (Font HTML: [`CHULETA_A4_DEFINITIVA.html`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/CHULETA_A4_DEFINITIVA.html)).
 - **[Xulla Fonamental d'Examen DIW](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/chuleta_DIW.md):** Guia concisa de 15 blocs: regles W3C de Savall, contenidors semàntics, formularis accessibles, especificitat, combinadors, pseudoclasses, box model, sintaxi extendida i Mobile First.
 - **[Criteris Clau de Correcció IA de Savall (Extrets dels Excels de la U01)](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/NOTAS%20DE%20PR%C3%81CTICAS%20U01.%20HTML-20261114/):**
   1. *Taules completes:* Obligatori `<caption>`, `<thead>` i `<tbody>`.
@@ -61,7 +71,7 @@
   - Chuleta oficial de propietats CSS (Manz / Emezeta).
   - **Chuleta pròpia autoritzada:** 1 full A4 d'anotacions pròpies.
 * **Recursos d'Èxit Consolidats (Sessió 14/11):**
-  - 📄 **[Chuleta Definitiva d'Examen DIW (1 Pàgina A4)](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/CHULETA_A4_DEFINITIVA.pdf):** 11 blocs modulars [HTML]/[CSS] amb alt contrast B/N, arbre Flexbox, 3 patrons de taules, formularis complets, diferenciació clara entre `:pseudoclasses` (estats) i `::pseudoelements` (parts visuals com `::before`/`::after` que requereixen `content:""`), i advertència que `transform` requereix elements en bloc o `display: inline-block`.
+  - 📄 **[Chuleta Definitiva d'Examen DIW (1 Pàgina A4)](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/DIW/CHULETA_A4_DEFINITIVA.pdf):** 12 blocs modulars [HTML]/[CSS] amb alt contrast B/N, Flexbox i Grid, 3 patrons de taules, formularis complets, diferenciació clara entre `:pseudoclasses` (estats) i `::pseudoelements` (parts visuals com `::before`/`::after` que requereixen `content:""`), i advertència que `transform` requereix elements en bloc o `display: inline-block`.
   - 🐸 **`S10_PR1 Flexbox` Fet i Lliurat:** Projecte web amb botonera càpsula, estructura 2 columnes, banner de cookies i dossier de 24 captures en PDF (`S10_Actividad1_FlexboxFroggy.pdf`).
   - 📊 **Criteris IA de Savall Integrats:** Taules amb `caption`/`thead`/`tbody`, associació estricta de tots els `label for`, i etiquetatge semàntic net.
 
