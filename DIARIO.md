@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 9 de desembre de 2026
+> **Última actualització:** 10 de desembre de 2026
 
 ---
 
@@ -16,7 +16,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
   - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U1 a U4 completats; U5_P1–P4 lliurats i Bloc 4 tancat; al dia.*
   - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4 completades; activitats i qüestionaris UD5–UD7 oberts.*
   - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S13–S14 Flexbox/Grid i Grid Garden lliurats; comparativa Flex/Grid pendent de descarregar.*
-  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *U4 IaaS/PaaS disponible; Learner Lab iniciat; PEC4 oberta fins al 10/01/2027.*
+  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *Pràctiques guiades AWS U4 en curs; [guia personalitzada](DaW/U4/GUIA_PERSONALIZADA_U4.md); PEC4 oberta fins al 10/01/2027.*
   - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0 completat; Sprint 1 Reto 3 entregat, Reto 4 en esborrany.*
 - ⏱️ [**Registre Personal de Sessions i Temps**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/REGISTRO_TIEMPO.md) — *Control horari setmanal i mensual (des del 16/11/2026).*
 - 📦 [**Arxiu Històric Complet (Previ a la divisió)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/DIARIO_COMPLETO_HISTORICO.md)
@@ -186,3 +186,10 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - **DWEC:** Aules mostra obertes les activitats i els qüestionaris d'UD5, UD6 i UD7; no s'hi indica una data límit concreta. Els materials corresponents apareixen a les carpetes locals.
 - **Següents passos:** localitzar la comparativa Flex/Grid; comprovar a Aules l'estat del lliurament reobert S10; planificar la PEC4 de DaW i les activitats/qüestionaris de DWEC.
 - **Traspàs DWES:** [`DWES/U5_ESTADO_LARAVEL.md`](DWES/U5_ESTADO_LARAVEL.md).
+
+## 📌 Sessió del 10/12/2026
+- **Horari:** inici aproximat 09:25, final 12:56; descomptats 20 minuts d'almorzar. **Durada efectiva: aproximadament 3 h 11 min.**
+- **DaW:** treball pràctic amb AWS U4. Documentats els ajustos de SSH des de Windows PowerShell, la diferència entre Ubuntu i Amazon Linux, la instal·lació PHP/Composer, l'accés MySQL entre EC2 i els límits de RDS a AWS Academy. S'ha creat la [guia personalitzada U4](DaW/U4/GUIA_PERSONALIZADA_U4.md), contrastada amb les PAC2–PAC6 de Nubol (2n DAM), amb identificadors i credencials substituïts per marcadors.
+- **PEC4:** continua sent una entrega separada i pendent. Inclou el bloc AWS, la prova de Windows Server amb IIS/PHP i el desplegament a Render; no s'han marcat aquests blocs com a completats. Venciment: 10/01/2027 a les 23:59.
+- **DWES:** correcció rebuda per a U5_P1–P4; tots quatre exercicis són correctes. Es deixa anotat que van ser guiats i que la correcció positiva no equival encara a dominar-los de manera autònoma. No es reprèn DWES en aquesta sessió.
+- **Pròxim pas:** continuar DaW U4/PEC4 pel punt pendent, inclosa la pràctica independent d'IIS quan corresponga.

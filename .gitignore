@@ -8,6 +8,7 @@ bower_components/
 .env.local
 .env.*.local
 *.pem
+*.ppk
 *.key
 *.p12
 

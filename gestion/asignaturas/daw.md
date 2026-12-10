@@ -15,7 +15,7 @@
 | `Material Examen 1a Eval` | 32 pàgs (PECs 1-3) + Chuleta Markdown | 📝 **Llest (16/11)** | Dossier imprès proporcionat per Juanra + `DaW/CHULETA_RAPIDA_DaW.md` |
 | `Examen 1a Avaluació` | Prova pràctica presencial (19/11) | ✅ **Qualificat** | **8,00 / 10,00** (24/11) |
 | `Nota Final 1a Avaluació` | Mitjana final 1r trimestre | ✅ **Superat** | **8,15 / 10,00** (24/11) |
-| `U4 - Desplegaments en el núvol` | IaaS vs PaaS: tema i recursos publicats a Aules | 📚 **Disponible** | 2a avaluació |
+| `U4 - Desplegaments en el núvol` | IaaS/PaaS i pràctiques guiades d'AWS | 🛠️ **Pràctiques en curs** | Guia personalitzada creada el 10/12 |
 | `PEC4 (U4)` | Pràctica de desplegament en el núvol | 🆕 **Oberta a Aules** | **10/01/2027 23:59** |
 | `UD5 - Automatització i control de versions` | Contingut de la unitat següent | 🔒 **No disponible** | Sense data |
 
@@ -117,3 +117,13 @@
   - **Bloc 1 — AWS (60%):** desplegar Nginx/PHP en Ubuntu/EC2 al port 8888, connectat a MySQL/RDS privat; crear una taula i mostrar-ne les dades des de PHP. També crear una instància Windows Server amb IIS, habilitar PHP, provar `daw.php` i configurar-lo com a document per defecte.
   - **Bloc 2 — Render (40%):** desplegar un projecte Laravel propi amb el nom de l'alumne a la pàgina principal, documentant els passos i el funcionament.
 - Les pràctiques de la unitat són guies de preparació; la PEC4 és una entrega separada i remet explícitament a la pràctica 13 per al desplegament a Render.
+
+## ☁️ 6. Sessió del 10/12/2026 — pràctiques guiades d'AWS
+
+- **Guia personalitzada U4:** [GUIA_PERSONALIZADA_U4.md](../../DaW/U4/GUIA_PERSONALIZADA_U4.md). Recull els conceptes i les ordres rellevants, el troubleshooting de la sessió i el contrast amb Nubol de 2n DAM.
+- **Entorn d'aquesta pràctica:** EC2 Ubuntu i PowerShell natiu; no aplicar-hi directament les ordres Bash d'Amazon Linux (`ec2-user`, `dnf`, `chmod`, `eval $(ssh-agent)`). En PowerShell s'han documentat ACL amb `icacls` i l'ús del servei `ssh-agent`.
+- **Resolucions documentades:** instal·lació PHP/Composer (`composer`, no `composerx`), configuració no interactiva de MySQL, error 1130 per la diferència entre la VPC prevista al guió (`10.0.0.0/16`) i la VPC per defecte usada (`172.31.0.0/16`), i accés EC2 → RDS.
+- **RDS a AWS Academy:** la combinació verificada és MySQL Community, single-AZ, micro, `gp2` de 20 GiB i monitorització avançada desactivada; connexió amb `-u admin`. No s'han guardat a la guia endpoints, IP ni identificadors reals.
+- **Contrast amb Nubol:** revisades les PAC2–PAC6; reutilitzar els conceptes de bastió, VPC, S3, RDS/DynamoDB i alta disponibilitat, però validar AMI, usuari, CIDR i permisos de cada pràctica. No copiar claus al servidor ni repetir `mkfs` sobre volums amb dades.
+- **PEC4 continua pendent com a lliurament separat:** inclou Nginx/PHP amb RDS privat, una prova independent amb Windows Server/IIS i PHP, i el desplegament Laravel a Render. IIS no s'ha practicat en aquesta sessió. Venciment: **10/01/2027 23:59**.
+- **Següent pas:** continuar les pràctiques/PEC4 des del punt actual, sense donar per completats els blocs d'IIS o Render.
