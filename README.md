@@ -1,49 +1,43 @@
-# 2DAW — Noe Conde Vila
-### Desarrollo de Aplicaciones Web · Curso 2026-2027 · Semipresencial
+# 2º DAW — Desarrollo de Aplicaciones Web
+**Alumno:** Noé Conde Vila · **Centro:** IES Maria Enríquez (Gandia) · **Curso:** 2026–2027 (Semipresencial)
+
+Repositorio de apuntes, prácticas, proyectos y seguimiento del segundo curso del ciclo superior de **Desarrollo de Aplicaciones Web (2º DAW)**.
+
+---
+
+## Asignaturas y tecnologías del curso
+
+### 🐘 DWES — Desarrollo Web en Entorno Servidor
+- **1ª Evaluación (PHP puro y acceso a datos):** PHP orientado a objetos, Composer y autoload PSR-4, gestión de sesiones y cookies, arquitectura en capas (Modelos y DAOs), consultas preparadas con **PDO**, patrón PRG (*Post-Redirect-Get*) y entorno **Docker** (Apache + PHP + MySQL + phpMyAdmin). Proyecto práctico: *TechLeads*.
+- **2ª Evaluación (Frameworks):** **Laravel 13**, **Laravel Sail** (WSL2 + Docker + MySQL + Mailpit), Artisan, rutas, vistas y componentes **Blade**, Vite, controladores, migraciones, **Eloquent ORM**, factories y seeders. Proyecto práctico: *Etiquetes d'aliments*.
+
+### ⚡ DWEC — Desarrollo Web en Entorno Cliente
+- **1ª Evaluación (JavaScript ES6+):** Tipos, cadenas, fechas, expresiones regulares, programación funcional con arrays (`map`, `filter`, `reduce`, `sort`), POO moderna (clases con campos privados `#`, herencia) y JSDoc.
+- **2ª Evaluación (Interactividad y asincronía):** Manipulación del **DOM**, gestión de eventos y validación de formularios, **JSON**, comunicación asíncrona (**AJAX** / **`fetch`**) e introducción a frameworks (**AngularJS**).
+
+### 🎨 DIW — Diseño de Interfaces Web
+- **Maquetación y estándares:** **HTML5** semántico, formularios accesibles y validación W3C.
+- **Estilos y diseño:** **CSS3** (variables en `:root`, `@font-face`, transformaciones y transiciones, **Flexbox**, **CSS Grid**, diseño *Mobile First* y *Responsive Web Design*) y micro-frameworks como **Pico.css** / **Tailwind CSS**.
+
+### 🚢 DaW — Despliegue de Aplicaciones Web
+- **1ª Evaluación (Servidores y contenedores):** Administración Linux básica, SSH, configuración de **Apache** y **Nginx** (VirtualHosts), creación de imágenes con **Docker** (`Dockerfile`), entornos multicontenedor con **Docker Compose** y orquestación básica en **Kubernetes**.
+- **2ª Evaluación (Cloud IaaS / PaaS):** Despliegue en la nube con **AWS Academy** (instancias EC2 Linux/Windows IIS, bases de datos RDS MySQL) y plataformas PaaS (**Render**).
+
+### 🚀 PIM — Proyecto Intermodular (*SeaSpot*)
+- Proyecto integrador de previsión marítima para deportes acuáticos: toma de requisitos (SRS), diseño de marca y prototipado UI/UX (wireframes y mockups móvil/PC), modelado entidad-relación, pruebas de hosting (InfinityFree) y desarrollo web con **Laravel**, consumo de APIs meteorológicas (**Open-Meteo**) e integración de **IA**.
 
 ---
 
 ## Estructura del repositorio
 
-```
+```text
 2DAW/
-├── README.md               ← Este archivo. Visión general
-├── ENTREGAS.md             ← Requisitos y normas de entrega de todos los profesores
-├── BUENAS_PRACTICAS.md     ← Estándares de calidad de código y documentos
-├── STATUS.md               ← Estado actual del curso (para contexto IA, < 50 líneas)
-├── BITACORA.md             ← Diario de abordo: errores, soluciones, decisiones
-│
-├── DWES/                   ← Desarrollo Web en Entorno Servidor
-├── DWEC/                   ← Desarrollo Web en Entorno Cliente
-├── DIW/                    ← Diseño de Interfaces Web
-├── EIE/                    ← Empresa e Iniciativa Emprendedora
-└── Proyectos/              ← Proyectos finales o de gran envergadura
+├── README.md        ← Descripción general del curso y tecnologías
+├── DIARIO.md        ← Cuadro de mando general y resumen de sesiones
+├── gestion/         ← Seguimiento detallado por asignatura, normas y registro de tiempo
+├── DWES/            ← Desarrollo Web en Entorno Servidor
+├── DWEC/            ← Desarrollo Web en Entorno Cliente
+├── DIW/             ← Diseño de Interfaces Web
+├── DaW/             ← Despliegue de Aplicaciones Web
+└── PIM/             ← Proyecto Intermodular (SeaSpot)
 ```
-
----
-
-## Flujo de trabajo (semipresencial)
-
-### Al empezar sesión
-1. `git pull` para tener lo último
-2. Leer `STATUS.md` (o pedirle a la IA que lo lea)
-3. Revisar `BITACORA.md` si hay algo pendiente del día anterior
-
-### Al terminar sesión
-1. Actualizar `STATUS.md` con el estado actual y objetivo siguiente
-2. Añadir entrada a `BITACORA.md` si hubo errores o decisiones importantes
-3. `git add . && git commit -m "asignatura: descripción" && git push`
-
-### Prompt de inicio para la IA
-> *"Lee STATUS.md para entender el contexto del curso y el objetivo de esta sesión."*
-
-### Prompt de fin de sesión para la IA
-> *"Resume los cambios de hoy y dame el texto exacto para actualizar STATUS.md."*
-
----
-
-## Nomenclatura de entregas
-
-`S0x_PR1_CondeNoe.zip` / `S0x_PR1_CondeNoe.pdf`
-
-Ver detalles completos en `ENTREGAS.md`

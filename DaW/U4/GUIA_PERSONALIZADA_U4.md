@@ -1,255 +1,418 @@
-# Guía personalizada — U4: Despliegues en la nube
+# Guía Maestra — U4: Despliegues en la nube (AWS, IIS y PaaS)
+*Apuntes operativos de trabajo para prácticas y examen (2.º DAW).*
 
-> Apuntes propios de trabajo, revisados el 10/12/2026. Complementan el [tema U4](<U4 - Despliegues en la nube. PasS vs IaaS.pdf>) y la [PEC4](<PEC4.pdf>); no sustituyen sus requisitos. Los valores entre `<...>` son marcadores que hay que sustituir.
+> **Regla de oro:** Antes de ejecutar cualquier bloque, revisa la sección de **VARIABLES A EDITAR** en la cabecera de ese bloque. El resto del código está preparado para copiar y pegar directamente.
 
-## 1. Mapa rápido de conceptos
+---
 
-- **IaaS:** AWS ofrece infraestructura; en EC2 se administran el sistema operativo, el servidor web y la aplicación.
-- **PaaS:** la plataforma administra más piezas del despliegue. En la PEC4, Render es el bloque PaaS.
-- **EC2:** máquina virtual. Una instancia en subred pública puede recibir conexiones desde Internet si su ruta y su grupo de seguridad lo permiten.
-- **VPC y subredes:** red privada virtual y sus segmentos. La VPC por defecto observada en esta sesión usa `172.31.0.0/16`; no asumir que coincide con los rangos de ejercicios anteriores.
-- **Security Group (SG):** cortafuegos con estado asociado a la instancia o servicio. Permitir solo los puertos y orígenes necesarios; para MySQL, preferir como origen el SG de la aplicación o una IP privada `/32`.
-- **Bastión:** EC2 pública controlada desde la que se accede a otra instancia privada por su IP privada. No es necesario copiar la clave privada al bastión.
-- **RDS:** base de datos administrada. No necesita una regla SSH; el acceso de la aplicación se controla con red, SG y credenciales MySQL.
-- **EBS:** disco persistente asociado a una zona de disponibilidad. Un snapshot permite conservar y recrear el volumen.
-- **S3:** almacenamiento de objetos; puede alojar una web estática si el ejercicio configura el acceso público requerido.
-- **DynamoDB:** base de datos NoSQL clave-valor/documental; el diseño de la clave de partición determina las consultas eficientes.
+## 1. Mapa rápido de conceptos y arquitectura
 
-## 2. Preparar el entorno: Windows, Ubuntu y claves SSH
+* **IaaS (AWS EC2):** Administras el sistema operativo, parches, servidor web y runtime.
+* **PaaS (Render):** La plataforma gestiona la infraestructura; tú entregas el código/Dockerfile y las variables de entorno.
+* **VPC y Subredes:** Red privada virtual. La VPC por defecto de AWS Academy usa el rango **`172.31.0.0/16`** (no asumas `10.0.0.0/16` de prácticas antiguas).
+* **Security Group (SG):** Cortafuegos con estado asociado a la instancia/servicio.
+  * **EC2 Web:** Abre `TCP/22` solo desde **My IP** y el puerto web (`TCP/80` o `TCP/<PUERTO_WEB>`) desde `0.0.0.0/0` (o tu IP).
+  * **RDS / EC2 BD:** Abre `TCP/3306` (MySQL) o `TCP/27017` (MongoDB) teniendo como **Origen el Security Group de la instancia Web**, nunca `0.0.0.0/0` y nunca puerto `22` en RDS.
+* **Bastión:** EC2 pública puente para saltar a instancias privadas usando reenvío de agente (`ssh -A`), sin copiar nunca el archivo `.pem` al servidor.
+* **EBS:** Disco persistente ligado a una Zona de Disponibilidad (AZ). Un *snapshot* permite clonar o restaurar volúmenes.
+* **S3 / Lambda / DynamoDB:** S3 aloja objetos y webs estáticas (`s3:GetObject` público, escritura siempre privada); Lambda ejecuta código ante eventos (ej. subida a S3); DynamoDB es NoSQL clave-valor (`Partition Key` obligatoria + `Sort Key` opcional).
 
-### Diferencias de terminal y sistema operativo
+---
 
-El guion `4.1. SSH intern EC2-EC2` está escrito para Bash y Amazon Linux. Los comandos no son intercambiables:
+## 2. Entorno local (Windows), claves SSH y conexión
 
-| Entorno | Usuario habitual | Gestor de paquetes | Permisos de clave |
-| --- | --- | --- | --- |
-| Ubuntu en EC2 | `ubuntu` | `apt` | `chmod 400` en Linux/WSL |
-| Amazon Linux en EC2 | `ec2-user` | `dnf` o `yum` | `chmod 400` en Linux/WSL |
-| Windows PowerShell | depende de la AMI remota | comandos de PowerShell localmente | ACL de NTFS con `icacls` |
+| Entorno remoto (AMI) | Usuario SSH | Gestor de paquetes | Permisos clave local |
+| :--- | :--- | :--- | :--- |
+| **Ubuntu Server** | `ubuntu` | `apt` / `apt-get` | ACL NTFS (`icacls`) en Windows / `chmod 400` en WSL |
+| **Amazon Linux** | `ec2-user` | `dnf` / `yum` | ACL NTFS (`icacls`) en Windows / `chmod 400` en WSL |
+| **Windows Server** | `Administrator` | GUI / PowerShell | Descifrar clave en consola EC2 y entrar por **RDP (3389)** |
 
-Comprueba siempre qué AMI se lanzó antes de elegir el usuario. En la práctica actual se usan instancias Ubuntu; `ec2-user` corresponde a Amazon Linux.
+### Gestión de claves `.pem` en Windows (PowerShell)
+Guarda siempre `labsuser.pem` en una carpeta local fuera de OneDrive/repositorios (ej. `C:\claves\labsuser.pem`).
 
-Guarda los ficheros `.pem`/`.ppk` fuera del repositorio y, si es posible, fuera de carpetas sincronizadas. No los incluyas en capturas, entregas ni commits. Las claves locales están cubiertas por `.gitignore`.
+* **Restringir permisos (si OpenSSH da `UNPROTECTED PRIVATE KEY FILE`):**
+  ```powershell
+  icacls "C:\claves\labsuser.pem" /inheritance:r
+  icacls "C:\claves\labsuser.pem" /grant:r "$($env:USERNAME):(R)"
+  ```
+* **Desbloquear y borrar un `.pem` antiguo tras reiniciar el laboratorio (PowerShell Admin):**
+  ```powershell
+  takeown /f "C:\claves\labsuser.pem"
+  icacls "C:\claves\labsuser.pem" /reset
+  Remove-Item -Path "C:\claves\labsuser.pem" -Force
+  ```
+* **Conexión directa por SSH:**
+  ```powershell
+  ssh -i "C:\claves\labsuser.pem" ubuntu@<IP_PUBLICA_EC2>
+  ```
+* **Salto por Bastión sin copiar la clave privada (PowerShell Admin una vez + Normal):**
+  ```powershell
+  # 1. En PowerShell Administrador (activa el servicio):
+  Set-Service -Name ssh-agent -StartupType Automatic
+  Start-Service ssh-agent
 
-### Permisos NTFS de `.pem` en PowerShell
+  # 2. En PowerShell normal (carga clave y salta):
+  ssh-add "C:\claves\labsuser.pem"
+  ssh -A ubuntu@<IP_PUBLICA_BASTION>
+  # Una vez dentro del bastión:
+  ssh ubuntu@<IP_PRIVADA_DESTINO>
+  ```
 
-Si OpenSSH muestra `WARNING: UNPROTECTED PRIVATE KEY FILE` o `bad permissions`, limita el acceso a la clave:
+---
 
-```powershell
-icacls .\labsuser.pem /inheritance:r
-icacls .\labsuser.pem /grant:r "$($env:USERNAME):(R)"
+## 3. Comandos sueltos de diagnóstico y gestión (SSH Ubuntu)
+
+Usa estos comandos rápidos cuando ya estés conectado a la instancia por SSH:
+
+* **Comprobar si el User Data terminó:** `sudo cloud-init status` (debe poner `status: done`; si falló, ver log con `sudo tail -n 80 /var/log/cloud-init-output.log`).
+* **Ver qué puertos están escuchando:** `sudo ss -lntp`
+* **Probar servidor web en local:** `curl -i http://127.0.0.1:<PUERTO_WEB>/`
+* **Estado de servicios (sin bloquear terminal):** `sudo systemctl status nginx --no-pager` (o `apache2`, `mysql`, `mongod`, `php8.3-fpm`).
+* **Validar sintaxis antes de recargar:** `sudo nginx -t` (Nginx) o `sudo php -l /var/www/html/archivo.php` (PHP).
+* **Logs de error en tiempo real:** `sudo tail -n 30 /var/log/nginx/error.log` (o `/var/log/apache2/error.log`).
+* **Permisos seguros para ficheros web:**
+  ```bash
+  sudo chown root:www-data /var/www/html/<ARCHIVO>.php
+  sudo chmod 640 /var/www/html/<ARCHIVO>.php
+  ```
+
+---
+
+## 4. Amazon RDS en AWS Academy (Reglas de supervivencia)
+
+Las políticas del laboratorio (`voclabs`) bloquean opciones avanzadas. Usa esta configuración exacta al crear el RDS:
+1. **Método de creación:** Creación estándar (*Standard create*) $\rightarrow$ Motor **MySQL**.
+2. **Plantilla:** **Capa gratuita** (*Free tier*) o *Sandbox* (Single-AZ).
+3. **Configuración:** Usuario maestro `admin`, contraseña autoadministrada.
+4. **Clase de instancia:** `db.t3.micro` o `db.t4g.micro`.
+5. **Almacenamiento:** `gp2` de **20 GiB**, desmarcar *Habilitar escalado automático de almacenamiento*.
+6. **Conectividad:** Accesibilidad pública **No**; asociar un **Security Group dedicado** que acepte `TCP/3306` solo desde el **SG de la EC2 Web**.
+7. **Monitorización:** **Desactivar** *Performance Insights* y *Enhanced monitoring* (si se dejan activos, AWS Academy rechaza crear la BD por permisos IAM).
+
+---
+
+## Anexo A — Módulos de User Data apilables para EC2 Ubuntu
+
+Cuando lances una instancia EC2 Ubuntu, ve a **Detalles avanzados $\rightarrow$ Datos de usuario (User data)** y construye tu script pegando los bloques en orden según lo que pida el ejercicio:
+
+* **Si necesitas Nginx + RDS:** Pega `Bloque 0` + `Bloque 1B` + `Bloque 2`.
+* **Si necesitas Apache + MySQL en la misma EC2:** Pega `Bloque 0` + `Bloque 1A` + `Bloque 3A`.
+* **Si necesitas una EC2 dedicada solo a MySQL Server:** Pega `Bloque 0` + `Bloque 3A`.
+* **Si necesitas una EC2 dedicada solo a MongoDB (Ubuntu 22.04):** Pega `Bloque 0` + `Bloque 3B`.
+
+*(Nota: Nunca pegues `1A` y `1B` juntos en la misma instancia porque Apache y Nginx compiten por el servidor web).*
+
+---
+
+### Bloque 0 — Cabecera obligatoria (Siempre va primero, una sola vez)
+> **Variables a editar:** Ninguna.
+
+```bash
+#!/bin/bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
 ```
 
-En Windows, `chmod 400` y `eval $(ssh-agent)` son sintaxis de Bash, no de PowerShell. Git Bash puede servir como alternativa, pero si OpenSSH sigue rechazando la clave, corrige las ACL de NTFS o usa una clave en el sistema de archivos Linux de WSL.
+---
 
-### Agente SSH de Windows y salto por bastión
+### Bloque 1A — Servidor Web: Apache + PHP (Puerto configurable)
+> **Variables a editar:** `PUERTO_WEB` (por defecto `80`). Recuerda abrir ese mismo puerto en el Security Group de la EC2.
 
-Repite esta configuración en el portátil cuando prepares allí el entorno. En Windows, `ssh-agent` es un servicio:
+```bash
+# === EDITAR VARIABLE ===
+PUERTO_WEB="80"
+# =======================
 
-1. Abre PowerShell **como administrador**:
+apt-get install -y apache2 curl php libapache2-mod-php php-mysql php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
 
+if [ "$PUERTO_WEB" != "80" ]; then
+    sed -i "s/^Listen 80$/Listen ${PUERTO_WEB}/" /etc/apache2/ports.conf
+    sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PUERTO_WEB}>/" /etc/apache2/sites-available/000-default.conf
+fi
+
+cat > /var/www/html/index.php <<'PHP'
+<?php
+echo '<h1>Apache + PHP operativos</h1>';
+echo '<p>Version PHP: ' . htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8') . '</p>';
+PHP
+
+chown root:www-data /var/www/html/index.php
+chmod 640 /var/www/html/index.php
+systemctl enable --now apache2
+systemctl restart apache2
+```
+
+---
+
+### Bloque 1B — Servidor Web: Nginx + PHP-FPM (Puerto configurable)
+> **Variables a editar:** `PUERTO_WEB` (ej. `80` o `8888`). Recuerda abrir ese mismo puerto en el Security Group de la EC2.
+
+```bash
+# === EDITAR VARIABLE ===
+PUERTO_WEB="8888"
+# =======================
+
+apt-get install -y nginx curl php-fpm php-mysql php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
+
+PHP_VERSION=$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')
+PHP_FPM_SERVICE="php${PHP_VERSION}-fpm"
+systemctl enable --now "$PHP_FPM_SERVICE"
+
+cat > /etc/nginx/sites-available/default <<EOF ${PUERTO_WEB} / /\.ht /var/www/html; EOF [::]:${PUERTO_WEB} \$uri \$uri/="404;" \.php$ _; all; cat default_server; deny fastcgi_pass include index index.htm; index.html index.php listen location root server server_name snippets/fastcgi-php.conf; try_files unix:/run/php/php${PHP_VERSION}-fpm.sock; { } ~> /var/www/html/index.php <<'PHP'
+<?php
+echo '<h1>Nginx + PHP-FPM operativos</h1>';
+echo '<p>Version PHP: ' . htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8') . '</p>';
+PHP
+
+chown root:www-data /var/www/html/index.php
+chmod 640 /var/www/html/index.php
+nginx -t
+systemctl enable --now nginx
+systemctl reload nginx
+```
+
+---
+
+### Bloque 2 — Cliente MySQL (Añadir si conectas a RDS o a otra EC2 con BD)
+> **Variables a editar:** Ninguna.
+
+```bash
+apt-get install -y default-mysql-client
+```
+
+---
+
+### Bloque 3A — Base de Datos local: MySQL Server remoto
+> **Variables a editar:** `APP_HOST_PATTERN` (rango de red de la VPC, en AWS Academy es `172.31.%`), `DB_NAME` y `DB_USER`. La contraseña se genera sola y se guarda en `/root/db-creds.txt`.
+
+```bash
+# === EDITAR VARIABLES ===
+APP_HOST_PATTERN="172.31.%"
+DB_NAME="appdb"
+DB_USER="appuser"
+# ========================
+
+apt-get install -y mysql-server openssl
+DB_PASSWORD=$(openssl rand -hex 16)
+
+cat > /etc/mysql/mysql.conf.d/99-remote.cnf <<'MYSQL'
+[mysqld]
+bind-address = 0.0.0.0
+MYSQL
+
+systemctl enable --now mysql
+systemctl restart mysql
+
+mysql --protocol=socket <<SQL " "$DB_NAME" "$DB_PASSWORD" "$DB_USER" "DB_NAME="%s\nDB_USER=%s\nDB_PASSWORD=%s\n" '${DB_PASSWORD}'; '${DB_USER}'@'${APP_HOST_PATTERN}' '${DB_USER}'@'${APP_HOST_PATTERN}'; 077 ALL BY CREATE DATABASE EXISTS FLUSH GRANT IDENTIFIED IF NOT ON PRIVILEGES PRIVILEGES; SQL TO USER \`${DB_NAME}\`.* \`${DB_NAME}\`; printf umask> /root/db-creds.txt
+unset DB_PASSWORD
+```
+*(Para ver la contraseña generada una vez dentro por SSH: `sudo cat /root/db-creds.txt`)*.
+
+---
+
+### Bloque 3B — Base de Datos local: MongoDB 7.0 (Solo Ubuntu 22.04 Jammy)
+> **Variables a editar:** Ninguna. Deja MongoDB escuchando en local; para conexiones remotas sigue el paso de seguridad de abajo.
+
+```bash
+. /etc/os-release
+if [ "${VERSION_CODENAME:-}" != "jammy" ]; then
+    echo "MongoDB 7.0 requiere Ubuntu 22.04 Jammy" >&2
+    exit 1
+fi
+
+apt-get install -y gnupg curl
+curl -fsSL [https://www.mongodb.org/static/pgp/server-7.0.asc](https://www.mongodb.org/static/pgp/server-7.0.asc) | gpg --dearmor --yes -o /usr/share/keyrings/mongodb-server-7.0.gpg
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] [https://repo.mongodb.org/apt/ubuntu](https://repo.mongodb.org/apt/ubuntu) jammy/mongodb-org/7.0 multiverse" > /etc/apt/sources.list.d/mongodb-org-7.0.list
+apt-get update
+apt-get install -y mongodb-org
+systemctl enable --now mongod
+```
+
+---
+
+## Anexo B — Plantillas genéricas de Base de Datos y PHP (Copiar y Pegar)
+
+### B.1 Conectar a MySQL/RDS y crear BD, tabla y filas de prueba
+Ejecuta en la terminal SSH de tu EC2 Web:
+```bash
+# Sustituye <HOST_BD> por el Endpoint de RDS o la IP privada de la EC2 MySQL, y <USUARIO_ADMIN> (ej. admin o root)
+mysql -h <HOST_BD> -P 3306 -u <USUARIO_ADMIN> -p
+```
+Una vez dentro de `mysql>`, pega y adapta estas sentencias:
+```sql
+CREATE DATABASE IF NOT EXISTS appdb;
+CREATE USER IF NOT EXISTS 'webapp'@'%' IDENTIFIED BY 'ClaveSegura_2026!';
+GRANT SELECT, INSERT, UPDATE, DELETE ON appdb.* TO 'webapp'@'%';
+FLUSH PRIVILEGES;
+
+USE appdb;
+
+CREATE TABLE IF NOT EXISTS registros (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    detalle VARCHAR(150) NOT NULL
+);
+
+INSERT INTO registros (titulo, detalle) VALUES
+('Noé Conde Vila', 'Despliegue DAW operativo'),
+('Prueba de conexión', 'Datos leídos correctamente desde MySQL');
+
+SELECT * FROM registros;
+EXIT;
+```
+
+### B.2 Script PHP genérico de conexión a MySQL / RDS
+> **Variables a editar:** Solo las 5 variables del bloque superior (`$dbHost`, `$dbPort`, `$dbName`, `$dbUser`, `$dbPass`) y la consulta SQL si cambias el nombre de la tabla.
+
+Crea el archivo con `sudo nano /var/www/html/index.php` (o `daw.php`):
+
+```php
+<?php
+// === CONFIGURACIÓN A EDITAR ===
+$dbHost = '<ENDPOINT_RDS_O_IP_PRIVADA>';
+$dbPort = 3306;
+$dbName = 'appdb';
+$dbUser = 'webapp';
+$dbPass = 'ClaveSegura_2026!';
+$tabla  = 'registros';
+// ==============================
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+try {
+    $conn = new mysqli($dbHost, $dbUser, $dbPass, $dbName, $dbPort);
+    $conn->set_charset('utf8mb4');
+    $result = $conn->query("SELECT id, titulo, detalle FROM {$tabla} ORDER BY id");
+} catch (mysqli_sql_exception $e) {
+    error_log($e->getMessage());
+    http_response_code(500);
+    exit('Error interno: no se pudo conectar con la base de datos.');
+}
+?>
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Consulta MySQL / RDS</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; max-width: 700px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #1e293b; color: #fff; }
+    </style>
+</head>
+<body>
+    <h1>Registros obtenidos de la Base de Datos</h1>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Título</th><th>Detalle</th></tr>
+        </thead>
+        <tbody>
+        <?php while ($fila = $result->fetch_assoc()): ?>
+            <tr>
+                <td><?= (int) $fila['id'] ?></td>
+                <td><?= htmlspecialchars($fila['titulo'], ENT_QUOTES, 'UTF-8') ?></td>
+                <td><?= htmlspecialchars($fila['detalle'], ENT_QUOTES, 'UTF-8') ?></td>
+            </tr>
+        <?php endwhile; ?>
+        </tbody>
+    </table>
+</body>
+</html>
+<?php $conn->close(); ?>
+```
+
+---
+
+## Anexo C — Windows Server + IIS + PHP
+
+1. **Security Group en AWS:** Abre `RDP (TCP/3389)` desde tu IP y `HTTP (TCP/80)` desde `0.0.0.0/0`.
+2. **Conexión RDP:** En consola EC2 $\rightarrow$ *Conectar $\rightarrow$ Cliente RDP $\rightarrow$ Obtener contraseña* subiendo `labsuser.pem`. Entra con usuario `Administrator`. *(Nota: Al probar desde tu PC, escribe siempre `http://<IP_PUBLICA>` para evitar que el navegador fuerce `https://`)*.
+3. **Instalar IIS y CGI + PHP en PowerShell (Administrador):**
    ```powershell
-   Set-Service -Name ssh-agent -StartupType Automatic
-   Start-Service ssh-agent
+   # 1. Instalar IIS y el módulo CGI
+   Install-WindowsFeature -Name Web-Server, Web-CGI -IncludeManagementTools
+
+   # 2. Instalar Visual C++ Redistributable y PHP 8.3 NTS x64
+   New-Item -Path "C:\PHP" -ItemType Directory -Force
+   Invoke-WebRequest -Uri "[https://aka.ms/vs/17/release/vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)" -OutFile "$env:TEMP\vc_redist.x64.exe"
+   Start-Process -FilePath "$env:TEMP\vc_redist.x64.exe" -ArgumentList "/install /quiet /norestart" -Wait
+
+   Invoke-WebRequest -Uri "[https://windows.php.net/downloads/releases/latest/php-8.3-nts-Win32-vs16-x64-latest.zip](https://windows.php.net/downloads/releases/latest/php-8.3-nts-Win32-vs16-x64-latest.zip)" -OutFile "$env:TEMP\php.zip"
+   Expand-Archive -Path "$env:TEMP\php.zip" -DestinationPath "C:\PHP" -Force
+   Copy-Item "C:\PHP\php.ini-production" "C:\PHP\php.ini"
+
+   # 3. Ajustar php.ini para IIS FastCGI
+   (Get-Content "C:\PHP\php.ini") `
+     -replace ';cgi.force_redirect = 1', 'cgi.force_redirect = 0' `
+     -replace ';fastcgi.impersonate = 1', 'fastcgi.impersonate = 1' `
+     -replace ';extension_dir = "ext"', 'extension_dir = "C:\PHP\ext"' |
+     Set-Content "C:\PHP\php.ini"
+
+   # 4. Registrar Handler Mapping en IIS
+   Import-Module WebAdministration
+   New-WebHandler -Name "PHP_via_FastCGI" -Path "*.php" -Verb "*" -Modules "FastCgiModule" -ScriptProcessor "C:\PHP\php-cgi.exe" -ResourceType File
+   Add-WebConfigurationProperty -pspath 'MACHINE/WEBROOT/APPHOST' -filter "system.webServer/fastCgi" -name "." -value @{fullPath='C:\PHP\php-cgi.exe'}
    ```
-
-2. En PowerShell normal, desde la carpeta que contiene la clave:
-
+4. **Crear página de prueba (`daw.php`):**
    ```powershell
-   ssh-add .\labsuser.pem
-   ssh-add -l
+   @'
+   <?php
+   echo "<h1>IIS + PHP funcionando en Windows Server</h1>";
+   echo "<p>Alumno: Noé Conde Vila - PHP " . phpversion() . "</p>";
+   ?>
+   '@ | Set-Content -Path "C:\inetpub\wwwroot\daw.php" -Encoding UTF8
    ```
-
-   Si `ssh-add -l` no muestra una identidad, vuelve a cargar la clave y revisa que el servicio esté iniciado.
-
-3. Conéctate al bastión público de confianza y reenvía el agente:
-
-   ```powershell
-   ssh -A ubuntu@<IP_PUBLICA_BASTION>
-   ```
-
-4. Desde el bastión, conecta a la instancia privada:
-
-   ```bash
-   ssh ubuntu@<IP_PRIVADA_DESTINO>
-   ```
-
-El reenvío del agente no copia el fichero `.pem` al bastión. Úsalo solo con equipos de confianza y mientras dure la sesión: un servidor comprometido al que se reenvía el agente podría intentar utilizarlo.
-
-### Diagnóstico rápido de SSH
-
-- `Identity file ... not accessible`: ruta/nombre incorrecto o la clave no está en la carpeta actual; no indica bloqueo de IP.
-- `Permission denied (publickey)`: se alcanzó el servidor, pero no coincide la clave, el usuario o el par de claves de la instancia.
-- Tiempo de espera agotado: comprobar IP pública actual, estado de EC2, ruta y entrada TCP/22 del SG desde la IP propia.
-- Aceptar el aviso de huella añade el host a `known_hosts`; no soluciona una clave o usuario incorrectos.
-
-## 3. EC2: comandos de instalación y servicios
-
-Para comprobar un servicio sin quedarse dentro del paginador:
-
-```bash
-sudo systemctl status mysql --no-pager
-sudo systemctl is-active mysql
-```
-
-`systemctl status` sin `--no-pager` puede abrir `less`; dentro de un bloque pegado parece que la terminal se ha quedado congelada. Los comandos interactivos como `sudo mysql` y editores como `sudo nano` tampoco son adecuados para pegar un bloque automatizado.
-
-Para instalar los paquetes PHP usados en la sesión, sin el error tipográfico `composerx`:
-
-```bash
-sudo apt update && sudo apt install -y php libapache2-mod-php php-mysql php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
-```
-
-- El paquete correcto es `composer`, no `composerx`.
-- `php-mysql` proporciona los controladores MySQL de PHP (mysqli/PDO); no hace falta buscar `php-mysqli` como paquete aparte.
-- `libapache2-mod-php` es para Apache. Si se usa Nginx, configurar PHP-FPM en lugar de instalar el módulo de Apache.
-- Si `apt` informa de un paquete no disponible, revisar el nombre y la versión de Ubuntu antes de encadenar más comandos.
-
-## 4. MySQL en EC2 y conexiones entre instancias
-
-### Configurar MySQL de forma no interactiva
-
-`sudo mysql -e "..."` ejecuta SQL sin abrir el prompt interactivo. Sustituye la contraseña de ejemplo antes de ejecutar:
-
-```bash
-sudo mysql -e "CREATE DATABASE appdb; CREATE USER 'appuser'@'172.31.%' IDENTIFIED BY 'PON_UNA_CONTRASENA_SEGURA'; GRANT ALL PRIVILEGES ON appdb.* TO 'appuser'@'172.31.%'; FLUSH PRIVILEGES;"
-```
-
-MySQL identifica una cuenta por el par `'usuario'@'origen'`. El patrón `'appuser'@'10.0.%'` del guion presupone una VPC propia `10.0.0.0/16`; en la VPC por defecto usada hoy el origen era `172.31.x.x`. Esa discrepancia causa `ERROR 1130: Host ... is not allowed to connect` antes de que MySQL compruebe la contraseña. Ajusta el origen a la red real; en producción, limita el origen y los privilegios tanto como sea posible.
-
-Para que MySQL escuche por la interfaz de red de la instancia:
-
-```bash
-sudo sed -i 's/^bind-address\s*=.*/bind-address = 0.0.0.0/' /etc/mysql/mysql.conf.d/mysqld.cnf
-sudo systemctl restart mysql
-```
-
-`0.0.0.0` hace que MySQL escuche en todas las interfaces; **no** significa que haya que abrir el puerto al público. Limita la entrada TCP/3306 del SG al servidor web/SG de la aplicación y usa una cuenta MySQL restringida. Comprueba el servicio y el SG si continúa sin conectar.
-
-### Separar los controles de acceso
-
-Para EC2 → EC2 (o EC2 → RDS) deben coincidir ambos controles:
-
-1. La red debe permitir el tráfico hacia la IP/endpoint y el puerto.
-2. El SG de la base de datos debe aceptar TCP/3306 desde el SG de la aplicación o desde su IP privada autorizada.
-3. MySQL debe permitir el par correcto `'usuario'@'origen'`.
-4. La aplicación debe usar el usuario y la contraseña de base de datos correctos.
-
-Una conexión rechazada por MySQL con `ERROR 1130` normalmente apunta al origen autorizado en MySQL; un timeout suele apuntar a red/SG/servicio. No abras MySQL ni SSH a `0.0.0.0/0` para “probar”.
-
-## 5. Amazon RDS en AWS Academy
-
-### Configuración que funcionó en el laboratorio
-
-Las políticas `voclabs`/`Pvoclabs2` rechazan algunas opciones que parecen válidas en los asistentes genéricos. La combinación verificada en esta sesión fue:
-
-1. **Creación estándar / configuración completa**, no creación sencilla.
-2. Motor **MySQL Community**, no Aurora.
-3. Plantilla **Free tier/Sandbox**, para una instancia de una sola AZ.
-4. Clase `db.t4g.micro` o `db.t3.micro`.
-5. Almacenamiento `gp2`, **20 GiB**, con escalado automático desactivado.
-6. Credenciales autoadministradas; usuario maestro `admin`.
-7. Desactivar **Performance Insights** y **Enhanced monitoring**.
-
-Aurora, clases mayores, Multi-AZ, almacenamiento `gp3`/`io1` o superior a 20 GiB pueden fallar por denegaciones explícitas. El monitoreo mejorado también puede fallar al intentar crear un rol IAM que el laboratorio no permite. Estos límites son del laboratorio, no una recomendación general para producción.
-
-Si se olvida la contraseña maestra, no se puede recuperar en texto claro: se restablece desde **Modificar → nueva contraseña maestra**, aplicando el cambio según las opciones de la consola.
-
-### Grupo de seguridad y conexión
-
-- Asocia a RDS un SG dedicado; permite TCP/3306 solo desde el SG de la EC2 web o, si el ejercicio lo exige, desde su IP privada `/32`.
-- No añadas una regla SSH/22 a RDS. Evita la accesibilidad pública si la PEC no la pide.
-- Un asistente de conexión puede crear SG para EC2 y RDS; verifica qué reglas ha generado y conserva solo las necesarias.
-
-Comando del cliente MySQL, sustituyendo el endpoint:
-
-```bash
-mysql -h <ENDPOINT_RDS> -P 3306 -u admin -p
-```
-
-`-p` solicita la contraseña sin escribirla en la línea de comandos. Si se omite `-u`, el cliente usa por defecto el usuario del sistema (`ubuntu`); si `admin` queda como argumento posicional, puede interpretarse como nombre de base de datos. Esto explica el `ERROR 1045` con el usuario `ubuntu` visto en la sesión.
-
-No se guardan en esta guía endpoints, IP públicas/privadas, IDs de cuenta o IDs de SG del laboratorio.
-
-## 6. S3, Lambda, EBS y DynamoDB
-
-### S3: objetos, web estática y ciclo de vida
-
-- El nombre del bucket debe ser único globalmente y el bucket pertenece a una región.
-- El acceso público está bloqueado por defecto. Para una práctica de web estática pública, habilita solo los permisos que exija el ejercicio y concede lectura de objetos (`s3:GetObject`); no concedas escritura pública.
-- El endpoint de alojamiento web estático de S3 sirve HTTP. Para HTTPS/domino propio se requiere otro servicio, por ejemplo CloudFront.
-- Las reglas de ciclo de vida pueden mover objetos de S3 Standard a Standard-IA tras el plazo indicado en el ejercicio. Considera los períodos mínimos y costes antes de aplicarlo a datos reales.
-
-### Lambda activada por S3
-
-Una notificación de evento (por ejemplo, creación de objeto) puede invocar una función Lambda. Comprueba el prefijo/sufijo del evento para evitar invocaciones no deseadas y que S3 tenga permiso para invocar la función. Revisa los errores en CloudWatch Logs; elimina recursos de prueba al acabar.
-
-### EBS y snapshots
-
-Un volumen EBS debe estar en la misma zona de disponibilidad que la instancia para adjuntarlo. Antes de formatear, identifica el dispositivo:
-
-```bash
-lsblk
-```
-
-En un volumen **nuevo y vacío**, y solo después de comprobar el dispositivo correcto:
-
-```bash
-sudo mkfs -t xfs /dev/<DISPOSITIVO_NUEVO>
-sudo mkdir -p /data
-sudo mount /dev/<DISPOSITIVO_NUEVO> /data
-df -h
-```
-
-`mkfs` destruye los datos existentes. Nunca lo ejecutes sobre un volumen que contenga información ni como parte de un script que se vuelva a ejecutar. Un snapshot conserva el estado del volumen y permite crear otro volumen; montar el volumen al arrancar es un paso distinto que, si se necesita, se configura con su UUID en `/etc/fstab`.
-
-### DynamoDB
-
-- La **partition key** es obligatoria; la **sort key** es opcional. Se eligen según las consultas que necesita la aplicación.
-- `Query` usa una clave de partición y puede acotar/ordenar por sort key; `Scan` recorre la tabla y puede ser costoso.
-- PartiQL ofrece una sintaxis parecida a SQL, pero no equivale a una base de datos relacional: no hay joins generales ni agrupaciones relacionales.
-
-## 7. Troubleshooting de la sesión
-
-| Síntoma | Causa probable | Comprobación o solución |
-| --- | --- | --- |
-| `Identity file ... not accessible` | Ruta/nombre de `.pem` incorrecto | Usa la ruta correcta; comprueba el directorio actual. |
-| `UNPROTECTED PRIVATE KEY FILE` en PowerShell | ACL NTFS heredadas | Aplica `icacls` en la sección 2. |
-| `Permission denied (publickey)` | Usuario, clave o key pair no coincide | Confirma la AMI (`ubuntu`/`ec2-user`) y el key pair de esa EC2. |
-| `eval $(ssh-agent)` falla o hay `Access denied` | Sintaxis Bash o servicio Windows sin permisos | Configura el servicio desde PowerShell elevado y usa `ssh-add` desde una consola normal. |
-| `systemctl status` parece congelado | Paginador `less` | Pulsa `q` o usa `--no-pager`/`is-active`. |
-| `Unable to locate package composerx` | Errata en el nombre del paquete | Usa `composer`; revisa el resto de la lista de paquetes. |
-| MySQL `ERROR 1130` | El origen no coincide con `'usuario'@'host'` | Compara el CIDR real de la VPC con el host MySQL y revisa SG/puerto. |
-| RDS rechaza el rol de monitorización | AWS Academy no permite `iam:CreateRole` | Desactiva Enhanced monitoring y usa creación estándar. |
-| RDS rechaza Aurora, Multi-AZ o el almacenamiento | Límite/denegación de `Pvoclabs2` | Usa MySQL Community, single-AZ, micro y `gp2` de 20 GiB. |
-| `ERROR 1045` aparece como usuario `ubuntu` | Se omitió `-u admin` | Usa `mysql -h <ENDPOINT_RDS> -P 3306 -u admin -p`. |
-
-## 8. Contraste con Nubol (2.º DAM)
-
-Las prácticas de Nubol sirven para repasar los conceptos, pero mezclan ejemplos de distribuciones, VPC y herramientas distintas:
-
-| Material anterior | Qué aporta | Qué adaptar en U4 |
-| --- | --- | --- |
-| [PAC2](../../../2DAM/Nubol/Exercicis/PAC2/PAC2.md) | EC2, acceso remoto y servidor web | Verifica AMI, usuario y método SSH antes de reutilizar comandos. |
-| [PAC3](../../../2DAM/Nubol/Exercicis/PAC3/PAC3.md) | VPC, bastión y subredes privada/pública | No reutilices automáticamente su CIDR ni copies una clave privada al servidor. |
-| [PAC4](../../../2DAM/Nubol/Exercicis/PAC4/PAC4.md) | EC2 y S3 | Distingue lectura pública de escritura; mantén bloqueado el acceso público salvo requisito expreso. |
-| [PAC5](../../../2DAM/Nubol/Exercicis/PAC5/PAC5.md) | RDS, DynamoDB y S3 | Reaplica el diseño de claves y el acceso privado, con las restricciones del laboratorio actual. |
-| [PAC6](../../../2DAM/Nubol/Exercicis/PAC6/PAC6.md) | Balanceador, disponibilidad y CloudWatch | Complementa la arquitectura; no implica que la PEC4 exija esos componentes. |
-
-**Diferencias y cautelas:**
-
-- Los materiales antiguos pueden usar Amazon Linux (`ec2-user`, `dnf`), Ubuntu (`ubuntu`, `apt`), PuTTY/`.ppk` o SSH de Linux. Confirma la imagen antes de copiar una orden.
-- En Nubol aparecen VPC personalizadas como `10.0.0.0/16`; la VPC por defecto usada en esta sesión era `172.31.0.0/16`. De ahí la diferencia entre `'appuser'@'10.0.%'` y `'appuser'@'172.31.%'`.
-- Algunos apuntes antiguos muestran SSH abierto a `0.0.0.0/0` o copian una clave al servidor privado. No repliques esos atajos: restringe SSH a tu IP y usa reenvío de agente hacia un bastión de confianza.
-- En guiones de EBS, una orden `mkfs` repetida puede borrar datos. Formatea únicamente un volumen nuevo, identificado y vacío.
-- Las configuraciones de S3 público de prácticas sirven para aprender el alojamiento estático; no deben trasladarse a datos privados ni ampliarse a escritura pública.
-
-## 9. PEC4: alcance que queda separado
-
-La PEC4 no es lo mismo que completar las prácticas guiadas. Su bloque AWS incluye Nginx/PHP en Ubuntu/EC2 en el puerto 8888, conexión con MySQL/RDS privado y una prueba de `daw.php`. También pide una instancia **Windows Server con IIS**, habilitar PHP, probar `daw.php` y configurarlo como documento predeterminado. El bloque de Render es un despliegue PaaS separado.
-
-La parte de IIS no forma parte del flujo Linux/SSH de esta guía y queda pendiente de practicar siguiendo el enunciado. Vencimiento indicado en Aules: **10/01/2027, 23:59**.
-
-## 10. Cierre del laboratorio
-
-Antes de terminar, comprueba los recursos creados y elimina los que ya no se necesiten, conforme al laboratorio: instancias EC2, RDS, volúmenes/snapshots temporales, IP elásticas, balanceadores, buckets y objetos, funciones Lambda y tablas de prueba. Detener una instancia no elimina todos los recursos asociados ni garantiza por sí solo que no haya costes.
+5. **Cambiar documento por defecto a `daw.php`:**
+   * Abre **IIS Manager** (`inetmgr`) $\rightarrow$ despliega el servidor $\rightarrow$ **Sites $\rightarrow$ Default Web Site**.
+   * Abre **Default Document** $\rightarrow$ en el panel derecho pulsa **Add...** $\rightarrow$ escribe `daw.php` $\rightarrow$ **OK** $\rightarrow$ usa **Move Up** para dejarlo el primero de la lista.
+   * Ejecuta `iisreset` en PowerShell y accede a `http://<IP_PUBLICA>/` sin ruta adicional.
+
+---
+
+## Anexo D — Despliegue PaaS en Render con Laravel (Docker)
+
+1. **Preparar el repositorio en GitHub:**
+   * Asegúrate de que la vista principal (`resources/views/welcome.blade.php` o la ruta `/`) muestra tu nombre completo y no requiere conexión a BD si no vas a levantar una externa.
+   * Añade un `Dockerfile` en la raíz del proyecto Laravel:
+     ```dockerfile
+     FROM php:8.3-apache
+
+     RUN apt-get update && apt-get install -y \
+         git unzip libzip-dev libpng-dev libonig-dev libxml2-dev \
+         && docker-php-ext-install pdo_mysql mbstring zip exif pcntl bcmath gd \
+         && a2enmod rewrite
+
+     COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+     WORKDIR /var/www/html
+     COPY . .
+
+     RUN composer install --no-dev --optimize-autoloader \
+         && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+
+     ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+     RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+         && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+
+     EXPOSE 80
+     ```
+2. **Crear el servicio en Render:**
+   * En el panel de Render: **New + $\rightarrow$ Web Service** $\rightarrow$ conecta tu repositorio de GitHub.
+   * **Runtime:** `Docker` | **Instance Type:** `Free`.
+   * **Environment Variables:** Añade las variables clave de tu `.env` local:
+     * `APP_NAME` = `ProyectoDAW`
+     * `APP_ENV` = `production`
+     * `APP_DEBUG` = `false`
+     * `APP_KEY` = *(copia el valor `base64:...` generado con `php artisan key:generate --show`)*
+     * `APP_URL` = *(la URL `.onrender.com` que te asigna Render)*
+   * Pulsa **Deploy Web Service** y espera a que el estado pase a **Live**.
+
+---
+
+## 5. Checklist de limpieza al terminar la sesión
+Antes de cerrar el laboratorio de AWS Academy, elimina los recursos para evitar consumo de presupuesto o bloqueos en futuras sesiones:
+* [ ] Terminar instancias **EC2** (*Terminar instancia*, no solo detener).
+* [ ] Eliminar bases de datos **RDS** (desmarcando *Crear instantánea final* y *Protección contra eliminación*).
+* [ ] Borrar volúmenes **EBS** huérfanos, *Snapshots*, IPs elásticas o buckets **S3** de prueba.

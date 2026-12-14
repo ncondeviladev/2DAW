@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 10 de desembre de 2026
+> **Última actualització:** 12 de desembre de 2026
 
 ---
 
@@ -16,7 +16,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
   - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U1 a U4 completats; U5_P1–P4 lliurats i Bloc 4 tancat; al dia.*
   - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4 completades; activitats i qüestionaris UD5–UD7 oberts.*
   - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S13–S14 Flexbox/Grid i Grid Garden lliurats; comparativa Flex/Grid pendent de descarregar.*
-  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *Pràctiques guiades AWS U4 en curs; [guia personalitzada](DaW/U4/GUIA_PERSONALIZADA_U4.md); PEC4 oberta fins al 10/01/2027.*
+  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *Temari U4 completat; PEC4 en curs: Bloc 1 funcional, IIS ~90%, Render pendent.*
   - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0 completat; Sprint 1 Reto 3 entregat, Reto 4 en esborrany.*
 - ⏱️ [**Registre Personal de Sessions i Temps**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/REGISTRO_TIEMPO.md) — *Control horari setmanal i mensual (des del 16/11/2026).*
 - 📦 [**Arxiu Històric Complet (Previ a la divisió)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/DIARIO_COMPLETO_HISTORICO.md)
@@ -33,8 +33,8 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWES** | `U5_P3 Exercicis Bloc3` (Controladors) | ✅ **Entregat a Aules** | 21/01/2027 | Lliurament confirmat el 08/12 |
 | **DWES** | `U5_P4 Exercicis Bloc4` (Models i dades) | ✅ **Entregat a Aules** | 21/01/2027 | PDF final de 10 pàgines; lliurament confirmat el 08/12 |
 | **DaW** | `Examen i Nota Final 1ª Eval` | ✅ **Aprovat (8,15 / 10)** | 24/11/2026 | Examen 1ª Eval: **8,00 / 10** · Nota final 1ª Eval: **8,15 / 10** (Juanra Collado) |
-| **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | 📚 **Disponible; Learner Lab iniciat** | 2ª Eval | Accés a AWS Academy verificat; revisar si el lab actual conserva el projecte de l'any passat |
-| **DaW** | `PEC4 (U4 - Despliegues en la nube)` | 🆕 **Oberta a Aules** | 10/01/2027 23:59 | Pràctica de la unitat IaaS/PaaS |
+| **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | ✅ **Temari completat** | 2ª Eval | Inclou Windows Server/IIS i Render |
+| **DaW** | `PEC4 (U4 - Despliegues en la nube)` | 🛠️ **En curs** | 10/01/2027 23:59 | Bloc 1 AWS funcional; IIS ~90%; Render pendent |
 | **DaW** | `UD5 Automatización y control de versiones` | 🔒 **No disponible** | 2ª Eval | CI/CD. Apareix a Aules però encara no publicat |
 | **DWEC** | `UD5 DOM i interacció amb el navegador` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
 | **DWEC** | `UD6 Gestió d'events i formularis` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
@@ -193,3 +193,11 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - **PEC4:** continua sent una entrega separada i pendent. Inclou el bloc AWS, la prova de Windows Server amb IIS/PHP i el desplegament a Render; no s'han marcat aquests blocs com a completats. Venciment: 10/01/2027 a les 23:59.
 - **DWES:** correcció rebuda per a U5_P1–P4; tots quatre exercicis són correctes. Es deixa anotat que van ser guiats i que la correcció positiva no equival encara a dominar-los de manera autònoma. No es reprèn DWES en aquesta sessió.
 - **Pròxim pas:** continuar DaW U4/PEC4 pel punt pendent, inclosa la pràctica independent d'IIS quan corresponga.
+
+## 📌 Sessió del 12/12/2026
+- **Horari:** aproximadament 10:05–14:15; descomptats 20 minuts de pausa. **Durada efectiva: aproximadament 3 h 50 min.**
+- **DaW:** temari d'IIS i Render completat; avanç en la PEC4.
+- **Bloc 1 AWS:** EC2 Ubuntu amb Nginx/PHP-FPM al port 8888 i RDS MySQL funcionant; es connecta des de PHP i mostra registres. Primera part del document amb capturas preparada. Abans de lliurar, restringir SSH a My IP i canviar la contrasenya de RDS exposada a les captures; substituir aquestes evidències.
+- **Bloc 2 Windows Server/IIS:** aproximadament 90%; IIS/CGI, Visual C++ Redistributable x64, PHP 8.3 NTS x64, FastCGI i document per defecte configurats. Queda verificar `php.ini` i prendre captura final després de reiniciar el Learner Lab. En reprendre'l, comprovar la IP pública i actualitzar la regla RDP/3389 a My IP.
+- **Bloc 3 Render:** planificat, encara no executat; fork Laravel, Dockerfile amb `pdo_pgsql`, PostgreSQL i Web Service Docker a Frankfurt.
+- **Següent pas:** reprendre la verificació d'IIS i després desplegar a Render.

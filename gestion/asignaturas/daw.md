@@ -15,8 +15,8 @@
 | `Material Examen 1a Eval` | 32 pàgs (PECs 1-3) + Chuleta Markdown | 📝 **Llest (16/11)** | Dossier imprès proporcionat per Juanra + `DaW/CHULETA_RAPIDA_DaW.md` |
 | `Examen 1a Avaluació` | Prova pràctica presencial (19/11) | ✅ **Qualificat** | **8,00 / 10,00** (24/11) |
 | `Nota Final 1a Avaluació` | Mitjana final 1r trimestre | ✅ **Superat** | **8,15 / 10,00** (24/11) |
-| `U4 - Desplegaments en el núvol` | IaaS/PaaS i pràctiques guiades d'AWS | 🛠️ **Pràctiques en curs** | Guia personalitzada creada el 10/12 |
-| `PEC4 (U4)` | Pràctica de desplegament en el núvol | 🆕 **Oberta a Aules** | **10/01/2027 23:59** |
+| `U4 - Desplegaments en el núvol` | Temari d'IIS i Render completat; pràctica PEC4 en curs | ✅ **Temari completat** | Guia personalitzada U4 disponible |
+| `PEC4 (U4)` | AWS Linux, Windows Server/IIS i Render | 🛠️ **En curs** | Bloc 1 funcional; Bloc 2 ~90%; Bloc 3 pendent · **10/01/2027 23:59** |
 | `UD5 - Automatització i control de versions` | Contingut de la unitat següent | 🔒 **No disponible** | Sense data |
 
 ---
@@ -127,3 +127,13 @@
 - **Contrast amb Nubol:** revisades les PAC2–PAC6; reutilitzar els conceptes de bastió, VPC, S3, RDS/DynamoDB i alta disponibilitat, però validar AMI, usuari, CIDR i permisos de cada pràctica. No copiar claus al servidor ni repetir `mkfs` sobre volums amb dades.
 - **PEC4 continua pendent com a lliurament separat:** inclou Nginx/PHP amb RDS privat, una prova independent amb Windows Server/IIS i PHP, i el desplegament Laravel a Render. IIS no s'ha practicat en aquesta sessió. Venciment: **10/01/2027 23:59**.
 - **Següent pas:** continuar les pràctiques/PEC4 des del punt actual, sense donar per completats els blocs d'IIS o Render.
+
+## ☁️ 7. Sessió del 12/12/2026 — PEC4
+
+- **Temari U4:** completat el contingut de Windows Server/IIS i Render; iniciada la resolució pràctica de la PEC4.
+- **Bloc 1 — AWS Linux:** completat funcionalment i comprovat amb EC2 Ubuntu, Nginx/PHP-FPM al port 8888 i MySQL RDS; la web consulta i mostra les dades.
+- **Evidències Bloc 1:** captures revisades i primera part de [`PEC4_U4_NoeConde.md`](../../DaW/U4/PEC4/PEC4_U4_NoeConde.md) preparada. Abans de lliurar, restringir SSH/22 a My IP i substituir les captures que mostren la contrasenya de RDS; canviar aquesta contrasenya si continua activa.
+- **Bloc 2 — Windows Server/IIS:** aproximadament 90% complet. Instal·lats rols IIS/CGI, Visual C++ Redistributable x64 i PHP 8.3 NTS x64; creat el mapeig FastCGI i configurat `daw.php` com a document per defecte. Falta verificar `php.ini` i fer la captura final després de reprendre el Learner Lab.
+- **Incidències anotades:** descàrregues de PHP/VC++ fetes amb Edge dins del servidor; per l'error 502, revisar `cgi.force_redirect = 0`, `fastcgi.impersonate = 1`, extensions de fitxer visibles i executar `iisreset`. En reprendre el lab, verificar la IP pública actual i limitar RDP/3389 a My IP.
+- **Bloc 3 — Render:** pendent d'execució. Pla: fork de `laravel/laravel`, personalitzar `welcome.blade.php`, afegir Dockerfile amb `pdo_pgsql`, crear PostgreSQL i Web Service Docker a Frankfurt i documentar variables, migracions, estat Live i prova web.
+- **Següent pas:** reprendre/verificar IIS després del reinici del lab; després executar el desplegament a Render. Data límit PEC4: **10/01/2027 23:59**.

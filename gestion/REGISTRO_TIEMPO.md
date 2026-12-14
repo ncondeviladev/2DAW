@@ -43,9 +43,10 @@
 | **08/12/2026** | 09:25 | 13:00 | **3h 15min** | **DWES U5 Bloc 4 i DIW:** tancament de la revisió final del projecte; curs OpenWebinars Flexbox + CSS Grid, exercicis HTML de Flexbox/Grid i actualització de la chuleta A4 amb Grid. Examen final: 65 i 75; objectiu de millorar la nota demà. | Descomptats 20 minuts d'almorzar, segons indicació de Noé. |
 | **09/12/2026** | ≈10:28 | 14:03 | **≈3h 15min** | **DIW:** lliurament S13–S14 Flexbox/Grid i PDF Grid Garden; contrast d'Aules. **DaW:** U4 IaaS/PaaS, PEC4 i inici del Learner Lab; revisió de l'accés i recursos AWS anteriors. **DWES/DWEC:** verificació d'estat i tasques obertes. | Estimació d'inici; descomptats 20 minuts d'almorzar. |
 | **10/12/2026** | ≈09:25 | 12:56 | **≈3h 11min** | **DaW U4 AWS:** accés SSH des de PowerShell i bastió, PHP/Composer, MySQL entre EC2 i RDS d'AWS Academy; contrast amb Nubol i creació de la guia personalitzada. | Horaris aproximats; descomptats 20 minuts d'almorzar. |
+| **12/12/2026** | ≈10:05 | ≈14:15 | **≈3h 50min** | **DaW PEC4:** temari IIS/Render completat; Bloc 1 AWS Linux funcional i capturat; configuració IIS/PHP avançada fins a ~90%; preparació del pla de desplegament Render i documentació de la primera part. | Horaris aproximats; descomptats 20 minuts de pausa. |
 
 ### Resum de desembre
 
 - **Setmana del 01/12/2026 (01/12 – 05/12):** **≈7h 53min** (`473 min` en 3 sessions registrades).
-- **Setmana del 07/12/2026 (08/12 – 10/12):** **≈9h 41min** (`581 min` en 3 sessions registrades).
-- **Total desembre 2026 registrat:** **≈17h 34min** (`1.054 min` en 6 sessions).
+- **Setmana del 07/12/2026 (08/12 – 12/12):** **≈13h 31min** (`811 min` en 4 sessions registrades).
+- **Total desembre 2026 registrat:** **≈21h 24min** (`1.284 min` en 7 sessions).

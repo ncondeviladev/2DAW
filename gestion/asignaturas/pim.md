@@ -80,3 +80,8 @@
 - **IA obligatòria en Sprint 2 (no opcional ni futura):**
   1. **Chatbot amb IA** integrat al projecte (sí o sí).
   2. **Càlcul de previsió passat per IA:** la valoració/previsió de condicions no pot basar-se només en el nostre càlcul/regles pròpies, sinó que ha de passar també per un model d'IA (API / agent).
+
+## 📅 6. Kick-off del Sprint 2 — 16/12/2026
+- **Reunió:** taula redona el dimecres 16/12 a les 15:15 sobre arquitectura, desenvolupament amb IA i fonts de dades meteorològiques/oceanogràfiques.
+- **Pendent:** preparar preguntes i propostes concretes per a la reunió. No preparades encara.
+- **Pendent:** respondre al correu del professor per confirmar assistència; si no es pot assistir, indicar-ne el motiu i facilitar el correu @alu.gva per a Teams.
