@@ -83,5 +83,5 @@
 
 ## 📅 6. Kick-off del Sprint 2 — 16/12/2026
 - **Reunió:** taula redona el dimecres 16/12 a les 15:15 sobre arquitectura, desenvolupament amb IA i fonts de dades meteorològiques/oceanogràfiques.
-- **Pendent:** preparar preguntes i propostes concretes per a la reunió. No preparades encara.
+- **Preguntes de reunió:** preparades a [`PREGUNTAS_REUNION_SPRINT2.md`](../../PIM/PREGUNTAS_REUNION_SPRINT2.md), amb punts sobre arquitectura, ús de la IA i fonts de dades.
 - **Pendent:** respondre al correu del professor per confirmar assistència; si no es pot assistir, indicar-ne el motiu i facilitar el correu @alu.gva per a Teams.

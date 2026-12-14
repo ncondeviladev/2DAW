@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 12 de desembre de 2026
+> **Última actualització:** 14 de desembre de 2026
 
 ---
 
@@ -16,8 +16,8 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
   - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U1 a U4 completats; U5_P1–P4 lliurats i Bloc 4 tancat; al dia.*
   - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4 completades; activitats i qüestionaris UD5–UD7 oberts.*
   - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S13–S14 Flexbox/Grid i Grid Garden lliurats; comparativa Flex/Grid pendent de descarregar.*
-  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *Temari U4 completat; PEC4 en curs: Bloc 1 funcional, IIS ~90%, Render pendent.*
-  - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0 completat; Sprint 1 Reto 3 entregat, Reto 4 en esborrany.*
+  - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *Temari U4 completat; PEC4 documentada per a revisió final.*
+  - 🚀 [**PIM (Projecte)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/pim.md) — *Sprint 0–1 completats; preguntes per al kick-off del Sprint 2 preparades.*
 - ⏱️ [**Registre Personal de Sessions i Temps**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/REGISTRO_TIEMPO.md) — *Control horari setmanal i mensual (des del 16/11/2026).*
 - 📦 [**Arxiu Històric Complet (Previ a la divisió)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/DIARIO_COMPLETO_HISTORICO.md)
 
@@ -34,7 +34,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWES** | `U5_P4 Exercicis Bloc4` (Models i dades) | ✅ **Entregat a Aules** | 21/01/2027 | PDF final de 10 pàgines; lliurament confirmat el 08/12 |
 | **DaW** | `Examen i Nota Final 1ª Eval` | ✅ **Aprovat (8,15 / 10)** | 24/11/2026 | Examen 1ª Eval: **8,00 / 10** · Nota final 1ª Eval: **8,15 / 10** (Juanra Collado) |
 | **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | ✅ **Temari completat** | 2ª Eval | Inclou Windows Server/IIS i Render |
-| **DaW** | `PEC4 (U4 - Despliegues en la nube)` | 🛠️ **En curs** | 10/01/2027 23:59 | Bloc 1 AWS funcional; IIS ~90%; Render pendent |
+| **DaW** | `PEC4 (U4 - Despliegues en la nube)` | 📝 **Documentació preparada per a revisió** | 10/01/2027 23:59 | Blocs AWS, IIS/PHP i Render completats i documentats |
 | **DaW** | `UD5 Automatización y control de versiones` | 🔒 **No disponible** | 2ª Eval | CI/CD. Apareix a Aules però encara no publicat |
 | **DWEC** | `UD5 DOM i interacció amb el navegador` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
 | **DWEC** | `UD6 Gestió d'events i formularis` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
@@ -75,13 +75,13 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 
 ---
 
-## 🎯 Fites actuals — 2a Avaluació (08/12)
+## 🎯 Fites actuals — 2a Avaluació (14/12)
 
 - **DWES:** U5_P1, U5_P2, U5_P3 i U5_P4 lliurats a Aules. Bloc 4 principal tancat; no iniciar el bloc següent ara.
-- **DIW:** resultat 75 a l'examen final d'OpenWebinars (suficient per a l'exercici); prevista una nova prova demà per a millorar la nota. Certificat per confirmar.
-- **DaW:** U4 i PEC4 disponibles; entregar la PEC4 abans del 10/01/2027 a les 23:59. La UD5 encara no està disponible.
+- **DIW:** resultat 75 a l'examen final d'OpenWebinars (suficient per a l'exercici); certificat guardat a la carpeta d'entrega.
+- **DaW:** PEC4 dels tres blocs lliurada a Aules el 14/12/2026. La UD5 encara no està disponible.
 - **DWEC:** UD5, UD6 i UD7 obertes; mantindre el repàs dels tres blocs i revisar les dates dels qüestionaris/exàmens de febrer.
-- **PIM:** Sprint 1 i defensa oral completats (02/12); el següent tram és planificar l'inici tècnic del Sprint 2.
+- **PIM:** Sprint 1 i defensa oral completats (02/12); preparat el document de preguntes per a la reunió d'inici del Sprint 2 del 16/12.
 
 ---
 
@@ -201,3 +201,15 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - **Bloc 2 Windows Server/IIS:** aproximadament 90%; IIS/CGI, Visual C++ Redistributable x64, PHP 8.3 NTS x64, FastCGI i document per defecte configurats. Queda verificar `php.ini` i prendre captura final després de reiniciar el Learner Lab. En reprendre'l, comprovar la IP pública i actualitzar la regla RDP/3389 a My IP.
 - **Bloc 3 Render:** planificat, encara no executat; fork Laravel, Dockerfile amb `pdo_pgsql`, PostgreSQL i Web Service Docker a Frankfurt.
 - **Següent pas:** reprendre la verificació d'IIS i després desplegar a Render.
+
+## 📌 Sessió del 14/12/2026
+- **Horari:** 10:40–14:20. **Durada: 3 h 40 min**, sense pausa.
+- **PIM:** revisat el feedback del Sprint 1 i preparades les preguntes per a la reunió del Sprint 2 a [`PREGUNTAS_REUNION_SPRINT2.md`](PIM/PREGUNTAS_REUNION_SPRINT2.md).
+- **DaW PEC4:** comprovats IIS/PHP i el desplegament Laravel a Render; la portada funciona a `https://etiquetesdaw.onrender.com`.
+- **Repositori i materials:** preparada la còpia `DaW/U4/etiquetes` com a repositori separat, exclosa del seguiment general de 2DAW, i actualitzat el README del curs.
+- **Tancament del bloc de matí:** PEC4 pendent de revisió i lliurament.
+
+## 📌 Sessió de vesprada del 14/12/2026
+- **Horari:** 19:36–21:16. **Durada aproximada: 1 h 40 min**; no s'ha indicat cap pausa.
+- **DaW PEC4:** completada la maquetació final del Markdown i generat el PDF. PEC4 lliurada a Aules el 14/12/2026.
+- **PIM:** les preguntes per al kick-off del Sprint 2 del 16/12 continuen preparades a [`PREGUNTAS_REUNION_SPRINT2.md`](PIM/PREGUNTAS_REUNION_SPRINT2.md).

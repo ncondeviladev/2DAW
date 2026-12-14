@@ -15,8 +15,8 @@
 | `Material Examen 1a Eval` | 32 pàgs (PECs 1-3) + Chuleta Markdown | 📝 **Llest (16/11)** | Dossier imprès proporcionat per Juanra + `DaW/CHULETA_RAPIDA_DaW.md` |
 | `Examen 1a Avaluació` | Prova pràctica presencial (19/11) | ✅ **Qualificat** | **8,00 / 10,00** (24/11) |
 | `Nota Final 1a Avaluació` | Mitjana final 1r trimestre | ✅ **Superat** | **8,15 / 10,00** (24/11) |
-| `U4 - Desplegaments en el núvol` | Temari d'IIS i Render completat; pràctica PEC4 en curs | ✅ **Temari completat** | Guia personalitzada U4 disponible |
-| `PEC4 (U4)` | AWS Linux, Windows Server/IIS i Render | 🛠️ **En curs** | Bloc 1 funcional; Bloc 2 ~90%; Bloc 3 pendent · **10/01/2027 23:59** |
+| `U4 - Desplegaments en el núvol` | Temari d'IIS i Render completat; PEC4 documentada | ✅ **Temari completat** | Guia personalitzada U4 disponible |
+| `PEC4 (U4)` | AWS Linux, Windows Server/IIS i Render | ✅ **Entregada** | PDF lliurat a Aules el **14/12/2026** · Data límit original: 10/01/2027 23:59 |
 | `UD5 - Automatització i control de versions` | Contingut de la unitat següent | 🔒 **No disponible** | Sense data |
 
 ---
@@ -137,3 +137,13 @@
 - **Incidències anotades:** descàrregues de PHP/VC++ fetes amb Edge dins del servidor; per l'error 502, revisar `cgi.force_redirect = 0`, `fastcgi.impersonate = 1`, extensions de fitxer visibles i executar `iisreset`. En reprendre el lab, verificar la IP pública actual i limitar RDP/3389 a My IP.
 - **Bloc 3 — Render:** pendent d'execució. Pla: fork de `laravel/laravel`, personalitzar `welcome.blade.php`, afegir Dockerfile amb `pdo_pgsql`, crear PostgreSQL i Web Service Docker a Frankfurt i documentar variables, migracions, estat Live i prova web.
 - **Següent pas:** reprendre/verificar IIS després del reinici del lab; després executar el desplegament a Render. Data límit PEC4: **10/01/2027 23:59**.
+
+## ☁️ 8. Sessió del 14/12/2026 — tancament PEC4
+
+- **Sessió de matí:** 10:40–14:20 (**3 h 40 min**, sense pausa).
+- **Bloc 1 — AWS Linux:** revisades les captures de EC2, RDS, Nginx/PHP i consulta de dades; incorporades al document.
+- **Bloc 2 — Windows Server/IIS:** verificats PHP 8.6.0 NTS x64, FastCGI i les proves local i pública; documentació i captures integrades.
+- **Bloc 3 — Render:** desplegada la demo Laravel adaptada des del projecte de DWES, sense BD; corregida la versió PHP del Dockerfile a 8.4, Auto-Deploy completat i portada pública verificada.
+- **Documentació del matí:** revisat el contingut i preparat el document per a la revisió final.
+- **Sessió de vesprada:** 19:36–21:16 (**aproximadament 1 h 40 min**). Maquetació final del Markdown, exportació del PDF i lliurament de la PEC4 a Aules el 14/12/2026.
+- **Estat:** entregada; la data límit original era **10/01/2027 23:59**.
