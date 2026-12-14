@@ -2,11 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LabelController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Panel;
 
 //Part publica
-Route::get('/', HomeController::Class)->name('home');
+Route::view('/', 'welcome')->name('home');
 
 //Ruta etiquetas detalle
 Route::get('/etiquetes/{label}', [LabelController::class, 'show'])
