@@ -26,7 +26,7 @@
 | Tasca / Repte | Contingut Clau | Estat | Notes |
 | :--- | :--- | :---: | :--- |
 | `Reto 3 (DAW)` | Comparativa hosting + InfinityFree (`seaspot.infinityfreeapp.com`) + PHP/MySQL | ✅ **Entregat** | [`SP1_Reto3_DAW_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/SP1_Reto3_DAW_CondeNoe.pdf) (10 pàgs) |
-| `Reto 4 (DWES)` | Pas a taules definitiu (4 taules) + decisió arquitectura (Laravel Blade) | ✅ **Llest per a entregar** | [`Sprint1_BBDD_DWES_Noe_Conde.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_BBDD_DWES_Noe_Conde.pdf) (9 pàgs) |
+| `Reto 4 (DWES)` | Pas a taules definitiu (4 taules) + decisió arquitectura (Laravel Blade) | ✅ **Entregat (confirmat per Noé el 16/12)** | [`Sprint1_BBDD_DWES_Noe_Conde.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_BBDD_DWES_Noe_Conde.pdf) (9 pàgs) |
 | `Reto 1 i 2 + Final` | Refinament S0 + Wireframes + Logo + Mockups + Gantt + 2 Pressupostos + Annexos A1–A7 | ✅ **Entregat** | [`Sprint1_EntregaFinal_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/Sprint1_EntregaFinal_CondeNoe.pdf) (28 pàgs) + còpia impressió 15 pàgs |
 | `Presentació Oral` | Diapositives visuals 16:9 + Guió orador (8 min) | ✅ **Entregat (Defensa 02/12 13:00)** | [`Sprint1_Presentacion_SeaSpot_CondeNoe.pdf`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/presentacion/Sprint1_Presentacion_SeaSpot_CondeNoe.pdf) (12 diapos) + [`Guion_Orador_Sprint1_CondeNoe.md`](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/entregas/presentacion/Guion_Orador_Sprint1_CondeNoe.md) |
 
@@ -34,6 +34,7 @@
 - 🎨 [**Plantilla Oficial de Portada i Índex (`PLANTILLA_PIM_SeaSpot.html`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/PLANTILLA_PIM_SeaSpot.html)
 - 📌 [**Orientacions del Fòrum Sprint 1 (`ORIENTACIONES_FORO_SPRINT1.md`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint1/ORIENTACIONES_FORO_SPRINT1.md)
 - 📝 [**Correccions Sprint 0 de Savall (`CORRECCIONES_SPRINT0_Savall.md`)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/PIM/Sprint0/CORRECCIONES_SPRINT0_Savall.md)
+- 🧭 [**Guia viva de desenvolupament SeaSpot (`GUIA_DESARROLLO_SEASPOT.md`)**](../../PIM/GUIA_DESARROLLO_SEASPOT.md) — decisions base, acords de reunió i punts pendents del Sprint 2.
 
 ### Full de Ruta dels Següents Sprints
 - **Sprint 2 (Setmanes 14 a 23):** Inici del desenvolupament tècnic de SeaSpot.
@@ -60,7 +61,7 @@
    - ✅ **Completat (Blocs 1–6):** Portada (logo gran + subtítol en 2 línies), Índex, Introducció i Públic Objectiu, Especificacions + MoSCoW, Mapa Web vertical (`DiagramaMapa_vertical.png`), Wireframes mòbil i PC (`wireframe_mobile_sprint1.jpg`, `wireframe_pc_sprint1.jpg`) amb taules de components, Proposta Visual, Logo, Mockups finals (`mockup_mobile_largo_v2.png` + `mockup_pc_sprint1_girado.jpg`), Gantt girat (`diagramaGantt_girado.png`) i Pressupostos 1 i 2 (3.908,30 € setup + 490,05 €/any).
    - ⚠️ **Exportació a PDF:** usar **Chrome headless** (`--headless=new --no-pdf-header-footer`) substituint `../multimedia/` per rutes absolutes `file:///` en un HTML temporal perquè carreguen totes les imatges.
 3. **Reto 3 (DAW Hosting):** ✅ **Completat i entregat** (`SP1_Reto3_DAW_CondeNoe.pdf`, 10 pàgs).
-4. **Reto 4 (DWES BBDD + Arquitectura):** ✅ **Llest per a entregar** (`Sprint1_BBDD_DWES_Noe_Conde.pdf`, 9 pàgs — 4 taules: `config_deporte`, `spot_playa`, `usuario`, `prevision_spot` + Laravel 13 Blade + JS natiu progressiu).
+4. **Reto 4 (DWES BBDD + Arquitectura):** al tancament del 27/11 estava llest per a entregar; Noé confirma que es va entregar posteriorment (16/12). (`Sprint1_BBDD_DWES_Noe_Conde.pdf`, 9 pàgs — 4 taules: `config_deporte`, `spot_playa`, `usuario`, `prevision_spot` + Laravel 13 Blade + JS natiu progressiu).
 
 ### Pròxims passos exactes
 1. **Redactar els Annexos A1–A7** a `Sprint1_EntregaFinal_CondeNoe.md` (sense resumir):
@@ -84,4 +85,5 @@
 ## 📅 6. Kick-off del Sprint 2 — 16/12/2026
 - **Reunió:** taula redona el dimecres 16/12 a les 15:15 sobre arquitectura, desenvolupament amb IA i fonts de dades meteorològiques/oceanogràfiques.
 - **Preguntes de reunió:** preparades a [`PREGUNTAS_REUNION_SPRINT2.md`](../../PIM/PREGUNTAS_REUNION_SPRINT2.md), amb punts sobre arquitectura, ús de la IA i fonts de dades.
-- **Pendent:** respondre al correu del professor per confirmar assistència; si no es pot assistir, indicar-ne el motiu i facilitar el correu @alu.gva per a Teams.
+- **Guia de desenvolupament:** les indicacions recollides després de la reunió i les decisions prèvies de Sprint 0/1 s'organitzen a [`GUIA_DESARROLLO_SEASPOT.md`](../../PIM/GUIA_DESARROLLO_SEASPOT.md); s'hi marquen explícitament els punts encara pendents de concretar.
+- **Estat:** reunió celebrada el 16/12/2026; tots els lliurables de Sprint 1 estan entregats.

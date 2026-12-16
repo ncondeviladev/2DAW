@@ -24,6 +24,9 @@
 | `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | ✅ **Entregat a Aules (confirmat 05/12)** | 21/01/2027 23:59 (`DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf`) |
 | `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | ✅ **Entregat a Aules (confirmat 08/12)** | 21/01/2027 23:59 |
 | `U5_P4 Exercicis Bloc 4` | Models, migracions, factories, seeders i relacions | ✅ **Entregat a Aules (confirmat 08/12)** | 21/01/2027 23:59 |
+| `U5_P5 Exercicis Bloc 5` | Formularis | 📝 **Obert a Aules; pendent** | 21/01/2027 23:59 |
+| `U5_P6 Exercicis Bloc 6` | Autenticació | 📝 **Obert a Aules; pendent** | 21/01/2027 23:59 |
+| `U5_P7 Exercicis Bloc 7` | Arxius, correus, sessions i cookies | 📝 **Obert a Aules; pendent** | 21/01/2027 23:59 |
 
 > 📢 **Avis Oficial d'Eloy (02/11/2026):** *«A partir del que fem aquesta setmana [Unitat 5: Laravel] NO serà avaluat en la primera avaluació.»* Tot el contingut de la 1a avaluació de DWES (U1 a U4) està ja completat i entregat. Laravel s'avalua en la 2a avaluació.
 
@@ -152,3 +155,9 @@ Davant la confirmació d'Eloy que l'examen és una rèplica pràctica de l'ampli
 
 - El correu del professor confirma que la classe reprendrà el temari des del punt actual; no cal recuperar contingut anterior ni tornar a lliurar U5_P1–P4.
 - En la pàgina d'Aules també apareixen els recursos `Arquitectura Laravel` i `Codis finals per bloc`. No s'han trobat amb aquests noms dins de `DWES/U5/`; comprovar si estan guardats en una altra ubicació o descarregar-los si es necessiten.
+
+## 9. Revisió d'Aules (16/12/2026)
+
+- La teoria completa de U5, blocs 1–8, està descarregada en `DWES/U5/`.
+- Aules ha obert les pràctiques U5_P5, U5_P6 i U5_P7, totes amb venciment el 21/01/2027 a les 23:59. Continuar des del bloc 5; U5_P1–P4 ja estan lliurades i no s'han de repetir.
+- Els recursos complementaris `Arquitectura Laravel` i `Codis finals per bloc` continuen sense aparéixer en la carpeta local.

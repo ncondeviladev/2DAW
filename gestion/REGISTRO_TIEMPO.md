@@ -46,9 +46,11 @@
 | **12/12/2026** | ≈10:05 | ≈14:15 | **≈3h 50min** | **DaW PEC4:** temari IIS/Render completat; Bloc 1 AWS Linux funcional i capturat; configuració IIS/PHP avançada fins a ~90%; preparació del pla de desplegament Render i documentació de la primera part. | Horaris aproximats; descomptats 20 minuts de pausa. |
 | **14/12/2026** | 10:40 | 14:20 | **3h 40min** | **PIM + DaW PEC4:** preparació de preguntes per al kick-off Sprint 2; verificació i documentació dels blocs AWS, IIS/PHP i Render; revisió final de textos i peus de captura; repositori separat d'Etiquetes i actualització del README de 2DAW. | Sessió contínua, sense pausa. |
 | **14/12/2026** | 19:36 | 21:16 | **≈1h 40min** | **DaW PEC4:** ajustos finals de maquetació del Markdown, exportació del PDF i lliurament de la pràctica a Aules. | Horari registrat pels missatges; no s'ha indicat cap pausa. |
+| **16/12/2026** | 18:17 | 19:44 | **≈1h 27min** | **PIM + seguiment del curs:** guia de desenvolupament a partir de la reunió del Sprint 2; revisió de terminis d'Aules, correcció de l'estat S15 de DIW i confirmació dels lliurables de Sprint 1; aclariment dels repositoris i del merge de `2DAW`. | Interval calculat des del primer missatge de hui fins al tancament; pauses no descomptades perquè no consten. |
 
 ### Resum de desembre
 
 - **Setmana del 01/12/2026 (01/12 – 05/12):** **≈7h 53min** (`473 min` en 3 sessions registrades).
-- **Setmana del 07/12/2026 (08/12 – 14/12):** **≈18h 51min** (`1.131 min` en 6 sessions registrades).
-- **Total desembre 2026 registrat:** **≈26h 44min** (`1.604 min` en 9 sessions).
+- **Setmana del 07/12/2026 (07/12 – 13/12):** **≈13h 31min** (`811 min` en 4 sessions registrades).
+- **Setmana del 14/12/2026 (14/12 – 20/12):** **≈6h 47min** (`407 min` en 3 sessions registrades).
+- **Total desembre 2026 registrat:** **≈28h 11min** (`1.691 min` en 10 sessions).
