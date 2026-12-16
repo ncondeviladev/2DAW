@@ -1,50 +1,159 @@
-# Preguntas para la reunión de arranque del Sprint 2
+# Preparación técnica: reunión kick-off Sprint 2
 
 **Proyecto:** SeaSpot  
-**Reunión:** Miércoles 16/12/2026, 15:15  
-**Objetivo:** concretar cómo integrar la IA y el chatbot en la aplicación sin duplicar datos ni añadir fuentes innecesarias.
+**Reunión:** Miércoles 16/12/2026, 15:15 — Aula 202  
+**Enfoque:** decisiones técnicas, integración de datos e IA. No repetir el diseño visual del Sprint 1.
 
-## Contexto acordado
+## 1. Arquitectura cliente-servidor
 
-- La IA debe intervenir en la valoración de las condiciones; no se hará únicamente el cálculo interno por reglas programadas.
-- La aplicación debe incluir también un chatbot.
-- Se mantienen los tres spots iniciales definidos para el proyecto.
-- La planificación e hitos están recogidos en el Gantt de Sprint 1.
-- Actualmente se plantea recoger datos de Open-Meteo Weather y Marine.
+**Ya está decidido en el entregable y la presentación:**
 
-## Preguntas prioritarias sobre la valoración con IA
+- Laravel 13 + Blade en servidor, PHP 8.5 y MySQL.
+- El cálculo del semáforo y las sesiones se ejecutan en el servidor.
+- JavaScript nativo se usa solo para evitar recargas innecesarias en cambios de playa, deporte o franja.
+- No se ha elegido React/Vue ni Inertia: mantendremos una aplicación monolítica Laravel.
+- La pantalla principal será dinámica y cacheará previsiones en MySQL durante 30 minutos.
 
-1. **¿Qué debe devolver exactamente la IA para cada deporte y franja horaria?**  
-   ¿Un porcentaje o puntuación, el estado del semáforo (Ideal, Precaución o No apto) y una explicación breve? ¿Se espera un formato estructurado para que la aplicación pueda mostrar esos campos?
+**Argumento preparado:**  
+El navegador debería encargarse de mostrar datos e interacciones. El servidor debe consultar APIs externas, validar y normalizar respuestas, controlar caché y llamar a la IA. Las claves y llamadas externas no deben quedar expuestas al cliente.
 
-2. **¿La IA debe repetir las mediciones que ya aparecen en pantalla o interpretarlas?**  
-   Los valores de viento, oleaje y temperatura ya se muestran. Parece más útil que la IA devuelva la valoración y explique brevemente cómo influyen esos valores, en vez de volver a enumerarlos. ¿Es ese el resultado esperado?
+**Preguntas al profesor:**
 
-3. **¿Qué contexto recibirá la IA para hacer la valoración?**  
-   ¿Debe recibir el spot seleccionado, el deporte, la franja temporal y las mediciones correspondientes? ¿La respuesta tiene que ser específica para cada combinación de deporte y horario?
+1. ¿Aceptáis Laravel como única aplicación y Blade como motor principal del Sprint 2?
+2. ¿Qué cambios de franja o deporte deben hacerse con `fetch` y cuáles mediante una recarga completa?
+3. ¿Debemos añadir endpoints propios bajo `/api/` para previsiones y valoración o usar rutas Blade primero?
+4. ¿Qué parte de la validación debe hacerse en PHP y qué puede delegarse al navegador?
 
-## Preguntas prioritarias sobre el chatbot
+## 2. Fuentes de datos meteorológicos y marítimos
 
-4. **¿Qué temas debe poder responder y cuáles debe rechazar?**  
-   ¿Lo limitamos a SeaSpot, las mediciones, las previsiones, los deportes y la interpretación de la valoración? ¿Debe rechazar preguntas no relacionadas con la aplicación? ¿Se espera que responda también sobre seguridad o salvamento marítimo?
+**Ya está decidido:**
 
-5. **¿Podemos ofrecer una pregunta contextual desde la ventana del agente?**  
-   Por ejemplo, un botón «Explícame las mediciones actuales» que envíe al chatbot la información del spot y la franja seleccionados. ¿Ese tipo de ayuda sería un uso adecuado del chatbot?
+- Open-Meteo Weather API: viento, rachas, dirección y temperatura del aire.
+- Open-Meteo Marine API: altura de ola, período y temperatura del agua.
+- Datos en JSON mediante REST GET, sin API Key.
+- Caché horaria en la tabla `prevision_spot` y refresco si pasan más de 30 minutos.
+- Variables en nudos, metros, segundos y grados, guardando `null` cuando falten datos.
+- Puertos del Estado y AEMET están documentados como referencias técnicas; webcams como enlaces externos.
 
-## Datos de entrada y fuentes
+**Argumento preparado:**  
+Open-Meteo permite una primera integración rápida y gratuita. Para el alcance académico no necesitamos incorporar todavía boyas, radares o webcams reales si no conseguimos una estrategia clara de formato, frecuencia y errores.
 
-6. **¿Son suficientes las variables actuales para la valoración?**  
-   La propuesta incluye velocidad, dirección y rachas del viento; altura y período de ola; y temperaturas del agua y del aire. ¿Consideráis que bastan para el alcance académico de SeaSpot?
+**Preguntas al profesor:**
 
-7. **¿Se espera añadir alguna variable o fuente diferente?**  
-   Se mencionó recoger datos de más sitios. Si es necesario, ¿qué fuente y qué variable concreta aportarían valor? Por ejemplo, ¿tendría sentido incorporar radiación solar o índice UV para información de playa, aunque no sea una variable central para valorar viento y oleaje? La idea sería evitar duplicar datos o agregar información sin un uso definido.
+5. ¿Open-Meteo Weather + Marine se considera suficiente para demostrar el Sprint 2?
+6. ¿Debemos integrar una fuente real de boyas, como Puertos del Estado/Portus, o dejarla como ampliación posterior?
+7. ¿Qué variables son imprescindibles y cuáles son informativas: viento, rachas, dirección, ola, período y temperaturas?
+8. ¿Cómo debe reflejar la aplicación un dato nulo: “No disponible”, valor anterior o campo omitido?
+9. ¿Qué periodicidad deben tener las mediciones: 30 minutos, una hora o otra?
+10. ¿Las horas se almacenan en UTC y se convierten a hora local al mostrarlas?
 
-## Comportamiento ante errores
+**Propuesta concreta:**  
+Usar Open-Meteo como fuente base y reservar Puertos del Estado como fuente secundaria futura. Una variable solo se incorpora si tiene unidad, uso en la valoración y comportamiento definido ante errores.
 
-8. **¿Qué debe ver el usuario si la IA no responde o devuelve una respuesta inválida?**  
-   ¿Mostramos un aviso indicando que la valoración no está disponible, conservamos temporalmente la última respuesta válida con su fecha, o se espera otra alternativa? Conviene definirlo expresamente para que la aplicación no presente como actual una respuesta antigua.
+## 3. Diseño del semáforo valorado por IA
 
-## Cierre de la conversación
+**Ya está decidido:**
 
-9. **¿Qué demostración consideráis suficiente para validar estas dos funciones?**  
-   Por ejemplo: una valoración generada para varios deportes, una explicación contextual del chatbot, el rechazo de una pregunta ajena a SeaSpot y un mensaje claro cuando el servicio de IA falla.
+- Debe haber una valoración por deporte y franja horaria.
+- Cada valoración tendrá carácter orientativo y un aviso de responsabilidad.
+- Los estados previstos son `Ideal`, `Precaución` y `No apto`.
+- Los datos están asociados a un spot, una hora y cinco modalidades: Kitesurf, Windsurf, Surf, Paddle Surf y Natación.
+- La defensa del Sprint 1 confirmó que la IA debe participar, no solo la lógica interna.
+
+**Argumento preparado:**  
+La IA no debería repetir las mediciones que ya aparecen en pantalla. Puede interpretar la combinación de viento, rachas, oleaje, período y temperaturas y explicar brevemente por qué asigna un estado.
+
+**Formato propuesto:**
+
+```json
+{
+  "score": 82,
+  "status": "Ideal",
+  "reason": "Viento y oleaje adecuados para este deporte",
+  "confidence": "high"
+}
+```
+
+**Preguntas al profesor:**
+
+11. ¿Queréis que la salida incluya porcentaje, estado semafórico y explicación, o solo el estado?
+12. ¿Qué significado tienen los porcentajes: 0–100, si son una puntuación relativa o una probabilidad?
+13. ¿Debe repetirse una valoración por cada combinación de deporte y franja horaria?
+14. ¿Debe haber umbrales programados definidos por deporte y que la IA los interprete, o puede fijar libremente el resultado?
+15. ¿Qué debe devolver la IA si faltan datos críticos: no valorar, mantener el dato anterior o indicar precaución?
+
+**Propuesta concreta:**  
+Mantener rangos mínimos y máximos por deporte en PHP como validación técnica. Pasar a la IA los datos normalizados y esos límites. La IA devuelve únicamente JSON válido con puntuación, estado y explicación corta.
+
+## 4. Integración del chatbot
+
+**Ya está definido:**
+
+- El chatbot es obligatorio en el Sprint 2, no opcional.
+- Debe recibir el spot activo, la franja seleccionada y los datos de esa previsión.
+- Puede responder desde el modal o ventana de ayuda de la pantalla principal.
+- La respuesta debe apoyarse en la previsión cacheada en MySQL.
+
+**Propuesta de ámbito:**  
+Solo preguntas sobre SeaSpot, el spot seleccionado, mediciones, franjas, interpretación del semáforo y seguridad básica. Inicialmente no incluirá diagnósticos médicos, rescates reales, recomendaciones profesionales ni información ajena a la aplicación.
+
+**Preguntas al profesor:**
+
+16. ¿Qué temas debe admitir el chatbot y cuáles deben rechazarse claramente?
+17. ¿Puede responder sobre AEMET, Salvamento Marítimo o normativa o solo remitir a fuentes oficiales?
+18. ¿Debe recordar varias preguntas o basta con una consulta corta con el contexto del spot actual?
+19. ¿Es adecuada una acción predefinida como “Explícame las mediciones actuales”?
+20. ¿Debe mostrar también el origen y la hora de los datos que utiliza?
+
+**Propuesta concreta:**  
+Añadir botones contextuales para explicar el estado y explicar las mediciones actuales. Limitar el prompt al contexto necesario y prohibir que el chatbot confirme que entrar al mar es seguro.
+
+## 5. Metodología de desarrollo con IA
+
+**Propuesta preparada:**
+
+1. Obtener y validar datos externos.
+2. Normalizar unidades y registrar valores nulos.
+3. Crear el contexto mínimo para la valoración o el chatbot.
+4. Solicitar una salida JSON cerrada.
+5. Validar campos y rangos en PHP.
+6. Mostrar el resultado o un error controlado.
+7. Guardar para las pruebas el modelo, prompt, entrada y fecha.
+
+**Preguntas al profesor:**
+
+21. ¿Qué proveedor de IA debemos usar para el prototipo: Gemini u otro disponible sin coste?
+22. ¿Aceptáis prompts parametrizados por deporte o preferís un prompt maestro único?
+23. ¿La respuesta debe tener una temperatura baja o equivalente que reduzca variabilidad?
+24. ¿Qué trazabilidad debemos conservar: prompt, modelo, datos usados y fecha?
+25. ¿La clave API debe guardarse solo en el entorno `.env` del servidor y nunca en Git?
+
+**Buenas prácticas preparadas:**  
+No enviar datos personales, no permitir que la IA escriba directamente en la base de datos, limitar el contexto, validar antes de guardar y mantener una respuesta secundaria cuando falle el servicio.
+
+## 6. Errores y demostración mínima
+
+**Comportamiento propuesto:**
+
+- Si falla Open-Meteo: mostrar una medición cacheada solo con fecha y origen visible.
+- Si faltan variables críticas: no inventar una puntuación.
+- Si falla la IA: mostrar mediciones reales y “Valoración no disponible”.
+- Si la respuesta IA no cumple el formato: rechazarla y registrar el error.
+- No presentar nunca una valoración antigua como si fuera actual.
+
+**Preguntas al profesor:**
+
+26. ¿Se permite conservar una valoración anterior durante un breve periodo o debe mostrarse siempre como obsoleta?
+27. ¿Qué datos mínimos son suficientes para generar una valoración?
+28. ¿Cuántos reintentos ante un fallo es razonable para una demostración académica?
+29. ¿Debe mostrar también el semáforo cuando no pueda generar la explicación de IA?
+
+**Demostración mínima propuesta:**
+
+- Seleccionar Piles, Gandia o Dénia.
+- Consultar datos y obtener una valoración IA para varios deportes.
+- Cambiar una franja horaria.
+- Abrir el chatbot contextual.
+- Rechazar una pregunta ajena.
+- Simular un fallo de API y comprobar el mensaje de error.
+
