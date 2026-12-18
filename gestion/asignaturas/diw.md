@@ -22,7 +22,7 @@
 | `S10_PR1 FlexFroggy Maquetar` | Exercicis Flexbox + Maquetació Web bàsica PC | ✅ **Fet i lliurat (13/11)** | Reoberta a Aules fins al 13/12/2026; comprovar que conserva el lliurament |
 | `OpenWebinars: Flexbox + CSS Grid` | Curs de reforç de Flexbox i introducció a Grid | ✅ **Completat i lliurat (09/12)** | Examen final: 65 i 75; certificat guardat a la carpeta d'entrega |
 | `S13_S14_PR1 GridLayout Flex OW` | Exercicis de Grid/Flex i PDF de Grid Garden | ✅ **Lliurat a Aules (09/12)** | Venciment original: 05/01/2027 23:59 |
-| `S15_PR1 Responsive Design OW` | Exercici d'OpenWebinars sobre Responsive Web Design | 📝 **Pendent de fer i lliurar** | 12/01/2027 23:59 |
+| `S15_PR1 Responsive Design OW` | Exercici d'OpenWebinars sobre Responsive Web Design | 📝 **Exercici fet; pendent de repàs i lliurament** | 12/01/2027 23:59 |
 | `COMPARATIVA/RESUMEN TABLE FLEX GRID` | Recurs nou de comparativa Flex/Grid | 📥 **Pendent de descarregar** | Llistat a Aules; no localitzat a `DIW/` |
 
 > ℹ️ **Bústia de Repesca Oberta a Aules:** Fins al dissabte **28 de novembre a les 14:00** per a entregar qualsevol pràctica pendent de la 1a avaluació.
@@ -47,6 +47,13 @@
 - **S13–S14 Grid/Flex:** els arxius locals s'han reubicat a `DIW/UD4/S13-14/`; S09 i S10 continuen a `DIW/UD3/`.
 - **S15–S16 Responsive Web Design:** els apunts i l'enunciat `S15_PR1_Responsive Design_OW.pdf` ja estan descarregats en `DIW/UD4/S15-16/`. És una nova pràctica d'OpenWebinars, diferent de S14; està pendent de fer i lliurar abans del 12/01/2027 a les 23:59.
 - **Comparativa Flex/Grid:** continua sense localitzar-se en la carpeta `DIW/`; queda pendent de descarregar si està disponible a Aules.
+
+### Actualització del 17/12/2026
+
+- **S15 Responsive Web Design:** completat el curs d'OpenWebinars, inclòs el miniprojecte seguint el vídeo. Noé ha descarregat el certificat i els fitxers del projecte.
+- **Test final:** revisades les preguntes compartides amb les explicacions; la pregunta 14 no constava al text rebut. No s'ha registrat cap puntuació.
+- **Següent pas:** repassar el projecte i lliurar l'activitat a Aules el 18/12. Data límit oficial: 12/01/2027 23:59.
+- **Guia acumulativa:** [GUIA_RESPONSIVE_WEB_DESIGN.md](../../DIW/UD4/S15-16/GUIA_RESPONSIVE_WEB_DESIGN.md).
 
 ---
 

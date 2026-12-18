@@ -24,7 +24,7 @@
 | `U5_P2 Exercicis Bloc 2` | Rutes, vistes Blade i components (Captures rutes) | ✅ **Entregat a Aules (confirmat 05/12)** | 21/01/2027 23:59 (`DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf`) |
 | `U5_P3 Exercicis Bloc 3` | Controladors (`__invoke`, Resource, panell) | ✅ **Entregat a Aules (confirmat 08/12)** | 21/01/2027 23:59 |
 | `U5_P4 Exercicis Bloc 4` | Models, migracions, factories, seeders i relacions | ✅ **Entregat a Aules (confirmat 08/12)** | 21/01/2027 23:59 |
-| `U5_P5 Exercicis Bloc 5` | Formularis | 📝 **Obert a Aules; pendent** | 21/01/2027 23:59 |
+| `U5_P5 Exercicis Bloc 5` | Formularis | ✅ **Entregat (18/12/2026)** | 21/01/2027 23:59 |
 | `U5_P6 Exercicis Bloc 6` | Autenticació | 📝 **Obert a Aules; pendent** | 21/01/2027 23:59 |
 | `U5_P7 Exercicis Bloc 7` | Arxius, correus, sessions i cookies | 📝 **Obert a Aules; pendent** | 21/01/2027 23:59 |
 
@@ -161,3 +161,11 @@ Davant la confirmació d'Eloy que l'examen és una rèplica pràctica de l'ampli
 - La teoria completa de U5, blocs 1–8, està descarregada en `DWES/U5/`.
 - Aules ha obert les pràctiques U5_P5, U5_P6 i U5_P7, totes amb venciment el 21/01/2027 a les 23:59. Continuar des del bloc 5; U5_P1–P4 ja estan lliurades i no s'han de repetir.
 - Els recursos complementaris `Arquitectura Laravel` i `Codis finals per bloc` continuen sense aparéixer en la carpeta local.
+
+## 10. Sessió de treball (18/12/2026)
+
+- Represa del Bloc 5 de Laravel al projecte Etiquetes; completades les comprovacions de la pràctica U5_P5.
+- Revisats errors de `Request`, validació del formulari, assignació massiva, creació d'etiquetes a través de `User::labels()` i les comprovacions dels formularis.
+- Creats `U5_P5_Bloc5_CondeNoe.md` i `U5_P5_Bloc5_CondeNoe.pdf`; el PDF final té 12 pàgines A4 i inclou les 14 captures, sense pàgines buides.
+- **Estat:** U5_P5 marcat com a entregat el 18/12/2026, segons indicació de Noé. Es manté la captura `5label.png` tal com està, sense retocar-la.
+- **Tancament:** pròxima sessió, continuar amb U5_P6.

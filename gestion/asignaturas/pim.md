@@ -87,3 +87,13 @@
 - **Preguntes de reunió:** preparades a [`PREGUNTAS_REUNION_SPRINT2.md`](../../PIM/PREGUNTAS_REUNION_SPRINT2.md), amb punts sobre arquitectura, ús de la IA i fonts de dades.
 - **Guia de desenvolupament:** les indicacions recollides després de la reunió i les decisions prèvies de Sprint 0/1 s'organitzen a [`GUIA_DESARROLLO_SEASPOT.md`](../../PIM/GUIA_DESARROLLO_SEASPOT.md); s'hi marquen explícitament els punts encara pendents de concretar.
 - **Estat:** reunió celebrada el 16/12/2026; tots els lliurables de Sprint 1 estan entregats.
+
+## 7. Aclariments del professor — correu del 18/12/2026
+
+- **Abast del Sprint 2:** s'especificarà en un missatge posterior; només s'espera una Alfa amb un parell de funcionalitats. No tractar tot el que es va parlar al kick-off com a lliurable immediat.
+- **Dades i IA:** estudiar almenys dues fonts meteorològiques; consultar-les, normalitzar i guardar les dades abans de demanar la predicció a la IA. Es pot incloure part de l'històric.
+- **Model i prompt:** prompt base fix amb dades variables de cada consulta; preferència per un Gemini Plus ràpid i no top per a la predicció. Un model més potent (com Claude Sonnet o Gemini 4) pot ajudar a redactar-lo i crear un fitxer de context Markdown.
+- **Servidor i client:** script servidor de refresc global aproximadament cada 2 h i API consumida pel client. Avançar el refresc si hi ha una petició quan ha passat aproximadament més d'1 h és una millora opcional; simplificar si cal. Sense connexió, el client mostra la darrera informació guardada i l'hora o l'estat offline.
+- **Administració:** panell CRUD per a usuaris i spots; investigar alta de spots per coordenades o nom.
+- **Metodologia:** consultar la [guia de desenvolupament amb IA d'Eloy](https://eloyfpinformatica.github.io/DWES/contenidos/guia-desenvolupament-IA.html) i l'[esquema d'arquitectura](https://excalidraw.com/#json=QeL21jd8HLBCZmfHRI1wD,4HSKiFK0LpzLgvZgE1L9ww).
+- **Chatbot:** figura als apunts del kick-off i en els requisits generals del projecte, però el correu no confirma que entre a l'Alfa; esperar l'abast concret.

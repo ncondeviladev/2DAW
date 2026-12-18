@@ -1,7 +1,7 @@
 # 📘 QUADRE DE COMANDAMENT — 2n DAW (Semipresencial)
 > **Alumne:** Noé Conde Vila  
 > **Centre:** IES Maria Enríquez (Gandia) — Curs 2026/2027  
-> **Última actualització:** 16 de desembre de 2026
+> **Última actualització:** 18 de desembre de 2026
 
 ---
 
@@ -13,7 +13,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - 📋 [**Normes de Qualitat i Criteris d'Entrega**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/NORMAS_ENTREGA.md) — *Checklist Aules, W3C 0 errors i semàntica HTML5 de Savall, etc.*
 - 📅 [**Calendari Oficial d'Exàmens Presencials (1a Aval)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/CALENDARIO_EXAMENES.md) — *Examen PC DIW 3h (Mobile First), examen DWEC, dates i horaris.*
 - 📚 **Seguiment detallat per Assignatura:**
-  - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U5 blocs 1–8 disponibles; P1–P4 lliurats; P5–P7 pendents (21/01/2027).*
+  - 🐘 [**DWES (Servidor)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwes.md) — *U5 blocs 1–8 disponibles; P1–P5 lliurats; P6–P7 pendents (21/01/2027).*
   - ⚡ [**DWEC (Client)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/dwec.md) — *UD1 a UD4 completades; activitats i qüestionaris UD5–UD7 oberts.*
   - 🎨 [**DIW (Disseny)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/diw.md) — *S13–S14 lliurats; S15 Responsive Design OW pendent (12/01/2027); comparativa Flex/Grid pendent de localitzar.*
   - 🚢 [**DaW (Desplegament)**](file:///f:/OneDrive%20-%20Conselleria%20d'Educaci%C3%B3/2DAW/gestion/asignaturas/daw.md) — *U4 completada i PEC4 lliurada a Aules el 14/12; U5 encara no disponible.*
@@ -32,7 +32,8 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWES** | `U5_P2 Exercicis Bloc2` (Rutes i Blade) | ✅ **Entregat a Aules** | 21/01/2027 | [`U5_P2_Bloc2_CondeNoe.pdf`](DWES/U5/entregables/U5_P2_Bloc2_CondeNoe.pdf); lliurament confirmat el 05/12 |
 | **DWES** | `U5_P3 Exercicis Bloc3` (Controladors) | ✅ **Entregat a Aules** | 21/01/2027 | Lliurament confirmat el 08/12 |
 | **DWES** | `U5_P4 Exercicis Bloc4` (Models i dades) | ✅ **Entregat a Aules** | 21/01/2027 | PDF final de 10 pàgines; lliurament confirmat el 08/12 |
-| **DWES** | `U5_P5, P6 i P7` (Blocs 5–7) | 📝 **Obertes a Aules; pendents** | 21/01/2027 23:59 | Formularis; autenticació; arxius, correus, sessions i cookies |
+| **DWES** | `U5_P5 Exercicis Bloc 5` (Formularis) | ✅ **Entregat (18/12/2026)** | 21/01/2027 23:59 | [`U5_P5_Bloc5_CondeNoe.pdf`](DWES/U5/entregables/U5_P5_Bloc5_CondeNoe.pdf) i [Markdown](DWES/U5/entregables/U5_P5_Bloc5_CondeNoe.md) |
+| **DWES** | `U5_P6 i P7` (Blocs 6–7) | 📝 **Obertes a Aules; pendents** | 21/01/2027 23:59 | Autenticació; arxius, correus, sessions i cookies |
 | **DaW** | `Examen i Nota Final 1ª Eval` | ✅ **Aprovat (8,15 / 10)** | 24/11/2026 | Examen 1ª Eval: **8,00 / 10** · Nota final 1ª Eval: **8,15 / 10** (Juanra Collado) |
 | **DaW** | `U4 Despliegues en la nube: IaaS vs PaaS` | ✅ **Temari completat** | 2ª Eval | Inclou Windows Server/IIS i Render |
 | **DaW** | `PEC4 (U4 - Despliegues en la nube)` | ✅ **Lliurada a Aules (14/12/2026)** | 10/01/2027 23:59 (límit original) | Blocs AWS, IIS/PHP i Render completats i documentats |
@@ -42,7 +43,7 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 | **DWEC** | `UD7 Comunicació asíncrona i Fetch` | 🆕 **Activitat i qüestionari oberts** | Sense data indicada | Materials locals disponibles; tasques pendents |
 | **DIW** | `OpenWebinars: Flexbox + CSS Grid` | ✅ **Completat i lliurat** | 09/12/2026 | Examen final: 65 i 75; certificat guardat a la carpeta d'entrega |
 | **DIW** | `S13_S14_PR1 GridLayout Flex OW` | ✅ **Lliurat a Aules (09/12)** | 05/01/2027 23:59 | Exercicis Flex/Grid i PDF de Grid Garden inclosos |
-| **DIW** | `S15_PR1 Responsive Design OW` | 📝 **Exercici d'OpenWebinars pendent** | 12/01/2027 23:59 | Enunciat descarregat: `DIW/UD4/S15-16/S15_PR1_Responsive Design_OW.pdf` |
+| **DIW** | `S15_PR1 Responsive Design OW` | 📝 **Exercici fet; pendent de repàs i lliurament** | 12/01/2027 23:59 | Curs i miniprojecte completats; certificat i projecte descarregats. Revisar i lliurar demà, 18/12. |
 | **DIW** | `S10_PR1 FlexFroggy Maquetar` | ✅ **Lliurat (13/11)** | Reoberta fins al 13/12/2026 | Comprovar que Aules conserva el lliurament anterior |
 | **DIW** | `COMPARATIVA/RESUMEN TABLE FLEX GRID` | 📥 **Pendent de descarregar** | Sense data | Recurs nou anunciat a Aules el 09/12; no localitzat a `DIW/` |
 | **DIW** | `S09_PR1 AytoOlivaMobile` | ✅ **Entregat** | 18/11/2026 | Maquetació Mobile First AytoOliva entregada |
@@ -77,10 +78,10 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 
 ---
 
-## 🎯 Fites actuals — 2a Avaluació (16/12)
+## 🎯 Fites actuals — 2a Avaluació (18/12)
 
-- **DWES:** U5_P1–P4 lliurats. U5_P5–P7 oberts a Aules, pendents i amb venciment el 21/01/2027 a les 23:59. Els blocs 1–8 de teoria estan descarregats.
-- **DIW:** S13–S14 lliurats. S15 és una nova pràctica d'OpenWebinars (`S15_PR1_Responsive Design_OW.pdf`), pendent i amb venciment el 12/01/2027 a les 23:59.
+- **DWES:** U5_P1–P5 lliurats; U5_P6–P7 oberts i pendents, amb venciment el 21/01/2027 a les 23:59. Els blocs 1–8 de teoria estan descarregats.
+- **DIW:** S13–S14 lliurats. Curs S15 Responsive Web Design i miniprojecte completats; certificat i projecte descarregats. Pendent de repàs i lliurament a Aules; venciment oficial 12/01/2027 a les 23:59.
 - **DaW:** PEC4 dels tres blocs lliurada a Aules el 14/12/2026. La UD5 encara no està disponible.
 - **DWEC:** activitats i qüestionaris d'UD5, UD6 i UD7 oberts; Aules no indica venciments.
 - **PIM:** tots els lliurables de Sprint 0 i Sprint 1 entregats; reunió d'inici del Sprint 2 celebrada el 16/12.
@@ -221,3 +222,15 @@ Per a mantindre el diari àgil i no sobrecarregar memòria, la informació detal
 - **PIM:** creada/actualitzada la guia de desenvolupament després de la reunió del Sprint 2; confirmat que tots els lliurables de Sprint 1 estan entregats. Aclarit que el merge vist a GitHub correspon al repositori general `2DAW`; el repositori dedicat de SeaSpot ja té Sprint 1 integrat a `main`.
 - **Planificació d'Aules:** aclarit que DIW S15 és una nova pràctica d'OpenWebinars, diferent de S14, pendent per al 12/01/2027; DWES U5_P5–P7 vencen el 21/01/2027. No s'han tractat recuperacions.
 - **Seguiment actualitzat:** [DIW](gestion/asignaturas/diw.md), [PIM](gestion/asignaturas/pim.md) i aquest diari. El temps de la sessió s'ha anotat a [REGISTRO_TIEMPO.md](gestion/REGISTRO_TIEMPO.md).
+
+## 📌 Sessió del 17/12/2026
+- **Horari registrat:** 11:32–13:17 (**≈1 h 45 min**). El temps posterior a l'últim missatge no s'inclou, segons indicació de Noé.
+- **DIW:** avançat el curs OpenWebinars S15 Responsive Web Design; completat el miniprojecte seguint el vídeo i revisades les preguntes del test amb les explicacions compartides. Creat/actualitzat el resum acumulatiu [GUIA_RESPONSIVE_WEB_DESIGN.md](DIW/UD4/S15-16/GUIA_RESPONSIVE_WEB_DESIGN.md). No s'ha registrat la puntuació del test.
+- **Estat de l'entrega:** Noé ha descarregat el certificat i el projecte. Demà, 18/12, farà un repàs i lliurarà l'activitat a Aules.
+- **Tancament:** sessió curta; es va avançar i completar l'exercici pendent de DIW.
+
+## 📌 Sessió del 18/12/2026
+- **Horari registrat:** 09:27–13:13 (**≈3 h 20 min** de treball); pausa per dinar de 10:46 a 11:12 exclosa.
+- **DWES U5, Bloc 5:** continuació de les comprovacions del projecte Etiquetes i finalització de l'entregable U5_P5 en Markdown i PDF. El PDF té 12 pàgines A4, sense pàgines buides, amb les 14 captures.
+- **Estat:** U5_P5 marcat com a entregat el 18/12/2026, segons indicació de Noé. Es conserva la captura 5label sense retocar-la.
+- **Tancament:** sessió finalitzada; continuar amb U5_P6 en una pròxima sessió.

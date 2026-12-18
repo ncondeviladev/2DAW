@@ -47,10 +47,12 @@
 | **14/12/2026** | 10:40 | 14:20 | **3h 40min** | **PIM + DaW PEC4:** preparació de preguntes per al kick-off Sprint 2; verificació i documentació dels blocs AWS, IIS/PHP i Render; revisió final de textos i peus de captura; repositori separat d'Etiquetes i actualització del README de 2DAW. | Sessió contínua, sense pausa. |
 | **14/12/2026** | 19:36 | 21:16 | **≈1h 40min** | **DaW PEC4:** ajustos finals de maquetació del Markdown, exportació del PDF i lliurament de la pràctica a Aules. | Horari registrat pels missatges; no s'ha indicat cap pausa. |
 | **16/12/2026** | 18:17 | 19:44 | **≈1h 27min** | **PIM + seguiment del curs:** guia de desenvolupament a partir de la reunió del Sprint 2; revisió de terminis d'Aules, correcció de l'estat S15 de DIW i confirmació dels lliurables de Sprint 1; aclariment dels repositoris i del merge de `2DAW`. | Interval calculat des del primer missatge de hui fins al tancament; pauses no descomptades perquè no consten. |
+| **17/12/2026** | 11:32 | 13:17 | **≈1h 45min** | **DIW S15 Responsive Design:** curs d'OpenWebinars, miniprojecte guiat, revisió de les preguntes del test i guia de resum; certificat i projecte descarregats. | No inclou el temps posterior a l'últim missatge, durant el qual Noé va estar fora. Repàs i lliurament previstos per al 18/12. |
+| **18/12/2026** | 09:27 | 13:13 | **≈3h 20min** | **DWES U5 Bloc 5:** continuació de les comprovacions d'Etiquetes; elaboració del Markdown i PDF final d'U5_P5. | Pausa per dinar de 10:46 a 11:12 exclosa. Sessió tancada i U5_P5 marcat com a entregat per indicació de Noé. |
 
 ### Resum de desembre
 
 - **Setmana del 01/12/2026 (01/12 – 05/12):** **≈7h 53min** (`473 min` en 3 sessions registrades).
 - **Setmana del 07/12/2026 (07/12 – 13/12):** **≈13h 31min** (`811 min` en 4 sessions registrades).
-- **Setmana del 14/12/2026 (14/12 – 20/12):** **≈6h 47min** (`407 min` en 3 sessions registrades).
-- **Total desembre 2026 registrat:** **≈28h 11min** (`1.691 min` en 10 sessions).
+- **Setmana del 14/12/2026 (14/12 – 20/12):** **≈11h 52min** (`712 min` en 5 sessions registrades).
+- **Total desembre 2026 registrat:** **≈33h 16min** (`1.996 min` en 12 sessions).
